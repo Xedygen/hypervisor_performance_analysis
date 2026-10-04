@@ -75,6 +75,8 @@ pointer-chase control task, 100 us deadline); all numbers below are the fixed-fr
   protects it well (3.9 % misses); more colours help; fewer noisy cores (2+2) help; `stream` (DRAM bandwidth)
   is not fixed by colouring - needs memory-bandwidth regulation.
 - S2 (100 stressors): 27.1 % -> 25.0 % response-deadline misses (default frequency: 29.8 % -> 26.7 %).
+  Over 3 full cycles (2026-10-04): 29.6 % -> 29.1 %, so the root-side colour partition barely helps
+  across the whole stressor mix; 3 of 300 and 2 of 300 stressors exited non-zero.
 - S4 UnixBench overhead of the root cell: 3.3 % (1 copy) / 3.7 % (3 copies) at 2.4 GHz
   (default frequency: 2.7 % / 1.4 %). Costliest: pipe-based context switching.
 - Frequency pinning changes little: the conclusions hold in both campaigns.
@@ -132,8 +134,8 @@ Full S3 as config `colkern` (S1 300 s + S3 1 run, `results/pi5-fixed/`): better 
 maxima under light loads (`memcpy` 641 vs 152 us). With 3 runs per load (2026-10-04): averages and miss rates
 hold (`cache` 180 us, 74.5 %, 301 L3 refills/period), and the spikes are real but rare (max 366-641 us under
 idle/memcpy/pwalk, misses <= 0.3 %), possibly the root kernel touching the uncoloured pool or CMA pages.
-S2 (100 stressors, 1 cycle, 2026-10-04): response >100 us in 19.0 % of periods vs 25.0 % colorhog and
-27.1 % no colouring; worst response 757 vs 893 / 957 us, all 100 stressors exited 0.
+S2 (100 stressors, 1 cycle, 2026-10-04): response >100 us in 19.0 % of periods vs 29.1 % colorhog and
+29.6 % no colouring (both 3 cycles); worst response 757 vs 893 / 957 us, all 100 stressors exited 0.
 
 jailhouse-rt cannot colour the root cell: `hypervisor/setup.c` maps the root memory regions 1:1, and
 colouring works by mapping scattered physical fragments to contiguous cell addresses, which is impossible
