@@ -129,7 +129,9 @@ colorhog in a short S3 check (`cache`: 315 vs 469 L3 refills/period, 191 vs 232 
 64 MB CMA area it does not (868), because CMA pages serve movable user allocations in every colour.
 Full S3 as config `colkern` (S1 300 s + S3 1 run, `results/pi5-fixed/`): better than colorhog on averages
 (`cache` 190 vs 232 us, 325 vs 469 L3 refills; `stream` 213 vs 307 us, 468 vs 790), but higher single-period
-maxima under light loads (`memcpy` 641 vs 152 us) - to be repeated.
+maxima under light loads (`memcpy` 641 vs 152 us). With 3 runs per load (2026-10-04): averages and miss rates
+hold (`cache` 180 us, 74.5 %, 301 L3 refills/period), and the spikes are real but rare (max 366-641 us under
+idle/memcpy/pwalk, misses <= 0.3 %), possibly the root kernel touching the uncoloured pool or CMA pages.
 
 jailhouse-rt cannot colour the root cell: `hypervisor/setup.c` maps the root memory regions 1:1, and
 colouring works by mapping scattered physical fragments to contiguous cell addresses, which is impossible
