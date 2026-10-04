@@ -132,6 +132,8 @@ Full S3 as config `colkern` (S1 300 s + S3 1 run, `results/pi5-fixed/`): better 
 maxima under light loads (`memcpy` 641 vs 152 us). With 3 runs per load (2026-10-04): averages and miss rates
 hold (`cache` 180 us, 74.5 %, 301 L3 refills/period), and the spikes are real but rare (max 366-641 us under
 idle/memcpy/pwalk, misses <= 0.3 %), possibly the root kernel touching the uncoloured pool or CMA pages.
+S2 (100 stressors, 1 cycle, 2026-10-04): response >100 us in 19.0 % of periods vs 25.0 % colorhog and
+27.1 % no colouring; worst response 757 vs 893 / 957 us, all 100 stressors exited 0.
 
 jailhouse-rt cannot colour the root cell: `hypervisor/setup.c` maps the root memory regions 1:1, and
 colouring works by mapping scattered physical fragments to contiguous cell addresses, which is impossible
