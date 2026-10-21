@@ -145,6 +145,9 @@ colorhog on top (`colkern-hog`) can take only 1 MB and changes nothing (93k page
 idle 5, `pwalk` 8, max 539 us). With `vm.compaction_proactiveness=0` (`colkern-nocompact`): 0 pages migrated,
 no period above 180 us under idle/`memcpy`/`pwalk` (max 170/162/168 us, colorhog level), averages unchanged
 (`cache` 189 us, `stream` 214 us, `vm` 321 us).
+S2 x3 with compaction off (2026-10-21): 18.8 % response misses (colkern 19.2 %, colorhog 29.2 %), worst
+response 765 us (804), 20 stressors above 50 %: under load compaction barely matters, it only spoiled the
+idle and light-load tail.
 
 jailhouse-rt cannot colour the root cell: `hypervisor/setup.c` maps the root memory regions 1:1, and
 colouring works by mapping scattered physical fragments to contiguous cell addresses, which is impossible

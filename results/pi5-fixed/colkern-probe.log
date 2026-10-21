@@ -2,3 +2,9 @@
 2026-10-21 19:06:32 === config colkern-nocompact (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
 2026-10-21 19:06:38 guest cell running (rpi5-rtbench-col ), governor performance
 2026-10-21 19:40:14 colkern-nocompact done, temp 44650
+2026-10-21 19:41:31 colkern-nocompact start, temp 41900
+2026-10-21 19:41:31 === config colkern-nocompact (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+2026-10-21 19:41:38 guest cell running (rpi5-rtbench-col ), governor performance
+2026-10-21 19:41:38 skip s1 (done)
+2026-10-21 19:41:38 skip s3 (done)
+2026-10-21 22:22:30 colkern-nocompact done, temp 46850
