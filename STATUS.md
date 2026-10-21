@@ -75,8 +75,11 @@ pointer-chase control task, 100 us deadline); all numbers below are the fixed-fr
   protects it well (3.9 % misses); more colours help; fewer noisy cores (2+2) help; `stream` (DRAM bandwidth)
   is not fixed by colouring - needs memory-bandwidth regulation.
 - S2 (100 stressors): 27.1 % -> 25.0 % response-deadline misses after 1 cycle (default frequency: 29.8 % ->
-  26.7 %); over the thesis's 3 cycles (2026-10-04) 29.6 % -> 29.1 %: colorhog hardly helps across S2.
-  Root coloured by the kernel (`colkern`, 1 cycle so far): 19.0 %.
+  26.7 %); over the thesis's 3 cycles (2026-10-04) 29.6 % -> 29.2 %: colorhog hardly helps across S2.
+  Root coloured by the kernel (`colkern`, 3 cycles, 2026-10-21): 19.2 %, worst response 805 us (colorhog
+  1004 us), 20 stressors above 50 % misses (colorhog 27). Cache-bound ones recover (`ptr-chase` 100 -> 2 %,
+  `tree` 100 -> 5 %, `radixsort` 97 -> 8 %, `cachehammer` 50 -> 2 %); bandwidth ones do not (`stream`,
+  `memthrash` 69 -> 98 %, `vm-rw`, `memfd`).
 - S4 UnixBench overhead of the root cell: 3.3 % (1 copy) / 3.7 % (3 copies) at 2.4 GHz
   (default frequency: 2.7 % / 1.4 %). Costliest: pipe-based context switching.
 - Frequency pinning changes little: the conclusions hold in both campaigns.

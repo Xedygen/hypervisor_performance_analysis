@@ -73,7 +73,7 @@ Top 20 stressors by response-time deadline misses:
 
 ### Guest coloured 8/32, root kept out of guest colours
 
-300 stressor windows in 3 cycle(s) (298 exited 0). Over all periods: latency >100 us 0.000%, response >100 us 29.131%, worst latency 43.85 us, worst task time 997.52 us, worst response 1004.28 us.
+300 stressor windows in 3 cycle(s) (299 exited 0). Over all periods: latency >100 us 0.000%, response >100 us 29.162%, worst latency 43.85 us, worst task time 997.52 us, worst response 1004.28 us.
 
 Top 20 stressors by response-time deadline misses:
 
@@ -102,32 +102,32 @@ Top 20 stressors by response-time deadline misses:
 
 ### Guest coloured 8/32, root coloured by the kernel
 
-100 stressor windows in 1 cycle(s) (100 exited 0). Over all periods: latency >100 us 0.000%, response >100 us 19.045%, worst latency 32.85 us, worst task time 749.89 us, worst response 756.91 us.
+300 stressor windows in 3 cycle(s) (300 exited 0). Over all periods: latency >100 us 0.000%, response >100 us 19.189%, worst latency 32.85 us, worst task time 795.61 us, worst response 804.81 us.
 
 Top 20 stressors by response-time deadline misses:
 
 | Stressor | Resp >100 us | Task avg/max (us) | Lat max (us) | L3 refills/period |
 |---|---|---|---|---|
-| stream | 100.00% | 240.43 / 553.35 | 8.19 | 553.7 |
-| opcode | 100.00% | 132.33 / 352.28 | 15.05 | 1004.5 |
-| bad-altstack | 100.00% | 124.25 / 298.20 | 5.39 | 1008.9 |
-| matrix-3d | 99.98% | 260.85 / 694.41 | 32.85 | 420.6 |
-| vm-segv | 99.98% | 132.58 / 428.96 | 15.43 | 975.2 |
-| vm-rw | 99.98% | 441.66 / 547.26 | 10.63 | 847.8 |
-| llc-affinity | 99.92% | 205.76 / 522.74 | 17.30 | 560.2 |
-| memfd | 99.84% | 306.61 / 465.04 | 10.98 | 819.1 |
-| stack | 99.59% | 146.54 / 616.02 | 7.70 | 760.6 |
-| memthrash | 98.90% | 187.54 / 728.20 | 14.07 | 926.8 |
-| tlb-shootdown | 98.49% | 283.04 / 610.11 | 11.65 | 557.1 |
-| vm | 88.89% | 337.50 / 644.17 | 16.35 | 587.1 |
-| malloc | 88.46% | 121.99 / 447.72 | 4.52 | 868.7 |
-| numa | 88.33% | 238.12 / 585.94 | 10.13 | 799.5 |
-| vm-addr | 83.72% | 274.47 / 731.98 | 17.44 | 350.5 |
-| remap | 81.14% | 109.27 / 374.93 | 4.44 | 933.2 |
-| cache | 71.04% | 181.36 / 541.39 | 13.54 | 308.7 |
-| memrate | 69.17% | 150.29 / 749.89 | 8.22 | 760.8 |
-| randlist | 67.19% | 130.89 / 345.31 | 16.20 | 530.6 |
-| mergesort | 61.60% | 143.58 / 524.70 | 13.41 | 314.3 |
+| stream | 100.00% | 237.62 / 611.28 | 10.31 | 549.6 |
+| bad-altstack | 100.00% | 124.86 / 520.76 | 11.78 | 1008.4 |
+| matrix-3d | 99.96% | 251.06 / 694.41 | 32.85 | 404.9 |
+| vm-segv | 99.94% | 129.73 / 428.96 | 15.43 | 979.1 |
+| memfd | 99.91% | 300.20 / 474.28 | 10.98 | 822.7 |
+| vm-rw | 99.89% | 443.19 / 547.26 | 21.74 | 830.2 |
+| llc-affinity | 99.85% | 204.30 / 522.74 | 19.63 | 562.5 |
+| opcode | 99.48% | 133.84 / 352.28 | 15.05 | 1007.8 |
+| stack | 99.44% | 145.28 / 616.02 | 7.70 | 740.4 |
+| memthrash | 98.44% | 189.41 / 728.20 | 14.07 | 926.3 |
+| tlb-shootdown | 98.02% | 288.82 / 674.46 | 11.65 | 596.1 |
+| malloc | 92.21% | 123.90 / 447.72 | 14.61 | 882.7 |
+| vm | 87.68% | 330.08 / 644.17 | 16.35 | 571.4 |
+| numa | 86.52% | 233.56 / 609.46 | 13.00 | 763.9 |
+| mergesort | 83.29% | 189.49 / 581.63 | 13.72 | 514.3 |
+| vm-addr | 77.49% | 247.71 / 744.31 | 17.44 | 306.6 |
+| cache | 69.78% | 179.25 / 555.55 | 13.54 | 304.5 |
+| remap | 64.56% | 106.39 / 410.00 | 11.81 | 920.4 |
+| randlist | 64.33% | 124.21 / 362.19 | 16.20 | 511.0 |
+| memrate | 63.72% | 140.52 / 795.61 | 9.61 | 733.0 |
 
 ## S4: UnixBench on the root cell
 

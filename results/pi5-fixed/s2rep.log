@@ -6,3 +6,10 @@
 2026-10-04 17:32:26 === config plain (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
 2026-10-04 17:32:33 guest cell running (rpi5-rtbench ), governor performance
 2026-10-04 19:19:36 S2 repeat done, temp 46300
+2026-10-21 18:28:25 S2 repeat start, temp 44650
+2026-10-21 18:28:25 === config colhog (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+2026-10-21 18:28:31 guest cell running (rpi5-rtbench-col ), governor performance
+2026-10-21 18:28:33 colorhog: holding 128 MB in colours 24-31 (returned 383 MB), MemAvailable 443 MB
+2026-10-21 18:29:08 === config plain (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+2026-10-21 18:29:14 guest cell running (rpi5-rtbench ), governor performance
+2026-10-21 18:29:14 S2 repeat done, temp 45750
