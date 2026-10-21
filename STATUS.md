@@ -74,7 +74,9 @@ pointer-chase control task, 100 us deadline); all numbers below are the fixed-fr
 - Follow-ups: the L3 behaves inclusively (a 256 KB set that fits the private L2 is still hit); colouring
   protects it well (3.9 % misses); more colours help; fewer noisy cores (2+2) help; `stream` (DRAM bandwidth)
   is not fixed by colouring - needs memory-bandwidth regulation.
-- S2 (100 stressors): 27.1 % -> 25.0 % response-deadline misses (default frequency: 29.8 % -> 26.7 %).
+- S2 (100 stressors): 27.1 % -> 25.0 % response-deadline misses after 1 cycle (default frequency: 29.8 % ->
+  26.7 %); over the thesis's 3 cycles (2026-10-04) 29.6 % -> 29.1 %: colorhog hardly helps across S2.
+  Root coloured by the kernel (`colkern`, 1 cycle so far): 19.0 %.
 - S4 UnixBench overhead of the root cell: 3.3 % (1 copy) / 3.7 % (3 copies) at 2.4 GHz
   (default frequency: 2.7 % / 1.4 %). Costliest: pipe-based context switching.
 - Frequency pinning changes little: the conclusions hold in both campaigns.
@@ -129,7 +131,9 @@ colorhog in a short S3 check (`cache`: 315 vs 469 L3 refills/period, 191 vs 232 
 64 MB CMA area it does not (868), because CMA pages serve movable user allocations in every colour.
 Full S3 as config `colkern` (S1 300 s + S3 1 run, `results/pi5-fixed/`): better than colorhog on averages
 (`cache` 190 vs 232 us, 325 vs 469 L3 refills; `stream` 213 vs 307 us, 468 vs 790), but higher single-period
-maxima under light loads (`memcpy` 641 vs 152 us) - to be repeated.
+maxima under light loads (`memcpy` 641 vs 152 us). S3 x3 (2026-10-04): averages hold in every pass;
+the higher maxima recur under idle (215/366/285 us vs ~140) and `pwalk` (545/584/382 vs ~135), the `memcpy`
+one was pass 1 only. Miss rates stay at or below colorhog's (0.1-0.4 %), so these are rare single periods.
 
 jailhouse-rt cannot colour the root cell: `hypervisor/setup.c` maps the root memory regions 1:1, and
 colouring works by mapping scattered physical fragments to contiguous cell addresses, which is impossible
