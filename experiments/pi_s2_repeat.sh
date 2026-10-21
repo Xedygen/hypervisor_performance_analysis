@@ -14,3 +14,4 @@ use_config plain
 start_cell rpi5-rtbench
 s2_stressors 3
 log "S2 repeat done, temp $(temp)"
+touch "$RES/S2REP_DONE"
