@@ -18,87 +18,116 @@ Per period: task = pointer-chase control task; L3 refills and bus accesses are P
 | idle | Spatial isolation only (no colouring) | 13.93 / 143.39 | 143.81 | 0.01% | 1.20 | 7.5 | 6379 |
 | idle | Guest coloured 8/32, root unrestricted | 20.74 / 140.13 | 140.50 | 0.38% | 1.67 | 53.6 | 8259 |
 | idle | Guest coloured 8/32, root kept out of guest colours | 20.45 / 146.02 | 146.37 | 0.30% | 6.80 | 50.1 | 8249 |
-| idle | Guest coloured 8/32, root coloured by the kernel | 20.64 / 215.07 | 217.43 | 0.25% | 2.35 | 53.3 | 8247 |
+| idle | Guest coloured 8/32, root coloured by the kernel | 20.34 / 365.93 | 369.59 | 0.22% | 4.20 | 49.5 | 8246 |
 | cache | Spatial isolation only (no colouring) | 379.01 / 588.05 | 594.48 | 99.29% | 16.72 | 874.5 | 7557 |
 | cache | Guest coloured 8/32, root unrestricted | 439.03 / 586.72 | 591.87 | 99.88% | 22.26 | 1025.8 | 8295 |
 | cache | Guest coloured 8/32, root kept out of guest colours | 232.44 / 554.92 | 558.96 | 89.36% | 10.96 | 469.0 | 8277 |
-| cache | Guest coloured 8/32, root coloured by the kernel | 189.81 / 554.91 | 561.46 | 76.20% | 12.05 | 325.2 | 8290 |
+| cache | Guest coloured 8/32, root coloured by the kernel | 180.32 / 554.91 | 561.46 | 74.52% | 12.44 | 300.6 | 8296 |
 | stream | Spatial isolation only (no colouring) | 386.93 / 477.57 | 482.61 | 100.00% | 8.44 | 1025.8 | 8468 |
 | stream | Guest coloured 8/32, root unrestricted | 387.72 / 503.39 | 509.37 | 99.96% | 12.39 | 1027.3 | 8456 |
 | stream | Guest coloured 8/32, root kept out of guest colours | 306.99 / 415.35 | 420.43 | 100.00% | 9.46 | 790.3 | 8293 |
-| stream | Guest coloured 8/32, root coloured by the kernel | 212.79 / 630.52 | 635.80 | 100.00% | 18.72 | 467.7 | 8301 |
+| stream | Guest coloured 8/32, root coloured by the kernel | 212.02 / 630.52 | 635.80 | 100.00% | 18.72 | 461.3 | 8302 |
 | memcpy | Spatial isolation only (no colouring) | 13.91 / 110.56 | 111.20 | 0.00% | 1.89 | 7.3 | 6365 |
 | memcpy | Guest coloured 8/32, root unrestricted | 21.27 / 145.07 | 145.59 | 0.43% | 1.69 | 59.4 | 8251 |
 | memcpy | Guest coloured 8/32, root kept out of guest colours | 20.91 / 151.91 | 152.37 | 0.29% | 0.89 | 55.2 | 8246 |
-| memcpy | Guest coloured 8/32, root coloured by the kernel | 21.09 / 640.67 | 647.87 | 0.14% | 7.20 | 58.3 | 8240 |
+| memcpy | Guest coloured 8/32, root coloured by the kernel | 20.66 / 640.67 | 647.87 | 0.09% | 7.20 | 53.0 | 8238 |
 | vm | Spatial isolation only (no colouring) | 482.69 / 741.87 | 747.59 | 96.34% | 15.93 | 994.7 | 8216 |
 | vm | Guest coloured 8/32, root unrestricted | 496.60 / 753.44 | 758.85 | 99.91% | 14.41 | 1026.8 | 8356 |
 | vm | Guest coloured 8/32, root kept out of guest colours | 374.80 / 682.87 | 687.91 | 91.69% | 17.55 | 725.6 | 8230 |
-| vm | Guest coloured 8/32, root coloured by the kernel | 337.92 / 671.57 | 677.17 | 90.08% | 16.31 | 578.6 | 8254 |
+| vm | Guest coloured 8/32, root coloured by the kernel | 334.04 / 671.57 | 677.17 | 89.82% | 17.46 | 561.5 | 8259 |
 | pwalk | Spatial isolation only (no colouring) | 15.24 / 113.13 | 113.74 | 0.02% | 2.89 | 21.8 | 6375 |
 | pwalk | Guest coloured 8/32, root unrestricted | 24.32 / 157.26 | 157.78 | 0.76% | 1.61 | 94.7 | 8253 |
 | pwalk | Guest coloured 8/32, root kept out of guest colours | 23.80 / 135.44 | 135.78 | 0.64% | 6.83 | 88.8 | 8247 |
-| pwalk | Guest coloured 8/32, root coloured by the kernel | 22.53 / 544.98 | 552.18 | 0.41% | 7.20 | 73.6 | 8241 |
+| pwalk | Guest coloured 8/32, root coloured by the kernel | 22.12 / 584.07 | 587.44 | 0.30% | 7.20 | 69.0 | 8238 |
 
 ## S2: 100 stress-ng stressors x 30 s on the root cell
 
 ### Spatial isolation only (no colouring)
 
-100 stressor windows in 1 cycle(s) (97 exited 0). Over all periods: latency >100 us 0.000%, response >100 us 27.073%, worst latency 21.33 us, worst task time 949.54 us, worst response 957.41 us.
+300 stressor windows in 3 cycle(s) (297 exited 0). Over all periods: latency >100 us 0.000%, response >100 us 29.645%, worst latency 35.92 us, worst task time 949.54 us, worst response 957.41 us.
 
 Top 20 stressors by response-time deadline misses:
 
 | Stressor | Resp >100 us | Task avg/max (us) | Lat max (us) | L3 refills/period |
 |---|---|---|---|---|
-| matrix-3d | 100.00% | 483.18 / 782.15 | 21.33 | 918.0 |
-| vm-rw | 100.00% | 518.29 / 568.46 | 9.59 | 1026.9 |
-| stream | 100.00% | 380.52 / 453.15 | 8.13 | 1028.8 |
-| stack | 100.00% | 196.46 / 270.37 | 4.28 | 1031.3 |
-| far-branch | 100.00% | 111.77 / 150.59 | 1.78 | 1041.4 |
-| tree | 100.00% | 129.95 / 555.57 | 6.98 | 1032.9 |
-| randlist | 99.98% | 212.70 / 374.30 | 7.85 | 1033.8 |
-| prefetch | 99.98% | 126.56 / 340.17 | 17.46 | 1041.3 |
-| tsearch | 99.98% | 114.86 / 204.00 | 4.70 | 1025.9 |
-| ptr-chase | 99.97% | 130.82 / 372.37 | 2.81 | 1011.9 |
-| radixsort | 99.94% | 133.01 / 598.89 | 15.04 | 1032.9 |
-| llc-affinity | 99.93% | 333.17 / 610.72 | 18.61 | 1040.0 |
-| judy | 99.93% | 123.03 / 474.07 | 6.92 | 1026.9 |
-| bad-altstack | 99.88% | 116.65 / 170.65 | 15.13 | 958.3 |
-| cachehammer | 99.87% | 140.64 / 212.87 | 8.24 | 1029.8 |
-| mergesort | 99.83% | 263.97 / 590.59 | 9.98 | 1028.2 |
-| lockbus | 99.74% | 105.32 / 194.61 | 2.65 | 895.5 |
-| malloc | 99.61% | 143.00 / 388.41 | 5.63 | 1025.0 |
-| memfd | 99.44% | 371.42 / 531.63 | 7.44 | 1027.1 |
-| jpeg | 99.43% | 108.95 / 163.96 | 6.52 | 1003.2 |
+| stream | 100.00% | 379.43 / 466.56 | 18.18 | 1022.0 |
+| far-branch | 100.00% | 111.82 / 150.59 | 1.78 | 1043.3 |
+| prefetch | 99.99% | 127.69 / 349.04 | 18.05 | 1041.5 |
+| tree | 99.99% | 130.37 / 655.44 | 8.00 | 1033.0 |
+| llc-affinity | 99.96% | 333.09 / 636.87 | 18.61 | 1040.4 |
+| radixsort | 99.95% | 134.38 / 635.00 | 15.04 | 1033.5 |
+| vm-rw | 99.95% | 506.78 / 568.46 | 10.74 | 1023.1 |
+| stack | 99.95% | 195.48 / 478.41 | 10.72 | 1030.6 |
+| mergesort | 99.94% | 272.82 / 646.28 | 13.02 | 1028.2 |
+| bad-altstack | 99.91% | 117.66 / 210.28 | 15.13 | 960.0 |
+| cachehammer | 99.88% | 141.19 / 221.61 | 8.35 | 1030.5 |
+| randlist | 99.87% | 227.05 / 374.30 | 8.96 | 1034.0 |
+| tsearch | 99.85% | 114.16 / 226.33 | 4.70 | 1027.2 |
+| judy | 99.85% | 122.80 / 495.87 | 11.39 | 1025.9 |
+| matrix-3d | 99.83% | 506.93 / 889.28 | 35.92 | 919.6 |
+| ptr-chase | 99.83% | 126.97 / 605.81 | 12.46 | 1009.2 |
+| malloc | 99.74% | 143.00 / 388.41 | 5.63 | 1026.2 |
+| memfd | 99.63% | 369.53 / 534.91 | 8.81 | 1028.1 |
+| jpeg | 99.63% | 108.67 / 172.56 | 7.18 | 996.9 |
+| lockbus | 99.37% | 104.78 / 217.44 | 3.54 | 889.9 |
 
 ### Guest coloured 8/32, root kept out of guest colours
 
-100 stressor windows in 1 cycle(s) (99 exited 0). Over all periods: latency >100 us 0.000%, response >100 us 24.963%, worst latency 43.85 us, worst task time 885.81 us, worst response 892.91 us.
+300 stressor windows in 3 cycle(s) (298 exited 0). Over all periods: latency >100 us 0.000%, response >100 us 29.131%, worst latency 43.85 us, worst task time 997.52 us, worst response 1004.28 us.
 
 Top 20 stressors by response-time deadline misses:
 
 | Stressor | Resp >100 us | Task avg/max (us) | Lat max (us) | L3 refills/period |
 |---|---|---|---|---|
-| matrix-3d | 100.00% | 430.79 / 825.42 | 43.85 | 716.2 |
-| vm-rw | 100.00% | 513.31 / 576.07 | 9.44 | 1012.1 |
-| memfd | 100.00% | 365.32 / 555.24 | 9.15 | 1002.4 |
-| stream | 100.00% | 343.90 / 416.83 | 7.61 | 900.9 |
-| stack | 100.00% | 192.32 / 252.91 | 5.85 | 1023.1 |
-| opcode | 99.99% | 137.65 / 190.74 | 4.94 | 1024.9 |
-| llc-affinity | 99.92% | 230.03 / 508.09 | 19.85 | 675.9 |
-| bad-altstack | 99.92% | 128.38 / 205.69 | 3.87 | 1027.2 |
-| ptr-chase | 99.84% | 114.75 / 241.48 | 3.54 | 911.5 |
-| remap | 99.73% | 115.36 / 313.65 | 4.26 | 997.1 |
-| randlist | 99.55% | 225.92 / 379.52 | 7.91 | 1016.7 |
-| tree | 99.37% | 123.11 / 627.17 | 8.24 | 967.7 |
-| cache | 98.48% | 238.32 / 537.00 | 19.28 | 511.7 |
-| mergesort | 97.84% | 217.96 / 542.22 | 11.78 | 731.0 |
-| memrate | 96.99% | 247.60 / 737.59 | 10.19 | 1003.4 |
-| vm-addr | 94.97% | 470.73 / 885.81 | 13.07 | 802.3 |
-| tlb-shootdown | 94.67% | 271.82 / 624.35 | 9.59 | 808.9 |
-| vm | 93.74% | 470.12 / 706.41 | 13.52 | 964.1 |
-| numa | 93.73% | 279.38 / 712.89 | 12.41 | 970.9 |
-| radixsort | 89.74% | 115.34 / 539.63 | 6.96 | 947.3 |
+| matrix-3d | 100.00% | 464.23 / 880.05 | 43.85 | 796.3 |
+| vm-rw | 100.00% | 513.11 / 586.67 | 10.30 | 1018.3 |
+| memfd | 100.00% | 371.46 / 574.89 | 13.02 | 1001.2 |
+| stream | 100.00% | 353.58 / 459.96 | 8.57 | 928.4 |
+| stack | 100.00% | 194.45 / 278.04 | 5.85 | 1028.7 |
+| opcode | 100.00% | 137.52 / 201.89 | 4.94 | 1025.1 |
+| llc-affinity | 99.97% | 265.57 / 594.89 | 19.85 | 816.0 |
+| remap | 99.84% | 114.10 / 313.65 | 4.55 | 996.1 |
+| ptr-chase | 99.82% | 120.20 / 406.81 | 12.33 | 953.8 |
+| tree | 99.79% | 127.46 / 663.24 | 15.59 | 1003.5 |
+| bad-altstack | 99.77% | 128.45 / 208.94 | 3.87 | 1026.9 |
+| randlist | 99.72% | 229.41 / 380.28 | 7.92 | 1027.8 |
+| mergesort | 99.26% | 245.36 / 599.15 | 17.94 | 894.7 |
+| vm-addr | 98.11% | 495.22 / 997.52 | 30.70 | 856.0 |
+| tlb-shootdown | 97.59% | 308.17 / 642.00 | 12.39 | 920.8 |
+| vm | 97.37% | 478.75 / 706.41 | 15.80 | 995.1 |
+| numa | 97.34% | 292.47 / 750.92 | 12.41 | 1005.2 |
+| radixsort | 96.54% | 121.93 / 635.17 | 14.22 | 990.9 |
+| vm-segv | 95.84% | 133.21 / 266.39 | 7.91 | 979.7 |
+| malloc | 95.11% | 132.77 / 466.26 | 5.17 | 968.6 |
+
+### Guest coloured 8/32, root coloured by the kernel
+
+100 stressor windows in 1 cycle(s) (100 exited 0). Over all periods: latency >100 us 0.000%, response >100 us 19.045%, worst latency 32.85 us, worst task time 749.89 us, worst response 756.91 us.
+
+Top 20 stressors by response-time deadline misses:
+
+| Stressor | Resp >100 us | Task avg/max (us) | Lat max (us) | L3 refills/period |
+|---|---|---|---|---|
+| stream | 100.00% | 240.43 / 553.35 | 8.19 | 553.7 |
+| opcode | 100.00% | 132.33 / 352.28 | 15.05 | 1004.5 |
+| bad-altstack | 100.00% | 124.25 / 298.20 | 5.39 | 1008.9 |
+| matrix-3d | 99.98% | 260.85 / 694.41 | 32.85 | 420.6 |
+| vm-segv | 99.98% | 132.58 / 428.96 | 15.43 | 975.2 |
+| vm-rw | 99.98% | 441.66 / 547.26 | 10.63 | 847.8 |
+| llc-affinity | 99.92% | 205.76 / 522.74 | 17.30 | 560.2 |
+| memfd | 99.84% | 306.61 / 465.04 | 10.98 | 819.1 |
+| stack | 99.59% | 146.54 / 616.02 | 7.70 | 760.6 |
+| memthrash | 98.90% | 187.54 / 728.20 | 14.07 | 926.8 |
+| tlb-shootdown | 98.49% | 283.04 / 610.11 | 11.65 | 557.1 |
+| vm | 88.89% | 337.50 / 644.17 | 16.35 | 587.1 |
+| malloc | 88.46% | 121.99 / 447.72 | 4.52 | 868.7 |
+| numa | 88.33% | 238.12 / 585.94 | 10.13 | 799.5 |
+| vm-addr | 83.72% | 274.47 / 731.98 | 17.44 | 350.5 |
+| remap | 81.14% | 109.27 / 374.93 | 4.44 | 933.2 |
+| cache | 71.04% | 181.36 / 541.39 | 13.54 | 308.7 |
+| memrate | 69.17% | 150.29 / 749.89 | 8.22 | 760.8 |
+| randlist | 67.19% | 130.89 / 345.31 | 16.20 | 530.6 |
+| mergesort | 61.60% | 143.58 / 524.70 | 13.41 | 314.3 |
 
 ## S4: UnixBench on the root cell
 

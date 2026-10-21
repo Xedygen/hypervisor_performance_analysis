@@ -1,0 +1,8 @@
+2026-10-04 15:47:09 S2 repeat start, temp 36400
+2026-10-04 15:47:09 === config colhog (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+2026-10-04 15:47:16 guest cell running (rpi5-rtbench-col ), governor performance
+2026-10-04 15:47:18 colorhog: holding 127 MB in colours 24-31 (returned 384 MB), MemAvailable 441 MB
+2026-10-04 15:47:18 s2 cache rep 2 hung the board earlier, skipping
+2026-10-04 17:32:26 === config plain (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+2026-10-04 17:32:33 guest cell running (rpi5-rtbench ), governor performance
+2026-10-04 19:19:36 S2 repeat done, temp 46300

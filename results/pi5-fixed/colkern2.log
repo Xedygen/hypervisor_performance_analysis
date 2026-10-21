@@ -1,0 +1,4 @@
+2026-10-04 13:39:14 colkern S2 (jailhouse_colours=24-31 cma=16M )
+2026-10-04 13:39:14 === config colkern (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+2026-10-04 13:39:20 guest cell running (rpi5-rtbench-col ), governor performance
+2026-10-04 14:32:55 colkern S2 done
