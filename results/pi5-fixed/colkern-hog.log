@@ -1,0 +1,5 @@
+2026-10-21 18:31:28 colkern-hog start, temp 42450
+2026-10-21 18:31:28 === config colkern-hog (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+2026-10-21 18:31:34 guest cell running (rpi5-rtbench-col ), governor performance
+2026-10-21 18:31:36 colorhog: holding 1 MB in colours 24-31 (returned 318 MB), MemAvailable 394 MB
+2026-10-21 19:05:14 colkern-hog done, temp 44100

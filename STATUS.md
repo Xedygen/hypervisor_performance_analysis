@@ -137,6 +137,14 @@ Full S3 as config `colkern` (S1 300 s + S3 1 run, `results/pi5-fixed/`): better 
 maxima under light loads (`memcpy` 641 vs 152 us). S3 x3 (2026-10-04): averages hold in every pass;
 the higher maxima recur under idle (215/366/285 us vs ~140) and `pwalk` (545/584/382 vs ~135), the `memcpy`
 one was pass 1 only. Miss rates stay at or below colorhog's (0.1-0.4 %), so these are rare single periods.
+**Cause found 2026-10-21: proactive compaction.** The colour holes cap free blocks at order 4 outside the
+64 MB pool, so `kcompactd` keeps compacting (`compaction_proactiveness` 20) and migrates thousands of pages in
+bursts. Every long period with counter data fell in a second with such a burst (`pwalk`: 4000-7000 pages).
+Probes (`experiments/pi_colkern_probe.sh`, S1 300 s x3 + S3 x3 each, `results/pi5-fixed/colkern-*`):
+colorhog on top (`colkern-hog`) can take only 1 MB and changes nothing (93k pages migrated; long periods
+idle 5, `pwalk` 8, max 539 us). With `vm.compaction_proactiveness=0` (`colkern-nocompact`): 0 pages migrated,
+no period above 180 us under idle/`memcpy`/`pwalk` (max 170/162/168 us, colorhog level), averages unchanged
+(`cache` 189 us, `stream` 214 us, `vm` 321 us).
 
 jailhouse-rt cannot colour the root cell: `hypervisor/setup.c` maps the root memory regions 1:1, and
 colouring works by mapping scattered physical fragments to contiguous cell addresses, which is impossible
