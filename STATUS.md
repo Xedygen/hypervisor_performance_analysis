@@ -148,6 +148,10 @@ no period above 180 us under idle/`memcpy`/`pwalk` (max 170/162/168 us, colorhog
 S2 x3 with compaction off (2026-10-21): 18.8 % response misses (colkern 19.2 %, colorhog 29.2 %), worst
 response 765 us (804), 20 stressors above 50 %: under load compaction barely matters, it only spoiled the
 idle and light-load tail.
+Fix (2026-10-22): `scripts/colkern-nocompact.service` (installed and enabled on the Pi) sets
+`vm.compaction_proactiveness=0` at boot only when the cmdline has `jailhouse_colours=`; the normal kernel keeps
+the default 20. A kernel-side fix cannot avoid the fragmentation: reserving 32 KB of every 128 KB always leaves
+96 KB gaps, so outside the 64 MB pool no free block exceeds order 4.
 
 jailhouse-rt cannot colour the root cell: `hypervisor/setup.c` maps the root memory regions 1:1, and
 colouring works by mapping scattered physical fragments to contiguous cell addresses, which is impossible

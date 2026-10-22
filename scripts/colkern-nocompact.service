@@ -1,0 +1,10 @@
+[Unit]
+Description=No proactive compaction under the root-colour kernel (its migration bursts evict guest colours)
+ConditionKernelCommandLine=jailhouse_colours
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'echo 0 > /proc/sys/vm/compaction_proactiveness'
+
+[Install]
+WantedBy=multi-user.target
