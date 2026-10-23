@@ -24,6 +24,7 @@ CONFIGS = [  # (dir, legend label, colour)
     ("col", "Guest coloured only (8/32)", "#eb6834"),
     ("colhog", "Guest + root partitioned", "#1baf7a"),
     ("colkern", "Guest + root (kernel) partitioned", "#8a3ffc"),
+    ("colkern-nocompact", "Same, compaction off", "#4a1d96"),
 ]
 LOADS = ["idle", "cache", "stream", "memcpy", "vm", "pwalk"]
 # loads get their own hues (validated light-mode set, below 3:1 contrast, so
@@ -141,8 +142,12 @@ def fig_s2(res, runs, out):
         rows = [r for r in runs.get(cfg, []) if r["scenario"] == "s2"]
         return {s: combined(rows, load=s) for s in {r["load"] for r in rows}}
 
-    plain, hog = per_stressor("plain"), per_stressor("colhog")
-    if not plain or not hog:
+    # plain, colhog and colkern where they have S2 runs (the compaction-off
+    # variant is within 0.4 points of colkern: summary.md has it)
+    plain = per_stressor("plain")
+    series = [(lab, col, per) for d, lab, col in (CONFIGS[0], CONFIGS[2], CONFIGS[3])
+              if (per := per_stressor(d))]
+    if not plain or len(series) < 2:
         return
     # cyclictest (Linux guest) rarely misses the deadline: rank by max latency
     if is_cyclictest(runs):
@@ -155,31 +160,32 @@ def fig_s2(res, runs, out):
     top = sorted(plain, key=lambda s: metric(plain[s]), reverse=True)[:20][::-1]
     fig, ax = plt.subplots(figsize=(6.4, 6))
     y = range(len(top))
-    ax.barh([i + 0.2 for i in y], [metric(plain[s]) for s in top], height=0.38,
-            color=CONFIGS[0][2], label=CONFIGS[0][1], edgecolor=SURFACE, linewidth=1)
-    ax.barh([i - 0.2 for i in y], [metric(hog[s]) if s in hog else 0 for s in top],
-            height=0.38, color=CONFIGS[2][2], label=CONFIGS[2][1], edgecolor=SURFACE, linewidth=1)
+    h = 0.8 / len(series)
+    for k, (lab, col, per) in enumerate(series):  # first series on top of each group
+        off = (len(series) - 1) / 2 * h - k * h
+        ax.barh([i + off for i in y], [metric(per[s]) if s in per else 0 for s in top],
+                height=h * 0.95, color=col, label=lab, edgecolor=SURFACE, linewidth=1)
     ax.set_yticks(list(y), top)
     if not is_cyclictest(runs):
         ax.set_xlim(0, 105)
     ax.grid(axis="y", visible=False)
     ax.set_xlabel(xlabel)
     ax.set_title(title, loc="left")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.4, -0.08), ncol=2, fontsize=8)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.4, -0.08), ncol=len(series), fontsize=8)
     save(fig, out, "s2_top_stressors")
     if is_cyclictest(runs):  # no PMU counts in the Linux guest
         return
 
     # thesis Fig. 4.9/4.10 analogue: miss rate against the mechanism, per stressor
     fig, ax = plt.subplots(figsize=(6.4, 4))
-    for (d, lab, col), per in ((CONFIGS[0], plain), (CONFIGS[2], hog)):
+    for lab, col, per in series:
         ax.scatter([c["l3_refill_per_period"] for c in per.values()],
                    [c["resp_over_pct"] for c in per.values()],
                    s=22, color=col, label=lab, edgecolor=SURFACE, linewidth=0.8, alpha=0.9)
     ax.set_xlabel("Guest L3 refills per period (one dot per stressor)")
     ax.set_ylabel("Periods missing the deadline (%)")
     ax.set_title("S2: deadline misses follow L3 misses", loc="left")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=2, fontsize=8)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=len(series), fontsize=8)
     save(fig, out, "s2_misses_vs_l3")
 
 

@@ -8,6 +8,7 @@
 | Guest coloured 8/32, root unrestricted | 1 | 0.30 / 0.30 / 1.07 | 0.000% | 20.69 / 144.74 | 145.09 | 0.343% |
 | Guest coloured 8/32, root kept out of guest colours | 1 | 0.30 / 0.30 / 1.28 | 0.000% | 20.54 / 174.87 | 175.26 | 0.312% |
 | Guest coloured 8/32, root coloured by the kernel | 1 | 0.30 / 0.30 / 6.04 | 0.000% | 20.70 / 449.72 | 453.67 | 0.310% |
+| Same, proactive compaction off | 3 | 0.30 / 0.30 / 7.74 | 0.000% | 22.52 / 170.50 | 171.06 | 0.562% |
 
 ## S3: targeted memory interference (3 root cores), per load
 
@@ -19,26 +20,32 @@ Per period: task = pointer-chase control task; L3 refills and bus accesses are P
 | idle | Guest coloured 8/32, root unrestricted | 20.74 / 140.13 | 140.50 | 0.38% | 1.67 | 53.6 | 8259 |
 | idle | Guest coloured 8/32, root kept out of guest colours | 20.45 / 146.02 | 146.37 | 0.30% | 6.80 | 50.1 | 8249 |
 | idle | Guest coloured 8/32, root coloured by the kernel | 20.34 / 365.93 | 369.59 | 0.22% | 4.20 | 49.5 | 8246 |
+| idle | Same, proactive compaction off | 22.51 / 148.61 | 149.19 | 0.61% | 1.94 | 74.3 | 8248 |
 | cache | Spatial isolation only (no colouring) | 379.01 / 588.05 | 594.48 | 99.29% | 16.72 | 874.5 | 7557 |
 | cache | Guest coloured 8/32, root unrestricted | 439.03 / 586.72 | 591.87 | 99.88% | 22.26 | 1025.8 | 8295 |
 | cache | Guest coloured 8/32, root kept out of guest colours | 232.44 / 554.92 | 558.96 | 89.36% | 10.96 | 469.0 | 8277 |
 | cache | Guest coloured 8/32, root coloured by the kernel | 180.32 / 554.91 | 561.46 | 74.52% | 12.44 | 300.6 | 8296 |
+| cache | Same, proactive compaction off | 188.66 / 526.55 | 531.15 | 71.90% | 19.39 | 347.6 | 8295 |
 | stream | Spatial isolation only (no colouring) | 386.93 / 477.57 | 482.61 | 100.00% | 8.44 | 1025.8 | 8468 |
 | stream | Guest coloured 8/32, root unrestricted | 387.72 / 503.39 | 509.37 | 99.96% | 12.39 | 1027.3 | 8456 |
 | stream | Guest coloured 8/32, root kept out of guest colours | 306.99 / 415.35 | 420.43 | 100.00% | 9.46 | 790.3 | 8293 |
 | stream | Guest coloured 8/32, root coloured by the kernel | 212.02 / 630.52 | 635.80 | 100.00% | 18.72 | 461.3 | 8302 |
+| stream | Same, proactive compaction off | 214.21 / 412.33 | 416.69 | 99.98% | 16.30 | 489.6 | 8290 |
 | memcpy | Spatial isolation only (no colouring) | 13.91 / 110.56 | 111.20 | 0.00% | 1.89 | 7.3 | 6365 |
 | memcpy | Guest coloured 8/32, root unrestricted | 21.27 / 145.07 | 145.59 | 0.43% | 1.69 | 59.4 | 8251 |
 | memcpy | Guest coloured 8/32, root kept out of guest colours | 20.91 / 151.91 | 152.37 | 0.29% | 0.89 | 55.2 | 8246 |
 | memcpy | Guest coloured 8/32, root coloured by the kernel | 20.66 / 640.67 | 647.87 | 0.09% | 7.20 | 53.0 | 8238 |
+| memcpy | Same, proactive compaction off | 23.40 / 162.09 | 162.41 | 0.42% | 2.42 | 84.4 | 8240 |
 | vm | Spatial isolation only (no colouring) | 482.69 / 741.87 | 747.59 | 96.34% | 15.93 | 994.7 | 8216 |
 | vm | Guest coloured 8/32, root unrestricted | 496.60 / 753.44 | 758.85 | 99.91% | 14.41 | 1026.8 | 8356 |
 | vm | Guest coloured 8/32, root kept out of guest colours | 374.80 / 682.87 | 687.91 | 91.69% | 17.55 | 725.6 | 8230 |
 | vm | Guest coloured 8/32, root coloured by the kernel | 334.04 / 671.57 | 677.17 | 89.82% | 17.46 | 561.5 | 8259 |
+| vm | Same, proactive compaction off | 321.01 / 637.81 | 642.48 | 90.04% | 16.87 | 587.6 | 8255 |
 | pwalk | Spatial isolation only (no colouring) | 15.24 / 113.13 | 113.74 | 0.02% | 2.89 | 21.8 | 6375 |
 | pwalk | Guest coloured 8/32, root unrestricted | 24.32 / 157.26 | 157.78 | 0.76% | 1.61 | 94.7 | 8253 |
 | pwalk | Guest coloured 8/32, root kept out of guest colours | 23.80 / 135.44 | 135.78 | 0.64% | 6.83 | 88.8 | 8247 |
 | pwalk | Guest coloured 8/32, root coloured by the kernel | 22.12 / 584.07 | 587.44 | 0.30% | 7.20 | 69.0 | 8238 |
+| pwalk | Same, proactive compaction off | 25.18 / 168.65 | 169.56 | 0.79% | 3.15 | 103.8 | 8239 |
 
 ## S2: 100 stress-ng stressors x 30 s on the root cell
 
@@ -128,6 +135,35 @@ Top 20 stressors by response-time deadline misses:
 | remap | 64.56% | 106.39 / 410.00 | 11.81 | 920.4 |
 | randlist | 64.33% | 124.21 / 362.19 | 16.20 | 511.0 |
 | memrate | 63.72% | 140.52 / 795.61 | 9.61 | 733.0 |
+
+### Same, proactive compaction off
+
+300 stressor windows in 3 cycle(s) (300 exited 0). Over all periods: latency >100 us 0.000%, response >100 us 18.804%, worst latency 46.19 us, worst task time 755.98 us, worst response 765.28 us.
+
+Top 20 stressors by response-time deadline misses:
+
+| Stressor | Resp >100 us | Task avg/max (us) | Lat max (us) | L3 refills/period |
+|---|---|---|---|---|
+| bad-altstack | 100.00% | 126.93 / 209.72 | 4.24 | 1009.6 |
+| stream | 99.99% | 274.80 / 403.69 | 21.13 | 691.5 |
+| matrix-3d | 99.98% | 285.13 / 648.52 | 46.19 | 493.1 |
+| memfd | 99.97% | 300.77 / 452.48 | 15.24 | 838.8 |
+| vm-segv | 99.86% | 127.35 / 238.54 | 7.33 | 972.9 |
+| vm-rw | 99.80% | 421.06 / 505.50 | 12.85 | 856.8 |
+| llc-affinity | 99.64% | 220.83 / 524.50 | 22.55 | 660.3 |
+| opcode | 99.39% | 133.39 / 231.96 | 6.68 | 1010.6 |
+| memthrash | 97.70% | 186.00 / 755.98 | 11.46 | 921.8 |
+| tlb-shootdown | 95.57% | 244.41 / 548.94 | 12.74 | 575.1 |
+| malloc | 92.91% | 124.95 / 332.78 | 15.31 | 894.6 |
+| vm | 88.10% | 343.30 / 627.76 | 16.81 | 636.7 |
+| numa | 83.35% | 219.22 / 548.30 | 10.55 | 752.7 |
+| cache | 82.28% | 207.17 / 548.74 | 11.17 | 383.7 |
+| vm-addr | 76.19% | 248.83 / 716.89 | 13.81 | 334.0 |
+| memrate | 70.42% | 152.08 / 683.57 | 10.00 | 771.4 |
+| stack | 66.66% | 109.96 / 262.57 | 5.68 | 579.2 |
+| mergesort | 58.43% | 148.59 / 519.70 | 12.17 | 405.8 |
+| randlist | 56.06% | 117.02 / 359.30 | 8.39 | 480.9 |
+| remap | 53.14% | 103.64 / 302.78 | 4.70 | 908.4 |
 
 ## S4: UnixBench on the root cell
 
