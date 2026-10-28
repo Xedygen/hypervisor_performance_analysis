@@ -92,6 +92,21 @@ pointer-chase control task, 100 us deadline); all numbers below are the fixed-fr
   89 % -> 0.6 %, `stream` 100 % -> 0 %, `vm` 92 % -> 2.8 % (`figures/e4_memguard`). Spatial isolation
   alone at 1000: `cache` 5.4 %, `vm` 36 %, `stream` 84 %. Cost: the root's `cache` stressor drops to
   ~8 % of its throughput at 1000 (79 % at 20000).
+  Caveat: the colhog `vm` run at 1000 counts only 25 of ~60 windows (the root-side console logger was starved
+  and its lines arrived after `END`); the other E4 runs have all their windows.
+- **colkern + MemGuard (2026-10-28, `experiments/pi_colkern_mg.sh`, compaction off)**: S2 x3 at budget 1000:
+  **0.075 % response misses** (colkern alone 18.8 %, colorhog 29.2 %), worst response 561 us, no stressor above
+  4 % (`vm` 3.5 %, `cache` 1.6 %, `memfd` 1.0 %, `stream` 0.03 %). 292 of 300 runs: the campaign was stopped
+  8 stressors before the end of cycle 3. `memrate` drives the 576 MB root into the OOM killer under the
+  throttling (sshd stalls for a minute, the run still exits 0). E4 under colkern (`extra-e4-mg*-colkern`, 1 run
+  each): at 1000 `cache` 3.5 %, `stream` 15.1 %, `vm` 15.9 % (colorhog 0.6 / 0 / 2.8 %). That E4 `stream`
+  run conflicts with S2's `stream` (0 %): same guest L3 refills (~300/period) but twice the task time (75-85
+  vs 42 us), steady over the whole minute. It ran ~10 min after boot; unregulated DRAM traffic (boot-time I/O
+  or DMA, which MemGuard does not count) is a guess, not checked. `experiments/pi_e4_repeat.sh` adds reps 2-3.
+- **S4 under colkern (2026-10-28)**: UnixBench index 1459 / 3275 (1 / 3 copies), 4.2 % / 3.4 % below bare
+  Linux (plain Jailhouse root 3.3 % / 3.7 %): taking 192 MB and 8 of 32 L3 colours from the root costs about
+  nothing overall. Exception: Process Creation 26 % below bare (plain 6 %), likely because outside the 64 MB
+  pool no free block exceeds order 4.
 - **Linux guest with cyclictest (2026-10-02, fixed 2.4 GHz, `results/pi5-linux/`)**: 1 kHz, priority 95,
   S1 300 s + S3 60 s per load, 1 run each. No sample above 100 us in any config. Idle max 11-18 us;
   root load raises the max to 63 us (`cache`), 54 us (`stream`), 79 us (`vm`) with spatial isolation
