@@ -25,6 +25,7 @@ CONFIGS = [  # (dir, legend label, colour)
     ("colhog", "Guest + root partitioned", "#1baf7a"),
     ("colkern", "Guest + root (kernel) partitioned", "#8a3ffc"),
     ("colkern-nocompact", "Same, compaction off", "#4a1d96"),
+    ("colkern-mg1000", "Same + MemGuard 1000", "#d6336c"),
 ]
 LOADS = ["idle", "cache", "stream", "memcpy", "vm", "pwalk"]
 # loads get their own hues (validated light-mode set, below 3:1 contrast, so
@@ -113,7 +114,8 @@ def fig_s3_cyclictest(series, out):
 
 
 def fig_s3(res, runs, out):
-    series = [(lab, col, runs[d]) for d, lab, col in CONFIGS if runs.get(d)]
+    series = [(lab, col, runs[d]) for d, lab, col in CONFIGS
+              if any(r["scenario"] == "s3" for r in runs.get(d, []))]
     if is_cyclictest(runs):
         return fig_s3_cyclictest(series, out)
     fig, axes = plt.subplots(1, 3, figsize=(13, 3.8))
@@ -145,7 +147,7 @@ def fig_s2(res, runs, out):
     # plain, colhog and colkern where they have S2 runs (the compaction-off
     # variant is within 0.4 points of colkern: summary.md has it)
     plain = per_stressor("plain")
-    series = [(lab, col, per) for d, lab, col in (CONFIGS[0], CONFIGS[2], CONFIGS[3])
+    series = [(lab, col, per) for d, lab, col in (CONFIGS[0], CONFIGS[2], CONFIGS[3], CONFIGS[5])
               if (per := per_stressor(d))]
     if not plain or len(series) < 2:
         return
@@ -281,13 +283,16 @@ def fig_extras(res, out):
     budgets = [None, 20000, 5000, 1000]
     if not any(f"e4-mg{b}-plain" in ex for b in budgets[1:]):
         return
-    fig, axes = plt.subplots(1, 2, figsize=(10, 3.6), sharey=True)
-    for ax, (suffix, title) in zip(axes, (("plain", CONFIGS[0][1]),
-                                          ("colhog", CONFIGS[2][1] + " (8/32)"))):
+    # (suffix of the extra-e4 dirs, config of the "off" point, title)
+    panels = [("plain", "plain", CONFIGS[0][1]), ("colhog", "colhog", CONFIGS[2][1] + " (8/32)")]
+    if any(f"e4-mg{b}-colkern" in ex for b in budgets[1:]):
+        panels.append(("colkern", "colkern-nocompact", CONFIGS[3][1] + " (8/32)"))
+    fig, axes = plt.subplots(1, len(panels), figsize=(5 * len(panels), 3.6), sharey=True)
+    for ax, (suffix, off, title) in zip(axes, panels):
         for load in ["cache", "stream", "vm"]:
             pts = []
             for x, b in enumerate(budgets):
-                rows = main_s3(res, suffix) if b is None else ex.get(f"e4-mg{b}-{suffix}", [])
+                rows = main_s3(res, off) if b is None else ex.get(f"e4-mg{b}-{suffix}", [])
                 if (c := combined(rows, load=load)):
                     pts.append((x, c["resp_over_pct"]))
             if pts:  # legend, not end labels: the lines meet near 0 %

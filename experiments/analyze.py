@@ -15,6 +15,7 @@ CONFIGS = [
     ("colhog", "Guest coloured 8/32, root kept out of guest colours"),
     ("colkern", "Guest coloured 8/32, root coloured by the kernel"),
     ("colkern-nocompact", "Same, proactive compaction off"),
+    ("colkern-mg1000", "Same, compaction off, MemGuard 1000 on the root"),
 ]
 W_RE = re.compile(
     r"^(?P<t>\d+\.\d+) W \d+ lat (?P<lmin>\d+) (?P<lavg>\d+) (?P<lmax>\d+) (?P<lover>\d+) "
@@ -216,20 +217,28 @@ def main(res):
     # S4
     bare = unixbench_scores(res / "bare" / "unixbench-bare.txt")
     jh = unixbench_scores(res / "plain" / "unixbench-jailhouse.txt")
+    # root cell under the root-colour kernel (576 MB, 24 of 32 L3 colours)
+    ck = unixbench_scores(res / "colkern-nocompact" / "unixbench-colkern.txt")
+    ovr = lambda b, j: f"{100 * (b - j) / b:.1f}%" if b and j else "n/a"
     md += ["## S4: UnixBench on the root cell", "",
-           "| Copies | Plain Linux (3 CPUs, no hypervisor) | Jailhouse root cell | Overhead |",
-           "|---|---|---|---|"]
-    for copies in sorted(set(bare) | set(jh)):
+           "| Copies | Plain Linux (3 CPUs, no hypervisor) | Jailhouse root cell | Overhead | "
+           "Root-colour kernel root cell | Overhead |",
+           "|---|---|---|---|---|---|"]
+    for copies in sorted(set(bare) | set(jh) | set(ck)):
         b = bare.get(copies, (None, {}))[0]
         j = jh.get(copies, (None, {}))[0]
-        ov = f"{100 * (b - j) / b:.1f}%" if b and j else "n/a"
-        md.append(f"| {copies} | {b if b else 'n/a'} | {j if j else 'n/a'} | {ov} |")
+        k = ck.get(copies, (None, {}))[0]
+        md.append(f"| {copies} | {b if b else 'n/a'} | {j if j else 'n/a'} | {ovr(b, j)} | "
+                  f"{k if k else 'n/a'} | {ovr(b, k)} |")
     if bare and jh:
-        md += ["", "Per test (index, 3 copies):", "", "| Test | Plain | Jailhouse | Overhead |", "|---|---|---|---|"]
+        md += ["", "Per test (index, 3 copies):", "",
+               "| Test | Plain | Jailhouse | Overhead | Root-colour kernel | Overhead |",
+               "|---|---|---|---|---|---|"]
         for test, b in bare.get(3, (None, {}))[1].items():
             j = jh.get(3, (None, {}))[1].get(test)
+            k = ck.get(3, (None, {}))[1].get(test)
             if j:
-                md.append(f"| {test} | {b} | {j} | {100 * (b - j) / b:.1f}% |")
+                md.append(f"| {test} | {b} | {j} | {ovr(b, j)} | {k if k else 'n/a'} | {ovr(b, k)} |")
 
     # follow-up experiments (pi_extra.sh): one row per config and load
     extras = sorted(d for d in res.glob("extra-*") if (d / "markers.log").exists())
