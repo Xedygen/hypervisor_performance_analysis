@@ -33,6 +33,7 @@ already_run() {
 temp() { cat /sys/class/thermal/thermal_zone0/temp; }
 wait_cool() { while [ "$(temp)" -gt 60000 ]; do sleep 5; done; }
 check_thermal() {
+	[ -e "$RES/STOP" ] && { log "STOP file found, ending"; exit 0; }
 	if [ -e /run/thermal-abort ]; then
 		mark THERMAL "$(tail -1 /run/thermal-abort)"
 		log "thermal guard fired: $(tail -1 /run/thermal-abort)"
