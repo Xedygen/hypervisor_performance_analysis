@@ -167,27 +167,27 @@ Top 20 stressors by response-time deadline misses:
 
 ## S4: UnixBench on the root cell
 
-| Copies | Plain Linux (3 CPUs, no hypervisor) | Jailhouse root cell | Overhead |
-|---|---|---|---|
-| 1 | 1523.0 | 1473.5 | 3.3% |
-| 3 | 3389.8 | 3263.1 | 3.7% |
+| Copies | Plain Linux (3 CPUs, no hypervisor) | Jailhouse root cell | Overhead | Root-colour kernel root cell | Overhead |
+|---|---|---|---|---|---|
+| 1 | 1523.0 | 1473.5 | 3.3% | n/a | n/a |
+| 3 | 3389.8 | 3263.1 | 3.7% | n/a | n/a |
 
 Per test (index, 3 copies):
 
-| Test | Plain | Jailhouse | Overhead |
-|---|---|---|---|
-| Dhrystone 2 using register variables | 9057.2 | 9055.7 | 0.0% |
-| Double-Precision Whetstone | 3818.4 | 3815.3 | 0.1% |
-| Execl Throughput | 2588.5 | 2539.1 | 1.9% |
-| File Copy 1024 bufsize 2000 maxblocks | 4206.7 | 3971.0 | 5.6% |
-| File Copy 256 bufsize 500 maxblocks | 5156.2 | 5133.2 | 0.4% |
-| File Copy 4096 bufsize 8000 maxblocks | 2962.9 | 3188.7 | -7.6% |
-| Pipe Throughput | 3515.6 | 3517.7 | -0.1% |
-| Pipe-based Context Switching | 1462.5 | 1101.0 | 24.7% |
-| Process Creation | 1752.7 | 1639.8 | 6.4% |
-| Shell Scripts (1 concurrent) | 4820.8 | 4510.1 | 6.4% |
-| Shell Scripts (8 concurrent) | 4396.3 | 4254.9 | 3.2% |
-| System Call Overhead | 2094.7 | 2096.8 | -0.1% |
+| Test | Plain | Jailhouse | Overhead | Root-colour kernel | Overhead |
+|---|---|---|---|---|---|
+| Dhrystone 2 using register variables | 9057.2 | 9055.7 | 0.0% | n/a | n/a |
+| Double-Precision Whetstone | 3818.4 | 3815.3 | 0.1% | n/a | n/a |
+| Execl Throughput | 2588.5 | 2539.1 | 1.9% | n/a | n/a |
+| File Copy 1024 bufsize 2000 maxblocks | 4206.7 | 3971.0 | 5.6% | n/a | n/a |
+| File Copy 256 bufsize 500 maxblocks | 5156.2 | 5133.2 | 0.4% | n/a | n/a |
+| File Copy 4096 bufsize 8000 maxblocks | 2962.9 | 3188.7 | -7.6% | n/a | n/a |
+| Pipe Throughput | 3515.6 | 3517.7 | -0.1% | n/a | n/a |
+| Pipe-based Context Switching | 1462.5 | 1101.0 | 24.7% | n/a | n/a |
+| Process Creation | 1752.7 | 1639.8 | 6.4% | n/a | n/a |
+| Shell Scripts (1 concurrent) | 4820.8 | 4510.1 | 6.4% | n/a | n/a |
+| Shell Scripts (8 concurrent) | 4396.3 | 4254.9 | 3.2% | n/a | n/a |
+| System Call Overhead | 2094.7 | 2096.8 | -0.1% | n/a | n/a |
 
 ## Follow-up experiments
 
@@ -239,6 +239,10 @@ e1 = colour-share sweep, e2 = working-set sweep, e3 = 2+2 core split, e4 = MemGu
 | e4-mg1000-colhog | cache | 1 | 62.91 / 514.76 | 0.58% | 5.59 | 555.6 | 8261 |
 | e4-mg1000-colhog | stream | 1 | 38.75 / 98.04 | 0.00% | 1.20 | 273.1 | 8270 |
 | e4-mg1000-colhog | vm | 1 | 43.31 / 458.11 | 2.77% | 8.43 | 263.9 | 8280 |
+| e4-mg1000-colkern | idle | 1 | 25.43 / 76.00 | 0.00% | 1.15 | 111.6 | 8239 |
+| e4-mg1000-colkern | cache | 1 | 37.42 / 282.43 | 3.49% | 7.04 | 171.2 | 8249 |
+| e4-mg1000-colkern | stream | 1 | 74.46 / 343.15 | 15.11% | 7.11 | 299.1 | 8271 |
+| e4-mg1000-colkern | vm | 1 | 66.16 / 391.63 | 15.91% | 11.63 | 276.9 | 8261 |
 | e4-mg1000-plain | idle | 1 | 13.90 / 37.11 | 0.00% | 0.78 | 7.3 | 6363 |
 | e4-mg1000-plain | cache | 1 | 45.83 / 488.63 | 5.40% | 7.42 | 280.1 | 6421 |
 | e4-mg1000-plain | stream | 1 | 130.86 / 264.35 | 84.06% | 8.22 | 862.1 | 8014 |
@@ -247,6 +251,10 @@ e1 = colour-share sweep, e2 = working-set sweep, e3 = 2+2 core split, e4 = MemGu
 | e4-mg20000-colhog | cache | 1 | 195.82 / 542.72 | 68.01% | 10.31 | 454.0 | 8283 |
 | e4-mg20000-colhog | stream | 1 | 267.96 / 423.74 | 100.00% | 7.80 | 643.2 | 8233 |
 | e4-mg20000-colhog | vm | 1 | 389.85 / 675.30 | 90.46% | 16.31 | 736.3 | 8222 |
+| e4-mg20000-colkern | idle | 1 | 20.30 / 154.15 | 0.27% | 2.52 | 49.8 | 8246 |
+| e4-mg20000-colkern | cache | 1 | 270.85 / 546.59 | 96.55% | 11.50 | 443.3 | 8275 |
+| e4-mg20000-colkern | stream | 1 | 221.87 / 416.61 | 100.00% | 15.09 | 495.8 | 8296 |
+| e4-mg20000-colkern | vm | 1 | 316.78 / 609.22 | 88.81% | 13.54 | 574.2 | 8252 |
 | e4-mg20000-plain | idle | 1 | 13.88 / 108.91 | 0.01% | 1.11 | 6.9 | 6376 |
 | e4-mg20000-plain | cache | 1 | 281.02 / 577.96 | 83.10% | 10.09 | 800.0 | 7176 |
 | e4-mg20000-plain | stream | 1 | 395.78 / 491.89 | 100.00% | 11.83 | 1030.6 | 8458 |
@@ -255,6 +263,10 @@ e1 = colour-share sweep, e2 = working-set sweep, e3 = 2+2 core split, e4 = MemGu
 | e4-mg5000-colhog | cache | 1 | 104.74 / 482.94 | 15.95% | 7.15 | 611.5 | 8281 |
 | e4-mg5000-colhog | stream | 1 | 238.76 / 364.57 | 97.80% | 7.26 | 603.7 | 8236 |
 | e4-mg5000-colhog | vm | 1 | 186.03 / 651.89 | 62.23% | 15.35 | 586.2 | 8249 |
+| e4-mg5000-colkern | idle | 1 | 22.15 / 146.69 | 0.07% | 1.85 | 70.7 | 8243 |
+| e4-mg5000-colkern | cache | 1 | 71.19 / 475.31 | 22.58% | 16.54 | 184.0 | 8269 |
+| e4-mg5000-colkern | stream | 1 | 227.93 / 391.85 | 99.97% | 19.09 | 507.8 | 8291 |
+| e4-mg5000-colkern | vm | 1 | 267.48 / 588.87 | 80.45% | 21.44 | 503.9 | 8261 |
 | e4-mg5000-plain | idle | 1 | 14.13 / 76.11 | 0.00% | 0.78 | 10.2 | 6372 |
 | e4-mg5000-plain | cache | 1 | 87.51 / 569.44 | 13.93% | 8.93 | 563.2 | 6681 |
 | e4-mg5000-plain | stream | 1 | 186.39 / 450.56 | 99.10% | 7.96 | 1028.5 | 8432 |
