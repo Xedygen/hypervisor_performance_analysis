@@ -7,3 +7,5 @@
 2026-10-28 16:47:57 guest cell running (rpi5-rtbench-col ), governor performance
 2026-10-28 16:52:08 === config colkern-nocompact (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
 2026-10-28 16:52:15 guest cell running (rpi5-rtbench-col ), governor performance
+2026-10-28 17:48:20 === config colkern-mg1000 (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+2026-10-28 17:48:27 guest cell running (rpi5-rtbench-col ), governor performance

@@ -169,25 +169,25 @@ Top 20 stressors by response-time deadline misses:
 
 | Copies | Plain Linux (3 CPUs, no hypervisor) | Jailhouse root cell | Overhead | Root-colour kernel root cell | Overhead |
 |---|---|---|---|---|---|
-| 1 | 1523.0 | 1473.5 | 3.3% | n/a | n/a |
-| 3 | 3389.8 | 3263.1 | 3.7% | n/a | n/a |
+| 1 | 1523.0 | 1473.5 | 3.3% | 1459.0 | 4.2% |
+| 3 | 3389.8 | 3263.1 | 3.7% | 3275.2 | 3.4% |
 
 Per test (index, 3 copies):
 
 | Test | Plain | Jailhouse | Overhead | Root-colour kernel | Overhead |
 |---|---|---|---|---|---|
-| Dhrystone 2 using register variables | 9057.2 | 9055.7 | 0.0% | n/a | n/a |
-| Double-Precision Whetstone | 3818.4 | 3815.3 | 0.1% | n/a | n/a |
-| Execl Throughput | 2588.5 | 2539.1 | 1.9% | n/a | n/a |
-| File Copy 1024 bufsize 2000 maxblocks | 4206.7 | 3971.0 | 5.6% | n/a | n/a |
-| File Copy 256 bufsize 500 maxblocks | 5156.2 | 5133.2 | 0.4% | n/a | n/a |
-| File Copy 4096 bufsize 8000 maxblocks | 2962.9 | 3188.7 | -7.6% | n/a | n/a |
-| Pipe Throughput | 3515.6 | 3517.7 | -0.1% | n/a | n/a |
-| Pipe-based Context Switching | 1462.5 | 1101.0 | 24.7% | n/a | n/a |
-| Process Creation | 1752.7 | 1639.8 | 6.4% | n/a | n/a |
-| Shell Scripts (1 concurrent) | 4820.8 | 4510.1 | 6.4% | n/a | n/a |
-| Shell Scripts (8 concurrent) | 4396.3 | 4254.9 | 3.2% | n/a | n/a |
-| System Call Overhead | 2094.7 | 2096.8 | -0.1% | n/a | n/a |
+| Dhrystone 2 using register variables | 9057.2 | 9055.7 | 0.0% | 9038.9 | 0.2% |
+| Double-Precision Whetstone | 3818.4 | 3815.3 | 0.1% | 3815.2 | 0.1% |
+| Execl Throughput | 2588.5 | 2539.1 | 1.9% | 2536.4 | 2.0% |
+| File Copy 1024 bufsize 2000 maxblocks | 4206.7 | 3971.0 | 5.6% | 4234.9 | -0.7% |
+| File Copy 256 bufsize 500 maxblocks | 5156.2 | 5133.2 | 0.4% | 4993.0 | 3.2% |
+| File Copy 4096 bufsize 8000 maxblocks | 2962.9 | 3188.7 | -7.6% | 3288.8 | -11.0% |
+| Pipe Throughput | 3515.6 | 3517.7 | -0.1% | 3547.8 | -0.9% |
+| Pipe-based Context Switching | 1462.5 | 1101.0 | 24.7% | 1297.2 | 11.3% |
+| Process Creation | 1752.7 | 1639.8 | 6.4% | 1290.8 | 26.4% |
+| Shell Scripts (1 concurrent) | 4820.8 | 4510.1 | 6.4% | 4677.3 | 3.0% |
+| Shell Scripts (8 concurrent) | 4396.3 | 4254.9 | 3.2% | 4321.9 | 1.7% |
+| System Call Overhead | 2094.7 | 2096.8 | -0.1% | 2086.2 | 0.4% |
 
 ## Follow-up experiments
 
