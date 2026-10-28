@@ -165,6 +165,35 @@ Top 20 stressors by response-time deadline misses:
 | randlist | 56.06% | 117.02 / 359.30 | 8.39 | 480.9 |
 | remap | 53.14% | 103.64 / 302.78 | 4.70 | 908.4 |
 
+### Same, compaction off, MemGuard 1000 on the root
+
+292 stressor windows in 3 cycle(s) (292 exited 0). Over all periods: latency >100 us 0.000%, response >100 us 0.075%, worst latency 9.72 us, worst task time 556.92 us, worst response 561.42 us.
+
+Top 20 stressors by response-time deadline misses:
+
+| Stressor | Resp >100 us | Task avg/max (us) | Lat max (us) | L3 refills/period |
+|---|---|---|---|---|
+| vm | 3.52% | 54.82 / 556.92 | 8.00 | 363.6 |
+| cache | 1.60% | 34.81 / 316.28 | 6.02 | 190.5 |
+| memfd | 0.96% | 63.73 / 159.52 | 7.57 | 547.1 |
+| stack | 0.31% | 49.79 / 124.37 | 1.93 | 390.2 |
+| mergesort | 0.24% | 40.75 / 219.33 | 7.92 | 271.1 |
+| memthrash | 0.20% | 58.84 / 237.17 | 5.33 | 500.6 |
+| bitonicsort | 0.11% | 40.22 / 168.65 | 8.91 | 274.2 |
+| memrate | 0.11% | 62.94 / 125.69 | 5.17 | 548.8 |
+| vm-addr | 0.08% | 33.49 / 527.98 | 9.72 | 203.0 |
+| llc-affinity | 0.07% | 30.89 / 138.31 | 2.54 | 168.8 |
+| stream | 0.03% | 42.45 / 141.76 | 3.02 | 313.9 |
+| tlb-shootdown | 0.01% | 49.05 / 335.33 | 4.17 | 391.3 |
+| matrix-3d | 0.01% | 33.18 / 110.61 | 3.04 | 200.6 |
+| shellsort | 0.00% | 38.64 / 112.61 | 4.50 | 262.9 |
+| malloc | 0.00% | 59.20 / 97.98 | 1.00 | 502.6 |
+| qsort | 0.00% | 37.48 / 94.78 | 5.11 | 249.2 |
+| lockbus | 0.00% | 40.97 / 86.35 | 0.96 | 280.8 |
+| bsearch | 0.00% | 26.75 / 83.00 | 0.91 | 124.4 |
+| randlist | 0.00% | 42.48 / 81.74 | 1.11 | 313.9 |
+| opcode | 0.00% | 70.60 / 81.00 | 0.87 | 647.4 |
+
 ## S4: UnixBench on the root cell
 
 | Copies | Plain Linux (3 CPUs, no hypervisor) | Jailhouse root cell | Overhead | Root-colour kernel root cell | Overhead |
