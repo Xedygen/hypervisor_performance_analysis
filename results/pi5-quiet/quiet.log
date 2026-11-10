@@ -1,0 +1,10 @@
+nohup: ignoring input
+2026-11-10 07:05:36 quiet S1/S3 start, temp 39150
+2026-11-10 07:05:36 === config plain (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+2026-11-10 07:05:43 guest cell running (rpi5-rtbench ), governor performance
+2026-11-10 07:29:19 === config col (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+2026-11-10 07:29:25 guest cell running (rpi5-rtbench-col ), governor performance
+2026-11-10 07:53:01 === config colhog (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+2026-11-10 07:53:07 guest cell running (rpi5-rtbench-col ), governor performance
+2026-11-10 07:53:09 colorhog: holding 128 MB in colours 24-31 (returned 383 MB), MemAvailable 440 MB
+2026-11-10 08:16:48 quiet S1/S3 done, temp 41900
