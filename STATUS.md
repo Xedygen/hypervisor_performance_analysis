@@ -131,6 +131,14 @@ pointer-chase control task, 100 us deadline); all numbers below are the fixed-fr
   guests' idle and light-load tails (S1/S3 maxima ~140-175 us, misses 0.3-0.6 %) and the MemGuard idle cost
   are largely harness-made. Under memory stressors the harness is negligible (~5 MB/s per core vs GB/s), so the
   load results stand. Idle tails would need a re-run to be quoted.
+- **Quiet-harness S1/S3 (2026-11-10, `experiments/pi_quiet.sh`, `results/pi5-quiet/`)**: S1 300 s + S3 3 x 60 s
+  for plain, col, colhog (normal kernel) and colkern-nocompact (tryboot), fork-free guard and irqmon. Idle:
+  plain task 13.3 us (13.9), max 69 us (157), L3 refills 0.7 (7.3), worst wake-up latency 0.59 us (2.13);
+  coloured guests 19.0-19.5 us (20.5-22.5), misses 0.00-0.01 % (0.31-0.56 %), max 105-115 us except one 170 us
+  period under colkern (145-175). colkern is now the fastest coloured config idle (19.0 vs 19.4-19.5 us).
+  Under load the earlier results hold within the session spread: colkern `cache`/`stream`/`vm` 185/210/314 us
+  (189/214/321); colhog `cache` 275 us and 592 refills (232/469), `stream` 254 us (307), `vm` 362 us (375).
+  Use `pi5-quiet` for idle and light-load tails, `pi5-fixed` for everything else.
 - **colkern + MemGuard (2026-10-28, `experiments/pi_colkern_mg.sh`, compaction off)**: S2 x3 at budget 1000:
   **0.073 % response misses** (colkern alone 18.8 %, colorhog 29.2 %), worst response 561 us, no stressor above
   4 % (`vm` 3.5 %, `cache` 1.6 %, `memfd` 1.0 %, `stream` 0.03 %). The campaign was stopped 8 stressors before
