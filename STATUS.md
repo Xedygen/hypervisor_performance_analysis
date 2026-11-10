@@ -111,10 +111,14 @@ pointer-chase control task, 100 us deadline); all numbers below are the fixed-fr
   ~640 at 5000, ~4100 at 1000 (6 % of the time blocked), ~8300 at 500 (13 %). (An earlier count run,
   `-count`, printed no budget and its phases were read one off; ignore its overrun attribution.)
   The uncoloured guest (`-plain`) does not slow down at all (13.9-14.1 us, ~8 L3 refills) and its maximum
-  drops from 100 to 24 us. Likely mechanism, not proven: the coloured guest's 768 KB overfill its 8 colours
+  drops from 100 to 24 us; so does the coloured guest with a working set that fits its colours (`-ws256`:
+  6.3-6.4 us, max 120 -> 16 us; `-ws512`: 15.9-16.3 us, max 115 -> 29 us). Mechanism (consistent with all
+  runs, not proven directly): the coloured guest's 768 KB overfill its 8 colours
   (512 KB of L3), so every root kernel line landing in them evicts a guest line, and MemGuard spreads the
   root's rare large bursts into frequent small ones; a large burst can evict each guest line only once,
-  small ones every period evict lines just reloaded. The uncoloured guest has spare L3 to absorb them.
+  small ones every period evict lines just reloaded. A guest with spare room in its cache share absorbs them.
+  Practical upshot: MemGuard on the root always cut the guest's tail here, but costs average speed when the
+  guest's working set does not fit its colours.
 - **colkern + MemGuard (2026-10-28, `experiments/pi_colkern_mg.sh`, compaction off)**: S2 x3 at budget 1000:
   **0.073 % response misses** (colkern alone 18.8 %, colorhog 29.2 %), worst response 561 us, no stressor above
   4 % (`vm` 3.5 %, `cache` 1.6 %, `memfd` 1.0 %, `stream` 0.03 %). The campaign was stopped 8 stressors before

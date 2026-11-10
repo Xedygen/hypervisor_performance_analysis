@@ -18,7 +18,3 @@ Open tasks only; state, results and notes are in [STATUS.md](STATUS.md). Tasks a
    fully stock setup (kernel_2712, 16 KB pages, original cmdline). Not Jailhouse, not our kernel, not the
    offline time. Bootloader 2026-01-21 (`version ab8a9dde`), `rpi-eeprom-update` offers a newer one: try
    it and re-test. Until then bare-Linux reference runs boot with `maxcpus=3` instead of offlining CPU 3.
-5. [ ] *needs Pi, optional* MemGuard on an idle root slows the coloured guest's average task (20.8 -> 24.8 us at
-   1000) but not the uncoloured guest's; both tails shrink (STATUS, `extra-e4-idle-colhog-attr`/`-plain`). The
-   burst-spreading explanation is unproven: a test is the coloured guest with a working set that fits its colours
-   (e.g. 256 KB, `rt-bench` command line), which should then not slow down either.
