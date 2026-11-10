@@ -68,9 +68,16 @@ jh() { sudo "$JH/tools/jailhouse" "$@"; }
 # watchdog reset: shows whether a CPU stopped getting its timer before a hang
 start_irqmon() {
 	[ -f /tmp/irqmon.pid ] && kill "$(cat /tmp/irqmon.pid)" 2>/dev/null
-	(while sleep 5; do
-		echo "$EPOCHREALTIME $(grep arch_timer /proc/interrupts | awk '{print $2, $3, $4}')" \
-			>> "$OUT/irqmon.log"
+	# builtins only, except sync: forked processes' page copies disturb the
+	# coloured guest (read -t on a pipe held open is a fork-free sleep)
+	(exec {fd}<> <(:)
+	while true; do
+		read -r -t 5 -u "$fd"
+		while read -r _ c0 c1 c2 rest; do
+			[[ $rest == *arch_timer* ]] || continue
+			echo "$EPOCHREALTIME $c0 $c1 $c2" >> "$OUT/irqmon.log"
+			break
+		done < /proc/interrupts
 		sync "$OUT/irqmon.log"
 	done) &
 	echo $! > /tmp/irqmon.pid
