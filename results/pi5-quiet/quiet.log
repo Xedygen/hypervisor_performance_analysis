@@ -8,3 +8,8 @@ nohup: ignoring input
 2026-11-10 07:53:07 guest cell running (rpi5-rtbench-col ), governor performance
 2026-11-10 07:53:09 colorhog: holding 128 MB in colours 24-31 (returned 383 MB), MemAvailable 440 MB
 2026-11-10 08:16:48 quiet S1/S3 done, temp 41900
+nohup: ignoring input
+2026-11-10 08:18:28 quiet S1/S3 start, temp 38600
+2026-11-10 08:18:28 === config colkern-nocompact (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+2026-11-10 08:18:34 guest cell running (rpi5-rtbench-col ), governor performance
+2026-11-10 08:42:10 quiet S1/S3 done, temp 41350
