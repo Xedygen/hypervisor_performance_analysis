@@ -294,6 +294,11 @@ e1 = colour-share sweep, e2 = working-set sweep, e3 = 2+2 core split, e4 = MemGu
 | e4-idle-colhog-tmpfs-newguard | idle-5000 | 1 | 19.64 / 100.37 | 0.00% | 0.59 | 43.1 | 8243 |
 | e4-idle-colhog-tmpfs-newguard | idle-1000 | 1 | 20.43 / 82.87 | 0.00% | 0.50 | 52.3 | 8242 |
 | e4-idle-colhog-tmpfs-newguard | idle-500 | 1 | 20.70 / 63.94 | 0.00% | 0.72 | 55.5 | 8240 |
+| e4-idle-colhog-tmpfs-newguard-irqmon | idle-0 | 1 | 19.19 / 105.54 | 0.01% | 0.50 | 37.5 | 8239 |
+| e4-idle-colhog-tmpfs-newguard-irqmon | idle-20000 | 1 | 19.38 / 103.89 | 0.01% | 0.59 | 39.6 | 8239 |
+| e4-idle-colhog-tmpfs-newguard-irqmon | idle-5000 | 1 | 19.43 / 99.80 | 0.00% | 0.50 | 40.3 | 8240 |
+| e4-idle-colhog-tmpfs-newguard-irqmon | idle-1000 | 1 | 19.64 / 71.91 | 0.00% | 0.81 | 42.8 | 8240 |
+| e4-idle-colhog-tmpfs-newguard-irqmon | idle-500 | 1 | 19.60 / 56.83 | 0.00% | 0.50 | 42.3 | 8237 |
 | e4-idle-colhog-tmpfs-nocompact | idle-0 | 1 | 20.61 / 127.22 | 0.39% | 1.11 | 52.7 | 8242 |
 | e4-idle-colhog-tmpfs-nocompact | idle-20000 | 1 | 20.75 / 141.70 | 0.45% | 1.50 | 54.2 | 8242 |
 | e4-idle-colhog-tmpfs-nocompact | idle-5000 | 1 | 21.88 / 138.87 | 0.68% | 9.39 | 66.3 | 8241 |
