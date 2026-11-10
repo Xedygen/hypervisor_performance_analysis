@@ -92,8 +92,9 @@ pointer-chase control task, 100 us deadline); all numbers below are the fixed-fr
   Budget 1000 L2 refills/core/ms with the guest+root colour partition: deadline misses under `cache`
   89 % -> 0.6 %, `stream` 100 % -> 0 %, `vm` 92 % -> 2.8 % (`figures/e4_memguard`). Spatial isolation
   alone at 1000: `cache` 5.4 %, `vm` 36 %, `stream` 84 %.
-  Reps 2-3 at 1000 (2026-11-10, `experiments/pi_e4_repeat.sh`): colorhog `cache` 5.5 / 7.0 %, `vm` 5.3 / 5.3 %,
-  `stream` 0 %, so over 3 reps `cache` 4.4 %, `stream` 0 %, `vm` 4.4 %: rep 1 was the lucky one. The rep 1
+  Reps 2-5 at 1000 (2026-11-10, `experiments/pi_e4_repeat.sh`): colorhog `cache` 5.5 / 7.0 / 6.0 / 3.9 %,
+  `vm` 5.3 / 5.3 / 4.9 / 4.3 %, `stream` 0 %, so over 5 reps `cache` 4.6 %, `stream` 0 %, `vm` 4.5 %: rep 1
+  was the lucky one. The rep 1
   colorhog `vm` run has all 60 windows, but the root-side console logger stalled and 37 s of them arrived in
   one burst; reps 2-3 have no stall.
 - **Root throughput under MemGuard (2026-11-10, `experiments/pi_root_tput.sh`, `root-tput-*`,
@@ -101,16 +102,27 @@ pointer-chase control task, 100 us deadline); all numbers below are the fixed-fr
   3 reps per budget. colorhog and colkern give the same result: at 1000 `cache` 8 %, `stream` 16 %,
   `vm` 17-18 % of the unregulated throughput; at 5000 27-30 / 87-90 / 76-78 %; at 20000 only `cache` loses
   (77-79 %). Budget 1000 buys the guest its deadlines with 80-90 % of the root's memory-bound throughput.
+- **MemGuard on an idle root (2026-11-10, `experiments/pi_mg_idle.sh`, `extra-e4-idle-colhog*`)**: with the
+  root idle, the coloured guest's average task time still grows as the root budget shrinks: 20.6 us (off),
+  20.8 (20000), 21.5 (5000), 24.8 (1000), 26.4 us (500), L3 refills/period 53 -> 123, while its maximum drops
+  from ~140 to ~75 us and the misses from 0.4 % to 0. Same in two boots and in both orders (within 0.2 us).
+  The hypervisor now prints overruns and blocked time per CPU at each `memguard_call`: at the same budget
+  the root was throttled up to 10x more often in round 2 than in round 1 (1000: 640 vs 8100 overruns per core
+  per minute; the idle root gets busier over time), yet the guest numbers did not move, and 620 overruns at
+  20000 leave the guest at 20.8 us while 640 at 1000 give 24.9 us. So the cost follows the configured
+  budget, not the throttle stalls. Mechanism open (TODO). Caveat: the second "off" phase reports ~70 overruns
+  with the counter disabled, so the per-phase attribution of the counters is not fully trusted.
 - **colkern + MemGuard (2026-10-28, `experiments/pi_colkern_mg.sh`, compaction off)**: S2 x3 at budget 1000:
   **0.073 % response misses** (colkern alone 18.8 %, colorhog 29.2 %), worst response 561 us, no stressor above
   4 % (`vm` 3.5 %, `cache` 1.6 %, `memfd` 1.0 %, `stream` 0.03 %). The campaign was stopped 8 stressors before
   the end of cycle 3; those ran on 2026-11-10, so all 300 windows are in. `memrate` drives the 576 MB root into
   the OOM killer under the throttling (sshd stalls for a minute, the run still exits 0). E4 under colkern
-  (`extra-e4-mg*-colkern`) at 1000, 3 reps: `cache` 3.5 / 0.13 / 0.15 %, `stream` 15.1 / 0 / 0.01 %,
-  `vm` 15.9 / 2.2 / 2.1 %. Rep 1 (2026-10-28) had twice the task time (75-85 vs 34 us) at the same guest L3
-  refills and does not recur; compaction was off in all three, and reps 2-3 started a minute after boot, so
-  boot-time I/O does not explain it. Cause unknown. Without rep 1, colkern beats colorhog under MemGuard
-  (`cache` 0.1 vs 4.4 %, `vm` 2.1 vs 4.4 %), in line with S2 (0.073 %).
+  (`extra-e4-mg*-colkern`) at 1000, 5 reps: `cache` 3.5 / 0.13 / 0.15 / 0.8 / 0.9 %, `stream` 15.1 / 0 /
+  0.01 / 0 / 0.01 %, `vm` 15.9 / 2.2 / 2.1 / 2.4 / 2.2 %. Rep 1 (2026-10-28) had twice the task time (75-85
+  vs 34-36 us) at the same guest L3 refills and does not recur in 4 more; even its idle run was slower (25.4 vs
+  23.2-23.7 us, 112 vs 85-91 L3 refills/period), so that whole session was off. Compaction was off in all,
+  and reps 2-5 started a minute after boot, so boot-time I/O does not explain it. Cause unknown. Without rep 1,
+  colkern beats colorhog under MemGuard (`cache` 0.5 vs 4.6 %, `vm` 2.2 vs 4.5 %), in line with S2 (0.073 %).
 - **S4 under colkern (2026-10-28)**: UnixBench index 1459 / 3275 (1 / 3 copies), 4.2 % / 3.4 % below bare
   Linux (plain Jailhouse root 3.3 % / 3.7 %): taking 192 MB and 8 of 32 L3 colours from the root costs about
   nothing overall. Exception: Process Creation 26 % below bare (plain 6 %), likely because outside the 64 MB
@@ -210,6 +222,9 @@ sudo cp hypervisor/jailhouse.bin /lib/firmware/ && sudo insmod driver/jailhouse.
 sudo ./tools/jailhouse enable configs/arm64/rpi5.cell
 ```
 
+- After changing a hypervisor header, check that the build regenerates
+  `hypervisor/arch/arm64/include/generated/asm/asm-defines.h` (fixed 2026-11-10: the rule lacked `FORCE`). A stale
+  copy with old per-cpu offsets resets the board at `jailhouse enable` without any output.
 - Always `sync` on the Pi after copying files. A hang loses unsynced writes (a `.cell` file got truncated once).
 - Netconsole for Linux crashes: host `nc -klu 6666`, Pi `sudo modprobe netconsole netconsole=@/eth0,6666@10.42.0.1/`.
 - After a host reboot, Docker blocks the Wi-Fi sharing again:
