@@ -4,7 +4,8 @@
 # per period ~50 -> ~93), across sessions. Here all budgets run in one boot,
 # root idle, coloured guest, REPS rounds in alternating order, 60 s each
 # (extra-e4-idle-<cfg>[-<TAG>], load "idle-<budget>", 0 = MemGuard off; CELL picks
-# the guest config, default the coloured rpi5-rtbench-col). Runs ON the Pi:
+# the guest config, default the coloured rpi5-rtbench-col; ARGS its command line,
+# e.g. ws-kb=256). Runs ON the Pi:
 #   FIX_FREQ=1 nohup ~/experiments/pi_mg_idle.sh ~/results-fixed colhog >> ~/results-fixed/mgidle.log 2>&1 &
 RES=${1:-$HOME/results-fixed}
 CFG=${2:-colhog}
@@ -15,7 +16,7 @@ grep -q jailhouse_colours= /proc/cmdline && k=colkern || k=colhog
 [ "$CFG" = "$k" ] || { log "$CFG needs the other kernel, abort"; exit 1; }
 log "MemGuard idle $CFG start, temp $(temp)"
 use_config "extra-e4-idle-$CFG${TAG:+-$TAG}"
-start_cell "$CELL"
+start_cell "$CELL" "${ARGS:-}"
 [ "$CFG" = colhog ] && hog_on 24 31
 for r in $(seq 1 "$REPS"); do
 	order="0 20000 5000 1000 500"
