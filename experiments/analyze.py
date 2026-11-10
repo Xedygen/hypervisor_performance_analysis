@@ -151,6 +151,28 @@ def unixbench_scores(path):
     return scores
 
 
+def mean(xs):
+    return sum(xs) / len(xs) if xs else None
+
+
+TPUT_HDR = re.compile(r"^=== (\S+) budget (\d+) rep \d+$")
+TPUT_ROW = re.compile(r"metrc: \[\d+\] (\S+)\s+\d+\s+[\d.]+\s+[\d.]+\s+[\d.]+\s+([\d.]+)\s")
+
+
+def root_tput(path):
+    """Return {(load, budget): [bogo ops/s per repetition]} from pi_root_tput.sh output."""
+    per, key = {}, None
+    for line in path.read_text(errors="replace").splitlines():
+        m = TPUT_HDR.match(line)
+        if m:
+            key = (m[1], int(m[2]))
+            continue
+        m = TPUT_ROW.search(line)
+        if m and key and m[1] == key[0]:
+            per.setdefault(key, []).append(float(m[2]))
+    return per
+
+
 def main(res):
     md = ["# Pi 5 results: thesis scenarios S1-S4", ""]
     per_cfg = {}
@@ -257,6 +279,24 @@ def main(res):
                 md.append(f"| {d.name[len('extra-'):]} | {load} | {c['runs']} | {us(c['exe_avg_ns'])} / "
                           f"{us(c['exe_max_ns'])} | {c['resp_over_pct']:.2f}% | {us(c['lat_max_ns'])} | "
                           f"{c['l3_refill_per_period']:.1f} | {c['bus_access_per_period']:.0f} |")
+
+    # root throughput under MemGuard (pi_root_tput.sh)
+    tputs = sorted(d for d in res.glob("root-tput-*") if (d / "tput.txt").exists())
+    if tputs:
+        md += ["", "## Root-cell throughput under MemGuard", "",
+               "stress-ng bogo ops/s (real time, 3 instances on the root CPUs, coloured guest running), "
+               "mean over repetitions; % = share of the throughput with MemGuard off.", "",
+               "| Root colouring | Load | Off | 20000 | 5000 | 1000 |", "|---|---|---|---|---|---|"]
+        for d in tputs:
+            per = root_tput(d / "tput.txt")
+            for load in dict.fromkeys(k[0] for k in per):
+                off = mean(per.get((load, 0), []))
+                num = lambda v: f"{v:.0f}" if v >= 100 else f"{v:.1f}"
+                cells = [num(off) if off else "n/a"]
+                for b in (20000, 5000, 1000):
+                    v = mean(per.get((load, b), []))
+                    cells.append(f"{num(v)} ({100 * v / off:.0f}%)" if v and off else "n/a")
+                md.append(f"| {d.name[len('root-tput-'):]} | {load} | " + " | ".join(cells) + " |")
 
     # thermal
     th = res / "thermal.csv"
