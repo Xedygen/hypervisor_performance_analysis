@@ -129,7 +129,7 @@ pointer-chase control task, 100 us deadline); all numbers below are the fixed-fr
   4.3M -> 0.85M per core and minute; MemGuard 1000 slows the idle guest by 0.45 us instead of 4 us.
   **Caveat for all earlier results:** every campaign ran with the forking guard and irqmon, so the coloured
   guests' idle and light-load tails (S1/S3 maxima ~140-175 us, misses 0.3-0.6 %) and the MemGuard idle cost
-  are largely harness-made. Under memory stressors the harness is negligible (~1 MB/s vs GB/s), so the
+  are largely harness-made. Under memory stressors the harness is negligible (~5 MB/s per core vs GB/s), so the
   load results stand. Idle tails would need a re-run to be quoted.
 - **colkern + MemGuard (2026-10-28, `experiments/pi_colkern_mg.sh`, compaction off)**: S2 x3 at budget 1000:
   **0.073 % response misses** (colkern alone 18.8 %, colorhog 29.2 %), worst response 561 us, no stressor above
