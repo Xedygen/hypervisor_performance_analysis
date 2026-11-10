@@ -24,7 +24,8 @@ Working (2026-09-25):
   boot and replays the log from 0 s. Host side: `scripts/serial_log.py` (or PuTTY, not both) logs to
   `~/rpi5-serial.log`, run always by the user service `scripts/rpi5-serial-log.service`
   (`~/.config/systemd/user/`, `systemctl --user enable --now rpi5-serial-log`); watch it live with
-  `scripts/serial_view.sh`. Opening the port can send a break, which the Pi reads as magic SysRq, so SysRq is
+  `scripts/serial_view.sh`. Without a network, `scripts/serial_xfer.sh` runs commands and copies
+  files both ways over the console (base64, ~8 KB/s, md5-checked; set the Pi's clock after login, it has no RTC). Opening the port can send a break, which the Pi reads as magic SysRq, so SysRq is
   limited to sync and debug dumps (`kernel.sysrq = 24` in the same sysctl file).
 - systemd hardware watchdog (1 min) auto-reboots the Pi after a hang.
 
