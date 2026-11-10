@@ -673,7 +673,9 @@ long memguard_call(unsigned long budget_time, unsigned long budget_memory,
 
 	arm_read_sysreg(CNTFRQ_EL0, freq);
 
-	u64 pmu_evt_cnt = memguard->pmu_evt_cnt + (u32)(memguard->budget_memory + 1 + cntval);
+	/* without a memory budget the counter was not running */
+	u64 pmu_evt_cnt = memguard->budget_memory ?
+		memguard->pmu_evt_cnt + (u32)(memguard->budget_memory + 1 + cntval) : 0;
 	u64 time_us = (timval - memguard->start_time) * 1000000 / freq;
 	mg_print("stats CPU %d (budget %lu, flags %lu): %lu overruns, %llu us blocked, "
 		 "%llu events in %llu us\n",
