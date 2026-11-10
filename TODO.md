@@ -3,14 +3,10 @@
 Open tasks only; state, results and notes are in [STATUS.md](STATUS.md). Tasks are tagged
 *offline* or *needs Pi*.
 
-1. [ ] *offline, owner* Write-up: Pi 5 setup, results and discussion are drafted; still open are the title,
-   authors, abstract, checking the Pi 4 column against the thesis, the final figure set, and acknowledgments. Add the
-   2026-10-21/22 results: S2 over 3 cycles, root colouring by the kernel (`colkern`, 19 % vs 29 % S2 misses),
-   the compaction finding, colkern + MemGuard (S2 0.073 %) and S4 under colkern from 2026-10-28, and from
-   2026-11-10 the E4 repeats at budget 1000 (colkern rep 1 was an outlier) and the root throughput under
-   MemGuard (`figures/e4_root_throughput`) (STATUS, `results/pi5-fixed/summary.md`). Idle and light-load tails
-   should come from `results/pi5-quiet` (the earlier harness forked and inflated them, see STATUS); the draft
-   still quotes the old idle numbers in places.
+1. [ ] *offline, owner* Write-up: the draft has all results through 2026-11-10 (S2 x3, kernel root colouring,
+   compaction, colkern + MemGuard, S4 under colkern, E4 x5, root throughput, idle-root MemGuard and the harness
+   finding; idle numbers from `results/pi5-quiet`). Still open: title, authors, abstract wording, checking the
+   Pi 4 column against the thesis, the final figure set, acknowledgments, and a read-through of the new text.
 2. [ ] *owner* Fan: STATUS says full speed (PWM 255 from 20 C) since 2026-10-02, but the Pi's
    `/boot/firmware/config.txt` has the temperature-controlled trip points (40/50/57/63 C). The 2026-10-04 and
    2026-10-21 runs used the latter. Say which one is intended; STATUS or the Pi gets fixed to match.
