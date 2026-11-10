@@ -167,7 +167,7 @@ Top 20 stressors by response-time deadline misses:
 
 ### Same, compaction off, MemGuard 1000 on the root
 
-292 stressor windows in 3 cycle(s) (292 exited 0). Over all periods: latency >100 us 0.000%, response >100 us 0.075%, worst latency 9.72 us, worst task time 556.92 us, worst response 561.42 us.
+300 stressor windows in 3 cycle(s) (300 exited 0). Over all periods: latency >100 us 0.000%, response >100 us 0.073%, worst latency 9.72 us, worst task time 556.92 us, worst response 561.42 us.
 
 Top 20 stressors by response-time deadline misses:
 
@@ -191,8 +191,8 @@ Top 20 stressors by response-time deadline misses:
 | qsort | 0.00% | 37.48 / 94.78 | 5.11 | 249.2 |
 | lockbus | 0.00% | 40.97 / 86.35 | 0.96 | 280.8 |
 | bsearch | 0.00% | 26.75 / 83.00 | 0.91 | 124.4 |
+| opcode | 0.00% | 70.94 / 82.65 | 0.87 | 651.7 |
 | randlist | 0.00% | 42.48 / 81.74 | 1.11 | 313.9 |
-| opcode | 0.00% | 70.60 / 81.00 | 0.87 | 647.4 |
 
 ## S4: UnixBench on the root cell
 
@@ -268,10 +268,10 @@ e1 = colour-share sweep, e2 = working-set sweep, e3 = 2+2 core split, e4 = MemGu
 | e4-mg1000-colhog | cache | 3 | 55.16 / 514.76 | 4.36% | 6.54 | 390.0 | 8258 |
 | e4-mg1000-colhog | stream | 3 | 39.53 / 112.07 | 0.00% | 1.41 | 280.4 | 8268 |
 | e4-mg1000-colhog | vm | 3 | 49.27 / 471.24 | 4.43% | 10.46 | 308.5 | 8272 |
-| e4-mg1000-colkern | idle | 1 | 25.43 / 76.00 | 0.00% | 1.15 | 111.6 | 8239 |
-| e4-mg1000-colkern | cache | 1 | 37.42 / 282.43 | 3.49% | 7.04 | 171.2 | 8249 |
-| e4-mg1000-colkern | stream | 1 | 74.46 / 343.15 | 15.11% | 7.11 | 299.1 | 8271 |
-| e4-mg1000-colkern | vm | 1 | 66.16 / 391.63 | 15.91% | 11.63 | 276.9 | 8261 |
+| e4-mg1000-colkern | idle | 3 | 24.13 / 76.00 | 0.00% | 1.15 | 96.2 | 8244 |
+| e4-mg1000-colkern | cache | 3 | 31.14 / 282.43 | 1.25% | 7.04 | 149.5 | 8256 |
+| e4-mg1000-colkern | stream | 3 | 47.80 / 343.15 | 5.07% | 7.11 | 245.7 | 8279 |
+| e4-mg1000-colkern | vm | 3 | 48.03 / 401.20 | 6.74% | 11.63 | 248.2 | 8273 |
 | e4-mg1000-plain | idle | 1 | 13.90 / 37.11 | 0.00% | 0.78 | 7.3 | 6363 |
 | e4-mg1000-plain | cache | 1 | 45.83 / 488.63 | 5.40% | 7.42 | 280.1 | 6421 |
 | e4-mg1000-plain | stream | 1 | 130.86 / 264.35 | 84.06% | 8.22 | 862.1 | 8014 |
@@ -300,6 +300,19 @@ e1 = colour-share sweep, e2 = working-set sweep, e3 = 2+2 core split, e4 = MemGu
 | e4-mg5000-plain | cache | 1 | 87.51 / 569.44 | 13.93% | 8.93 | 563.2 | 6681 |
 | e4-mg5000-plain | stream | 1 | 186.39 / 450.56 | 99.10% | 7.96 | 1028.5 | 8432 |
 | e4-mg5000-plain | vm | 1 | 281.07 / 730.83 | 89.17% | 13.89 | 993.7 | 8240 |
+
+## Root-cell throughput under MemGuard
+
+stress-ng bogo ops/s (real time, 3 instances on the root CPUs, coloured guest running), mean over repetitions; % = share of the throughput with MemGuard off.
+
+| Root colouring | Load | Off | 20000 | 5000 | 1000 |
+|---|---|---|---|---|---|
+| colhog | cache | 124770 | 96053 (77%) | 37690 (30%) | 9463 (8%) |
+| colhog | stream | 55.3 | 55.2 (100%) | 48.3 (87%) | 8.6 (16%) |
+| colhog | vm | 73473 | 71781 (98%) | 57019 (78%) | 12865 (18%) |
+| colkern | cache | 127322 | 101156 (79%) | 34729 (27%) | 9699 (8%) |
+| colkern | stream | 54.0 | 54.4 (101%) | 48.6 (90%) | 8.4 (16%) |
+| colkern | vm | 74761 | 74715 (100%) | 56950 (76%) | 12813 (17%) |
 
 ## Board temperature during the runs
 

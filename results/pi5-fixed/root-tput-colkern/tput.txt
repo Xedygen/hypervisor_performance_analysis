@@ -1,0 +1,552 @@
+=== cache budget 0 rep 1
+stress-ng: info:  [4192] setting to a 30 secs run per stressor
+stress-ng: info:  [4192] dispatching hogs: 3 cache
+stress-ng: info:  [4192] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [4193] cache: cache flags used: none
+stress-ng: info:  [4193] cache: use --cache-enable-all to enable all cache flags for heavier cache stressing
+stress-ng: metrc: [4192] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [4192]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [4192] cache           3790319     30.00     50.36      0.06    126336.92       75165.64
+stress-ng: info:  [4192] skipped: 0
+stress-ng: info:  [4192] passed: 3: cache (3)
+stress-ng: info:  [4192] failed: 0
+stress-ng: info:  [4192] metrics untrustworthy: 0
+stress-ng: info:  [4192] successful run completed in 30.00 secs
+=== stream budget 0 rep 1
+stress-ng: info:  [4386] setting to a 30 secs run per stressor
+stress-ng: info:  [4386] dispatching hogs: 3 stream
+stress-ng: info:  [4386] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [4387] stream: scaling L3 cache size by number of numa nodes 4 to 8192K
+stress-ng: info:  [4387] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [4387] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [4387] stream: Using cache size of 8192K
+stress-ng: info:  [4389] stream: memory rate: 1132.56 MB read/sec, 755.04 MB write/sec, 98.96 double precision Mflop/sec (instance 2)
+stress-ng: info:  [4388] stream: memory rate: 1187.42 MB read/sec, 791.61 MB write/sec, 103.76 double precision Mflop/sec (instance 1)
+stress-ng: info:  [4387] stream: memory rate: 1148.59 MB read/sec, 765.72 MB write/sec, 100.36 double precision Mflop/sec (instance 0)
+stress-ng: metrc: [4386] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [4386]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [4386] stream             1618     30.02     89.14      0.14        53.90          18.12
+stress-ng: info:  [4386] skipped: 0
+stress-ng: info:  [4386] passed: 3: stream (3)
+stress-ng: info:  [4386] failed: 0
+stress-ng: info:  [4386] metrics untrustworthy: 0
+stress-ng: info:  [4386] successful run completed in 30.03 secs
+=== vm budget 0 rep 1
+stress-ng: info:  [4590] setting to a 30 secs run per stressor
+stress-ng: info:  [4590] dispatching hogs: 3 vm
+stress-ng: info:  [4590] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [4591] vm: using 21.33M per stressor instance (total 64M of 274.09M available memory)
+stress-ng: metrc: [4590] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [4590]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [4590] vm              2254603     30.01     72.23     16.86     75120.12       25306.43
+stress-ng: info:  [4590] skipped: 0
+stress-ng: info:  [4590] passed: 3: vm (3)
+stress-ng: info:  [4590] failed: 0
+stress-ng: info:  [4590] metrics untrustworthy: 0
+stress-ng: info:  [4590] successful run completed in 30.02 secs
+=== cache budget 20000 rep 1
+stress-ng: info:  [4807] setting to a 30 secs run per stressor
+stress-ng: info:  [4807] dispatching hogs: 3 cache
+stress-ng: info:  [4807] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [4808] cache: cache flags used: none
+stress-ng: info:  [4808] cache: use --cache-enable-all to enable all cache flags for heavier cache stressing
+stress-ng: metrc: [4807] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [4807]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [4807] cache           3035840     30.00     49.65      0.09    101187.34       61032.82
+stress-ng: info:  [4807] skipped: 0
+stress-ng: info:  [4807] passed: 3: cache (3)
+stress-ng: info:  [4807] failed: 0
+stress-ng: info:  [4807] metrics untrustworthy: 0
+stress-ng: info:  [4807] successful run completed in 30.01 secs
+=== stream budget 20000 rep 1
+stress-ng: info:  [5001] setting to a 30 secs run per stressor
+stress-ng: info:  [5001] dispatching hogs: 3 stream
+stress-ng: info:  [5001] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [5002] stream: scaling L3 cache size by number of numa nodes 4 to 8192K
+stress-ng: info:  [5002] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [5002] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [5002] stream: Using cache size of 8192K
+stress-ng: info:  [5002] stream: memory rate: 1127.46 MB read/sec, 751.64 MB write/sec, 98.52 double precision Mflop/sec (instance 0)
+stress-ng: info:  [5004] stream: memory rate: 1174.60 MB read/sec, 783.07 MB write/sec, 102.64 double precision Mflop/sec (instance 2)
+stress-ng: info:  [5003] stream: memory rate: 1182.91 MB read/sec, 788.61 MB write/sec, 103.36 double precision Mflop/sec (instance 1)
+stress-ng: metrc: [5001] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [5001]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [5001] stream             1626     30.02     89.15      0.13        54.16          18.21
+stress-ng: info:  [5001] skipped: 0
+stress-ng: info:  [5001] passed: 3: stream (3)
+stress-ng: info:  [5001] failed: 0
+stress-ng: info:  [5001] metrics untrustworthy: 0
+stress-ng: info:  [5001] successful run completed in 30.02 secs
+=== vm budget 20000 rep 1
+stress-ng: info:  [5206] setting to a 30 secs run per stressor
+stress-ng: info:  [5206] dispatching hogs: 3 vm
+stress-ng: info:  [5206] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [5207] vm: using 21.33M per stressor instance (total 64M of 274.43M available memory)
+stress-ng: metrc: [5206] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [5206]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [5206] vm              2252388     30.03     72.83     16.42     74992.37       25237.71
+stress-ng: info:  [5206] skipped: 0
+stress-ng: info:  [5206] passed: 3: vm (3)
+stress-ng: info:  [5206] failed: 0
+stress-ng: info:  [5206] metrics untrustworthy: 0
+stress-ng: info:  [5206] successful run completed in 30.05 secs
+=== cache budget 5000 rep 1
+stress-ng: info:  [5422] setting to a 30 secs run per stressor
+stress-ng: info:  [5422] dispatching hogs: 3 cache
+stress-ng: info:  [5422] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [5423] cache: cache flags used: none
+stress-ng: info:  [5423] cache: use --cache-enable-all to enable all cache flags for heavier cache stressing
+stress-ng: metrc: [5422] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [5422]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [5422] cache           1143865     30.01     48.35      0.02     38122.06       23648.31
+stress-ng: info:  [5422] skipped: 0
+stress-ng: info:  [5422] passed: 3: cache (3)
+stress-ng: info:  [5422] failed: 0
+stress-ng: info:  [5422] metrics untrustworthy: 0
+stress-ng: info:  [5422] successful run completed in 30.01 secs
+=== stream budget 5000 rep 1
+stress-ng: info:  [5616] setting to a 30 secs run per stressor
+stress-ng: info:  [5616] dispatching hogs: 3 stream
+stress-ng: info:  [5616] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [5617] stream: scaling L3 cache size by number of numa nodes 4 to 8192K
+stress-ng: info:  [5617] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [5617] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [5617] stream: Using cache size of 8192K
+stress-ng: info:  [5617] stream: memory rate: 1139.67 MB read/sec, 759.78 MB write/sec, 99.59 double precision Mflop/sec (instance 0)
+stress-ng: info:  [5618] stream: memory rate: 1034.25 MB read/sec, 689.50 MB write/sec, 90.37 double precision Mflop/sec (instance 1)
+stress-ng: info:  [5619] stream: memory rate: 1039.14 MB read/sec, 692.76 MB write/sec, 90.80 double precision Mflop/sec (instance 2)
+stress-ng: metrc: [5616] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [5616]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [5616] stream             1501     30.04     88.57      0.15        49.96          16.92
+stress-ng: info:  [5616] skipped: 0
+stress-ng: info:  [5616] passed: 3: stream (3)
+stress-ng: info:  [5616] failed: 0
+stress-ng: info:  [5616] metrics untrustworthy: 0
+stress-ng: info:  [5616] successful run completed in 30.08 secs
+=== vm budget 5000 rep 1
+stress-ng: info:  [5820] setting to a 30 secs run per stressor
+stress-ng: info:  [5820] dispatching hogs: 3 vm
+stress-ng: info:  [5820] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [5821] vm: using 21.33M per stressor instance (total 64M of 273.88M available memory)
+stress-ng: metrc: [5820] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [5820]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [5820] vm              1723591     30.04     78.40     10.46     57370.94       19397.75
+stress-ng: info:  [5820] skipped: 0
+stress-ng: info:  [5820] passed: 3: vm (3)
+stress-ng: info:  [5820] failed: 0
+stress-ng: info:  [5820] metrics untrustworthy: 0
+stress-ng: info:  [5820] successful run completed in 30.10 secs
+=== cache budget 1000 rep 1
+stress-ng: info:  [6026] setting to a 30 secs run per stressor
+stress-ng: info:  [6026] dispatching hogs: 3 cache
+stress-ng: info:  [6026] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [6027] cache: cache flags used: none
+stress-ng: info:  [6027] cache: use --cache-enable-all to enable all cache flags for heavier cache stressing
+stress-ng: metrc: [6026] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [6026]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [6026] cache            284889     30.01     37.02      0.07      9494.50        7680.50
+stress-ng: info:  [6026] skipped: 0
+stress-ng: info:  [6026] passed: 3: cache (3)
+stress-ng: info:  [6026] failed: 0
+stress-ng: info:  [6026] metrics untrustworthy: 0
+stress-ng: info:  [6026] successful run completed in 30.04 secs
+=== stream budget 1000 rep 1
+stress-ng: info:  [6212] setting to a 30 secs run per stressor
+stress-ng: info:  [6212] dispatching hogs: 3 stream
+stress-ng: info:  [6212] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [6213] stream: scaling L3 cache size by number of numa nodes 4 to 8192K
+stress-ng: info:  [6213] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [6213] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [6213] stream: Using cache size of 8192K
+stress-ng: info:  [6215] stream: memory rate: 176.72 MB read/sec, 117.81 MB write/sec, 15.44 double precision Mflop/sec (instance 2)
+stress-ng: info:  [6214] stream: memory rate: 178.24 MB read/sec, 118.83 MB write/sec, 15.58 double precision Mflop/sec (instance 1)
+stress-ng: info:  [6213] stream: memory rate: 176.03 MB read/sec, 117.35 MB write/sec, 15.38 double precision Mflop/sec (instance 0)
+stress-ng: metrc: [6212] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [6212]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [6212] stream              250     30.31     79.78      0.68         8.25           3.11
+stress-ng: info:  [6212] skipped: 0
+stress-ng: info:  [6212] passed: 3: stream (3)
+stress-ng: info:  [6212] failed: 0
+stress-ng: info:  [6212] metrics untrustworthy: 0
+stress-ng: info:  [6212] successful run completed in 30.37 secs
+=== vm budget 1000 rep 1
+stress-ng: info:  [6390] setting to a 30 secs run per stressor
+stress-ng: info:  [6390] dispatching hogs: 3 vm
+stress-ng: info:  [6390] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [6391] vm: using 21.33M per stressor instance (total 64M of 283.95M available memory)
+stress-ng: metrc: [6390] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [6390]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [6390] vm               386849     30.08     72.47     10.20     12861.38        4679.42
+stress-ng: info:  [6390] skipped: 0
+stress-ng: info:  [6390] passed: 3: vm (3)
+stress-ng: info:  [6390] failed: 0
+stress-ng: info:  [6390] metrics untrustworthy: 0
+stress-ng: info:  [6390] successful run completed in 30.15 secs
+=== cache budget 0 rep 2
+stress-ng: info:  [6571] setting to a 30 secs run per stressor
+stress-ng: info:  [6571] dispatching hogs: 3 cache
+stress-ng: info:  [6571] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [6572] cache: cache flags used: none
+stress-ng: info:  [6572] cache: use --cache-enable-all to enable all cache flags for heavier cache stressing
+stress-ng: metrc: [6571] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [6571]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [6571] cache           3823073     30.00     50.27      0.05    127425.72       75980.70
+stress-ng: info:  [6571] skipped: 0
+stress-ng: info:  [6571] passed: 3: cache (3)
+stress-ng: info:  [6571] failed: 0
+stress-ng: info:  [6571] metrics untrustworthy: 0
+stress-ng: info:  [6571] successful run completed in 30.01 secs
+=== stream budget 0 rep 2
+stress-ng: info:  [6770] setting to a 30 secs run per stressor
+stress-ng: info:  [6770] dispatching hogs: 3 stream
+stress-ng: info:  [6770] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [6771] stream: scaling L3 cache size by number of numa nodes 4 to 8192K
+stress-ng: info:  [6771] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [6771] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [6771] stream: Using cache size of 8192K
+stress-ng: info:  [6772] stream: memory rate: 1179.74 MB read/sec, 786.49 MB write/sec, 103.09 double precision Mflop/sec (instance 1)
+stress-ng: info:  [6773] stream: memory rate: 1165.37 MB read/sec, 776.91 MB write/sec, 101.83 double precision Mflop/sec (instance 2)
+stress-ng: info:  [6771] stream: memory rate: 1141.96 MB read/sec, 761.31 MB write/sec, 99.79 double precision Mflop/sec (instance 0)
+stress-ng: metrc: [6770] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [6770]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [6770] stream             1628     30.04     89.21      0.10        54.19          18.23
+stress-ng: info:  [6770] skipped: 0
+stress-ng: info:  [6770] passed: 3: stream (3)
+stress-ng: info:  [6770] failed: 0
+stress-ng: info:  [6770] metrics untrustworthy: 0
+stress-ng: info:  [6770] successful run completed in 30.04 secs
+=== vm budget 0 rep 2
+stress-ng: info:  [6974] setting to a 30 secs run per stressor
+stress-ng: info:  [6974] dispatching hogs: 3 vm
+stress-ng: info:  [6974] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [6975] vm: using 21.33M per stressor instance (total 64M of 271.81M available memory)
+stress-ng: metrc: [6974] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [6974]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [6974] vm              2221180     30.01     71.88     17.15     74025.61       24946.69
+stress-ng: info:  [6974] skipped: 0
+stress-ng: info:  [6974] passed: 3: vm (3)
+stress-ng: info:  [6974] failed: 0
+stress-ng: info:  [6974] metrics untrustworthy: 0
+stress-ng: info:  [6974] successful run completed in 30.01 secs
+=== cache budget 20000 rep 2
+stress-ng: info:  [7175] setting to a 30 secs run per stressor
+stress-ng: info:  [7175] dispatching hogs: 3 cache
+stress-ng: info:  [7175] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [7176] cache: cache flags used: none
+stress-ng: info:  [7176] cache: use --cache-enable-all to enable all cache flags for heavier cache stressing
+stress-ng: metrc: [7175] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [7175]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [7175] cache           3067037     30.00     51.03      0.02    102228.65       60084.28
+stress-ng: info:  [7175] skipped: 0
+stress-ng: info:  [7175] passed: 3: cache (3)
+stress-ng: info:  [7175] failed: 0
+stress-ng: info:  [7175] metrics untrustworthy: 0
+stress-ng: info:  [7175] successful run completed in 30.00 secs
+=== stream budget 20000 rep 2
+stress-ng: info:  [7384] setting to a 30 secs run per stressor
+stress-ng: info:  [7384] dispatching hogs: 3 stream
+stress-ng: info:  [7384] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [7385] stream: scaling L3 cache size by number of numa nodes 4 to 8192K
+stress-ng: info:  [7385] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [7385] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [7385] stream: Using cache size of 8192K
+stress-ng: info:  [7387] stream: memory rate: 1176.54 MB read/sec, 784.36 MB write/sec, 102.81 double precision Mflop/sec (instance 2)
+stress-ng: info:  [7385] stream: memory rate: 1118.52 MB read/sec, 745.68 MB write/sec, 97.74 double precision Mflop/sec (instance 0)
+stress-ng: info:  [7386] stream: memory rate: 1188.78 MB read/sec, 792.52 MB write/sec, 103.88 double precision Mflop/sec (instance 1)
+stress-ng: metrc: [7384] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [7384]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [7384] stream             1626     30.03     89.20      0.15        54.14          18.20
+stress-ng: info:  [7384] skipped: 0
+stress-ng: info:  [7384] passed: 3: stream (3)
+stress-ng: info:  [7384] failed: 0
+stress-ng: info:  [7384] metrics untrustworthy: 0
+stress-ng: info:  [7384] successful run completed in 30.04 secs
+=== vm budget 20000 rep 2
+stress-ng: info:  [7588] setting to a 30 secs run per stressor
+stress-ng: info:  [7588] dispatching hogs: 3 vm
+stress-ng: info:  [7588] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [7589] vm: using 21.33M per stressor instance (total 64M of 272.95M available memory)
+stress-ng: metrc: [7588] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [7588]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [7588] vm              2233121     30.02     72.78     16.43     74375.57       25031.12
+stress-ng: info:  [7588] skipped: 0
+stress-ng: info:  [7588] passed: 3: vm (3)
+stress-ng: info:  [7588] failed: 0
+stress-ng: info:  [7588] metrics untrustworthy: 0
+stress-ng: info:  [7588] successful run completed in 30.04 secs
+=== cache budget 5000 rep 2
+stress-ng: info:  [7794] setting to a 30 secs run per stressor
+stress-ng: info:  [7794] dispatching hogs: 3 cache
+stress-ng: info:  [7794] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [7795] cache: cache flags used: none
+stress-ng: info:  [7795] cache: use --cache-enable-all to enable all cache flags for heavier cache stressing
+stress-ng: metrc: [7794] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [7794]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [7794] cache            920759     30.00     37.39      0.03     30689.63       24610.62
+stress-ng: info:  [7794] skipped: 0
+stress-ng: info:  [7794] passed: 3: cache (3)
+stress-ng: info:  [7794] failed: 0
+stress-ng: info:  [7794] metrics untrustworthy: 0
+stress-ng: info:  [7794] successful run completed in 30.01 secs
+=== stream budget 5000 rep 2
+stress-ng: info:  [7998] setting to a 30 secs run per stressor
+stress-ng: info:  [7998] dispatching hogs: 3 stream
+stress-ng: info:  [7998] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [7999] stream: scaling L3 cache size by number of numa nodes 4 to 8192K
+stress-ng: info:  [7999] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [7999] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [7999] stream: Using cache size of 8192K
+stress-ng: info:  [8001] stream: memory rate: 1023.87 MB read/sec, 682.58 MB write/sec, 89.47 double precision Mflop/sec (instance 2)
+stress-ng: info:  [7999] stream: memory rate: 1036.45 MB read/sec, 690.96 MB write/sec, 90.57 double precision Mflop/sec (instance 0)
+stress-ng: info:  [8000] stream: memory rate: 1025.36 MB read/sec, 683.58 MB write/sec, 89.60 double precision Mflop/sec (instance 1)
+stress-ng: metrc: [7998] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [7998]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [7998] stream             1441     30.04     88.51      0.19        47.98          16.24
+stress-ng: info:  [7998] skipped: 0
+stress-ng: info:  [7998] passed: 3: stream (3)
+stress-ng: info:  [7998] failed: 0
+stress-ng: info:  [7998] metrics untrustworthy: 0
+stress-ng: info:  [7998] successful run completed in 30.05 secs
+=== vm budget 5000 rep 2
+stress-ng: info:  [8194] setting to a 30 secs run per stressor
+stress-ng: info:  [8194] dispatching hogs: 3 vm
+stress-ng: info:  [8194] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [8195] vm: using 21.33M per stressor instance (total 64M of 272.57M available memory)
+stress-ng: metrc: [8194] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [8194]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [8194] vm              1695998     30.02     78.49     10.16     56501.13       19130.61
+stress-ng: info:  [8194] skipped: 0
+stress-ng: info:  [8194] passed: 3: vm (3)
+stress-ng: info:  [8194] failed: 0
+stress-ng: info:  [8194] metrics untrustworthy: 0
+stress-ng: info:  [8194] successful run completed in 30.04 secs
+=== cache budget 1000 rep 2
+stress-ng: info:  [8410] setting to a 30 secs run per stressor
+stress-ng: info:  [8410] dispatching hogs: 3 cache
+stress-ng: info:  [8410] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [8411] cache: cache flags used: none
+stress-ng: info:  [8411] cache: use --cache-enable-all to enable all cache flags for heavier cache stressing
+stress-ng: metrc: [8410] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [8410]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [8410] cache            296893     30.01     37.97      0.08      9892.35        7802.21
+stress-ng: info:  [8410] skipped: 0
+stress-ng: info:  [8410] passed: 3: cache (3)
+stress-ng: info:  [8410] failed: 0
+stress-ng: info:  [8410] metrics untrustworthy: 0
+stress-ng: info:  [8410] successful run completed in 30.05 secs
+=== stream budget 1000 rep 2
+stress-ng: info:  [8594] setting to a 30 secs run per stressor
+stress-ng: info:  [8594] dispatching hogs: 3 stream
+stress-ng: info:  [8594] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [8595] stream: scaling L3 cache size by number of numa nodes 4 to 8192K
+stress-ng: info:  [8595] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [8595] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [8595] stream: Using cache size of 8192K
+stress-ng: info:  [8597] stream: memory rate: 181.73 MB read/sec, 121.15 MB write/sec, 15.88 double precision Mflop/sec (instance 2)
+stress-ng: info:  [8596] stream: memory rate: 179.36 MB read/sec, 119.57 MB write/sec, 15.67 double precision Mflop/sec (instance 1)
+stress-ng: info:  [8595] stream: memory rate: 182.83 MB read/sec, 121.88 MB write/sec, 15.98 double precision Mflop/sec (instance 0)
+stress-ng: metrc: [8594] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [8594]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [8594] stream              255     30.18     81.08      0.60         8.45           3.12
+stress-ng: info:  [8594] skipped: 0
+stress-ng: info:  [8594] passed: 3: stream (3)
+stress-ng: info:  [8594] failed: 0
+stress-ng: info:  [8594] metrics untrustworthy: 0
+stress-ng: info:  [8594] successful run completed in 30.30 secs
+=== vm budget 1000 rep 2
+stress-ng: info:  [8769] setting to a 30 secs run per stressor
+stress-ng: info:  [8769] dispatching hogs: 3 vm
+stress-ng: info:  [8769] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [8770] vm: using 21.33M per stressor instance (total 64M of 283.31M available memory)
+stress-ng: metrc: [8769] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [8769]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [8769] vm               386849     30.12     72.54     10.56     12841.76        4654.96
+stress-ng: info:  [8769] skipped: 0
+stress-ng: info:  [8769] passed: 3: vm (3)
+stress-ng: info:  [8769] failed: 0
+stress-ng: info:  [8769] metrics untrustworthy: 0
+stress-ng: info:  [8769] successful run completed in 30.34 secs
+=== cache budget 0 rep 3
+stress-ng: info:  [8940] setting to a 30 secs run per stressor
+stress-ng: info:  [8940] dispatching hogs: 3 cache
+stress-ng: info:  [8940] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [8942] cache: cache flags used: none
+stress-ng: info:  [8942] cache: use --cache-enable-all to enable all cache flags for heavier cache stressing
+stress-ng: metrc: [8940] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [8940]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [8940] cache           3846506     30.00     50.37      0.06    128204.55       76286.64
+stress-ng: info:  [8940] skipped: 0
+stress-ng: info:  [8940] passed: 3: cache (3)
+stress-ng: info:  [8940] failed: 0
+stress-ng: info:  [8940] metrics untrustworthy: 0
+stress-ng: info:  [8940] successful run completed in 30.01 secs
+=== stream budget 0 rep 3
+stress-ng: info:  [9145] setting to a 30 secs run per stressor
+stress-ng: info:  [9145] dispatching hogs: 3 stream
+stress-ng: info:  [9145] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [9151] stream: scaling L3 cache size by number of numa nodes 4 to 8192K
+stress-ng: info:  [9151] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [9151] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [9151] stream: Using cache size of 8192K
+stress-ng: info:  [9153] stream: memory rate: 1196.06 MB read/sec, 797.37 MB write/sec, 104.51 double precision Mflop/sec (instance 2)
+stress-ng: info:  [9151] stream: memory rate: 1170.25 MB read/sec, 780.17 MB write/sec, 102.26 double precision Mflop/sec (instance 0)
+stress-ng: info:  [9152] stream: memory rate: 1109.08 MB read/sec, 739.39 MB write/sec, 96.91 double precision Mflop/sec (instance 1)
+stress-ng: metrc: [9145] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [9145]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [9145] stream             1622     30.03     89.16      0.10        54.02          18.17
+stress-ng: info:  [9145] skipped: 0
+stress-ng: info:  [9145] passed: 3: stream (3)
+stress-ng: info:  [9145] failed: 0
+stress-ng: info:  [9145] metrics untrustworthy: 0
+stress-ng: info:  [9145] successful run completed in 30.03 secs
+=== vm budget 0 rep 3
+stress-ng: info:  [9355] setting to a 30 secs run per stressor
+stress-ng: info:  [9355] dispatching hogs: 3 vm
+stress-ng: info:  [9355] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [9356] vm: using 21.33M per stressor instance (total 64M of 272.16M available memory)
+stress-ng: metrc: [9355] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [9355]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [9355] vm              2255216     30.01     72.29     16.95     75138.34       25270.35
+stress-ng: info:  [9355] skipped: 0
+stress-ng: info:  [9355] passed: 3: vm (3)
+stress-ng: info:  [9355] failed: 0
+stress-ng: info:  [9355] metrics untrustworthy: 0
+stress-ng: info:  [9355] successful run completed in 30.02 secs
+=== cache budget 20000 rep 3
+stress-ng: info:  [9556] setting to a 30 secs run per stressor
+stress-ng: info:  [9556] dispatching hogs: 3 cache
+stress-ng: info:  [9556] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [9557] cache: cache flags used: none
+stress-ng: info:  [9557] cache: use --cache-enable-all to enable all cache flags for heavier cache stressing
+stress-ng: metrc: [9556] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [9556]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [9556] cache           3001892     30.00     48.13      0.04    100052.27       62323.43
+stress-ng: info:  [9556] skipped: 0
+stress-ng: info:  [9556] passed: 3: cache (3)
+stress-ng: info:  [9556] failed: 0
+stress-ng: info:  [9556] metrics untrustworthy: 0
+stress-ng: info:  [9556] successful run completed in 30.01 secs
+=== stream budget 20000 rep 3
+stress-ng: info:  [9765] setting to a 30 secs run per stressor
+stress-ng: info:  [9765] dispatching hogs: 3 stream
+stress-ng: info:  [9765] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [9766] stream: scaling L3 cache size by number of numa nodes 4 to 8192K
+stress-ng: info:  [9766] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [9766] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [9766] stream: Using cache size of 8192K
+stress-ng: info:  [9768] stream: memory rate: 1179.25 MB read/sec, 786.17 MB write/sec, 103.04 double precision Mflop/sec (instance 2)
+stress-ng: info:  [9766] stream: memory rate: 1209.32 MB read/sec, 806.21 MB write/sec, 105.67 double precision Mflop/sec (instance 0)
+stress-ng: info:  [9767] stream: memory rate: 1138.22 MB read/sec, 758.81 MB write/sec, 99.46 double precision Mflop/sec (instance 1)
+stress-ng: metrc: [9765] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [9765]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [9765] stream             1645     30.01     89.10      0.14        54.81          18.43
+stress-ng: info:  [9765] skipped: 0
+stress-ng: info:  [9765] passed: 3: stream (3)
+stress-ng: info:  [9765] failed: 0
+stress-ng: info:  [9765] metrics untrustworthy: 0
+stress-ng: info:  [9765] successful run completed in 30.02 secs
+=== vm budget 20000 rep 3
+stress-ng: info:  [9969] setting to a 30 secs run per stressor
+stress-ng: info:  [9969] dispatching hogs: 3 vm
+stress-ng: info:  [9969] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [9970] vm: using 21.33M per stressor instance (total 64M of 270.49M available memory)
+stress-ng: metrc: [9969] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [9969]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [9969] vm              2244598     30.02     73.36     15.77     74776.15       25182.43
+stress-ng: info:  [9969] skipped: 0
+stress-ng: info:  [9969] passed: 3: vm (3)
+stress-ng: info:  [9969] failed: 0
+stress-ng: info:  [9969] metrics untrustworthy: 0
+stress-ng: info:  [9969] successful run completed in 30.02 secs
+=== cache budget 5000 rep 3
+stress-ng: info:  [10170] setting to a 30 secs run per stressor
+stress-ng: info:  [10170] dispatching hogs: 3 cache
+stress-ng: info:  [10170] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [10171] cache: cache flags used: none
+stress-ng: info:  [10171] cache: use --cache-enable-all to enable all cache flags for heavier cache stressing
+stress-ng: metrc: [10170] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [10170]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [10170] cache           1061330     30.00     43.03      0.04     35374.76       24641.22
+stress-ng: info:  [10170] skipped: 0
+stress-ng: info:  [10170] passed: 3: cache (3)
+stress-ng: info:  [10170] failed: 0
+stress-ng: info:  [10170] metrics untrustworthy: 0
+stress-ng: info:  [10170] successful run completed in 30.01 secs
+=== stream budget 5000 rep 3
+stress-ng: info:  [10380] setting to a 30 secs run per stressor
+stress-ng: info:  [10380] dispatching hogs: 3 stream
+stress-ng: info:  [10380] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [10381] stream: scaling L3 cache size by number of numa nodes 4 to 8192K
+stress-ng: info:  [10381] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [10381] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [10381] stream: Using cache size of 8192K
+stress-ng: info:  [10382] stream: memory rate: 1032.98 MB read/sec, 688.66 MB write/sec, 90.26 double precision Mflop/sec (instance 1)
+stress-ng: info:  [10381] stream: memory rate: 1026.26 MB read/sec, 684.18 MB write/sec, 89.68 double precision Mflop/sec (instance 0)
+stress-ng: info:  [10383] stream: memory rate: 1022.70 MB read/sec, 681.80 MB write/sec, 89.37 double precision Mflop/sec (instance 2)
+stress-ng: metrc: [10380] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [10380]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [10380] stream             1439     30.03     88.55      0.14        47.92          16.22
+stress-ng: info:  [10380] skipped: 0
+stress-ng: info:  [10380] passed: 3: stream (3)
+stress-ng: info:  [10380] failed: 0
+stress-ng: info:  [10380] metrics untrustworthy: 0
+stress-ng: info:  [10380] successful run completed in 30.06 secs
+=== vm budget 5000 rep 3
+stress-ng: info:  [10574] setting to a 30 secs run per stressor
+stress-ng: info:  [10574] dispatching hogs: 3 vm
+stress-ng: info:  [10574] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [10575] vm: using 21.33M per stressor instance (total 64M of 271.14M available memory)
+stress-ng: metrc: [10574] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [10574]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [10574] vm              1711386     30.04     78.61     10.04     56978.71       19304.74
+stress-ng: info:  [10574] skipped: 0
+stress-ng: info:  [10574] passed: 3: vm (3)
+stress-ng: info:  [10574] failed: 0
+stress-ng: info:  [10574] metrics untrustworthy: 0
+stress-ng: info:  [10574] successful run completed in 30.06 secs
+=== cache budget 1000 rep 3
+stress-ng: info:  [10785] setting to a 30 secs run per stressor
+stress-ng: info:  [10785] dispatching hogs: 3 cache
+stress-ng: info:  [10785] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [10786] cache: cache flags used: none
+stress-ng: info:  [10786] cache: use --cache-enable-all to enable all cache flags for heavier cache stressing
+stress-ng: metrc: [10785] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [10785]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [10785] cache            291362     30.01     37.95      0.10      9710.12        7659.17
+stress-ng: info:  [10785] skipped: 0
+stress-ng: info:  [10785] passed: 3: cache (3)
+stress-ng: info:  [10785] failed: 0
+stress-ng: info:  [10785] metrics untrustworthy: 0
+stress-ng: info:  [10785] successful run completed in 30.05 secs
+=== stream budget 1000 rep 3
+stress-ng: info:  [10974] setting to a 30 secs run per stressor
+stress-ng: info:  [10974] dispatching hogs: 3 stream
+stress-ng: info:  [10974] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [10975] stream: scaling L3 cache size by number of numa nodes 4 to 8192K
+stress-ng: info:  [10975] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [10975] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [10975] stream: Using cache size of 8192K
+stress-ng: info:  [10975] stream: memory rate: 184.16 MB read/sec, 122.77 MB write/sec, 16.09 double precision Mflop/sec (instance 0)
+stress-ng: info:  [10977] stream: memory rate: 184.12 MB read/sec, 122.75 MB write/sec, 16.09 double precision Mflop/sec (instance 2)
+stress-ng: info:  [10976] stream: memory rate: 181.05 MB read/sec, 120.70 MB write/sec, 15.82 double precision Mflop/sec (instance 1)
+stress-ng: metrc: [10974] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [10974]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [10974] stream              257     30.13     81.51      0.64         8.53           3.13
+stress-ng: info:  [10974] skipped: 0
+stress-ng: info:  [10974] passed: 3: stream (3)
+stress-ng: info:  [10974] failed: 0
+stress-ng: info:  [10974] metrics untrustworthy: 0
+stress-ng: info:  [10974] successful run completed in 30.24 secs
+=== vm budget 1000 rep 3
+stress-ng: info:  [11138] setting to a 30 secs run per stressor
+stress-ng: info:  [11138] dispatching hogs: 3 vm
+stress-ng: info:  [11138] note: /proc/sys/kernel/sched_autogroup_enabled is 1 and this can impact scheduling throughput for processes not attached to a tty. Setting this to 0 may improve performance metrics
+stress-ng: info:  [11139] vm: using 21.33M per stressor instance (total 64M of 270.21M available memory)
+stress-ng: metrc: [11138] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [11138]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [11138] vm               382994     30.07     73.03      9.49     12735.89        4641.68
+stress-ng: info:  [11138] skipped: 0
+stress-ng: info:  [11138] passed: 3: vm (3)
+stress-ng: info:  [11138] failed: 0
+stress-ng: info:  [11138] metrics untrustworthy: 0
+stress-ng: info:  [11138] successful run completed in 30.14 secs

@@ -336,6 +336,34 @@ def fig_s4(res, out):
     save(fig, out, "s4_unixbench")
 
 
+def fig_root_tput(res, out):
+    """Root-cell throughput under MemGuard (pi_root_tput.sh), one panel per root colouring."""
+    dirs = [(d, t) for d, t in (("root-tput-colhog", CONFIGS[2][1]), ("root-tput-colkern", CONFIGS[3][1]))
+            if (res / d / "tput.txt").exists()]
+    if not dirs:
+        return
+    budgets = [0, 20000, 5000, 1000]
+    fig, axes = plt.subplots(1, len(dirs), figsize=(5 * len(dirs), 3.6), sharey=True, squeeze=False)
+    for ax, (d, title) in zip(axes[0], dirs):
+        per = analyze.root_tput(res / d / "tput.txt")
+        for load in ["cache", "stream", "vm"]:
+            off = analyze.mean(per.get((load, 0), []))
+            pts = [(x, 100 * v / off) for x, b in enumerate(budgets)
+                   if off and (v := analyze.mean(per.get((load, b), [])))]
+            if pts:
+                ax.plot(*zip(*pts), "-o", color=LOAD_COLOURS[load], linewidth=2, markersize=5,
+                        label=f"root: {load}")
+        ax.set_xticks(range(len(budgets)), ["off"] + [f"{b}" for b in budgets[1:]])
+        ax.set_ylim(0, 110)
+        ax.set_xlabel("MemGuard budget (L2 refills per root core per ms)")
+        ax.set_title(title, loc="left")
+    axes[0][0].set_ylabel("Root stressor throughput (% of off)")
+    axes[0][0].legend(fontsize=8, loc="lower left")
+    fig.suptitle("E4: cost of MemGuard for the root cell", x=0.01, y=1.02, ha="left",
+                 fontweight="bold")
+    save(fig, out, "e4_root_throughput")
+
+
 def fig_compare(res_a, res_b, out):
     """Default (ondemand) vs fixed-frequency campaign, S3 per load."""
     loads = ["idle", "cache", "stream", "vm"]
@@ -371,6 +399,7 @@ def main(res):
     fig_s3(res, runs, out)
     fig_s2(res, runs, out)
     fig_extras(res, out)
+    fig_root_tput(res, out)
     fig_s4(res, out)
 
 
