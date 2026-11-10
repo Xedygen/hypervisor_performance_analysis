@@ -21,7 +21,7 @@ put)
 	base64 -w 76 "$2" | while IFS= read -r l; do line "$l"; sleep 0.02; done
 	line "B64EOF"; sleep 0.5
 	off=$(stat -c %s "$LOG"); line "stty echo; md5sum '$3'"; sleep 1
-	remote=$(since "$off" | grep -ao '^[0-9a-f]\{32\}' | head -1)
+	remote=$(since "$off" | grep -ao '^[0-9a-f]\{32\}' | head -1 || true)
 	[ "$remote" = "$(md5sum < "$2" | cut -c1-32)" ] && echo "put ok: $3" ||
 		{ echo "put FAILED: md5 differs ($remote)"; exit 1; } ;;
 get)
@@ -31,8 +31,8 @@ get)
 	line " sudo dmesg -n 1; stty -echo; tar czf /tmp/xfer.tgz -C '$(dirname "$2")' '$(basename "$2")'; echo @@M''D5 \$(md5sum < /tmp/xfer.tgz); echo @@B''EGIN@@; base64 -w 0 /tmp/xfer.tgz; echo; echo @@E''ND@@; rm /tmp/xfer.tgz; stty echo; sudo dmesg -n 8"
 	for _ in $(seq 1 900); do sleep 1; since "$off" | grep -aq '^@@END@@' && break; done
 	tmp=$(mktemp)
-	since "$off" | sed -n '/@@BEGIN@@$/,/^@@END@@$/p' | sed '1d;$d' | tr -d '\n' | base64 -d > "$tmp"
-	remote=$(since "$off" | grep -ao '@@MD5 [0-9a-f]\{32\}' | cut -c7-)
+	since "$off" | sed -n '/@@BEGIN@@$/,/^@@END@@$/p' | sed '1d;$d' | tr -d '\n' | base64 -d > "$tmp" || true
+	remote=$(since "$off" | grep -ao '@@MD5 [0-9a-f]\{32\}' | cut -c7- || true)
 	if [ "$remote" != "$(md5sum < "$tmp" | cut -c1-32)" ]; then
 		rm -f "$tmp"; echo "get FAILED: md5 differs, retry or pull a smaller part"; exit 1
 	fi
