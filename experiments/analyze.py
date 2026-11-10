@@ -14,8 +14,8 @@ CONFIGS = [
     ("col", "Guest coloured 8/32, root unrestricted"),
     ("colhog", "Guest coloured 8/32, root kept out of guest colours"),
     ("colkern", "Guest coloured 8/32, root coloured by the kernel"),
-    ("colkern-nocompact", "Same, proactive compaction off"),
-    ("colkern-mg1000", "Same, compaction off, MemGuard 1000 on the root"),
+    ("colkern-nocompact", "Guest coloured 8/32, root coloured by the kernel, compaction off"),
+    ("colkern-mg1000", "Root coloured by the kernel, compaction off, MemGuard 1000 on the root"),
 ]
 W_RE = re.compile(
     r"^(?P<t>\d+\.\d+) W \d+ lat (?P<lmin>\d+) (?P<lavg>\d+) (?P<lmax>\d+) (?P<lover>\d+) "

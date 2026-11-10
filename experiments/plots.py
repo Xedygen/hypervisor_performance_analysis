@@ -24,8 +24,8 @@ CONFIGS = [  # (dir, legend label, colour)
     ("col", "Guest coloured only (8/32)", "#eb6834"),
     ("colhog", "Guest + root partitioned", "#1baf7a"),
     ("colkern", "Guest + root (kernel) partitioned", "#8a3ffc"),
-    ("colkern-nocompact", "Same, compaction off", "#4a1d96"),
-    ("colkern-mg1000", "Same + MemGuard 1000", "#d6336c"),
+    ("colkern-nocompact", "Root (kernel) partitioned, compaction off", "#4a1d96"),
+    ("colkern-mg1000", "Root (kernel), compaction off + MemGuard 1000", "#d6336c"),
 ]
 LOADS = ["idle", "cache", "stream", "memcpy", "vm", "pwalk"]
 # loads get their own hues (validated light-mode set, below 3:1 contrast, so
