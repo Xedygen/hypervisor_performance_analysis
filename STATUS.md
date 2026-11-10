@@ -119,6 +119,10 @@ pointer-chase control task, 100 us deadline); all numbers below are the fixed-fr
   small ones every period evict lines just reloaded. A guest with spare room in its cache share absorbs them.
   Practical upshot: MemGuard on the root always cut the guest's tail here, but costs average speed when the
   guest's working set does not fit its colours.
+  The idle root's bursts (L2 refills per core: ~70k/s on average, yet ~1.5 times a second above 20000 in one
+  1 ms period) are not the harness's SD writes (results on tmpfs, `-tmpfs`: same misses and overruns) and not
+  compaction (`-tmpfs-nocompact`: no page migrated, same numbers). Their source is open; they cause the
+  coloured guest's 0.4 % idle misses.
 - **colkern + MemGuard (2026-10-28, `experiments/pi_colkern_mg.sh`, compaction off)**: S2 x3 at budget 1000:
   **0.073 % response misses** (colkern alone 18.8 %, colorhog 29.2 %), worst response 561 us, no stressor above
   4 % (`vm` 3.5 %, `cache` 1.6 %, `memfd` 1.0 %, `stream` 0.03 %). The campaign was stopped 8 stressors before
