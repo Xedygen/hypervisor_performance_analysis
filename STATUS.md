@@ -175,7 +175,7 @@ pointer-chase control task, 100 us deadline); all numbers below are the fixed-fr
   partition helps less than with the bare-metal guest (`cache`: 306 us, 593 L3 refills/period vs 232 / 469).
 - Thermal: max 57.9 C, never throttled.
 
-## Fixes waiting for a board test (2026-09-29)
+## Fixes from 2026-09-29 (MemGuard and Zephyr verified on 2026-10-02; SD card kit untested)
 
 - **MemGuard hang (E4)**: E4 ran right after E3 destroyed the 2+2 cell, so CPU 2 came back to Linux, whose
   `gic_cpu_init` cleared all PPI enables, including the EL2 timer (PPI 26) that refills the budget. The PMU
