@@ -403,6 +403,7 @@ static void memguard_pmu_isr(volatile struct memguard *memguard)
 		       ++print_cnt, cntval, timval, this_cpu_id());
 #endif
 	memguard->memory_overrun = true;
+	memguard->overruns++;
 	if (memguard->flags & MGF_PERIODIC)
 		memguard->block = 1; /* Block after EOI signalling */
 }
@@ -428,8 +429,10 @@ void memguard_block_if_needed(void)
 		 * sets the Event Register and wfe will not wait.
 		 */
 
+		u64 t0 = memguard_timer_count();
 		while (memguard->block)
 			asm volatile("wfe");
+		memguard->blocked_ticks += memguard_timer_count() - t0;
 		
 			
 		asm volatile("msr daifset, #2" : : : "memory"); /* disable IRQs */
@@ -671,6 +674,11 @@ long memguard_call(unsigned long budget_time, unsigned long budget_memory,
 
 	u64 pmu_evt_cnt = memguard->pmu_evt_cnt + memguard->budget_memory + 1 + cntval;
 	u64 time_us = (timval - memguard->start_time) * 1000000 / freq;
+	mg_print("stats CPU %d: %lu overruns, %llu us blocked, %llu events in %llu us\n",
+		 this_cpu_id(), memguard->overruns,
+		 (u64)memguard->blocked_ticks * 1000000 / freq, pmu_evt_cnt, time_us);
+	memguard->overruns = 0;
+	memguard->blocked_ticks = 0;
 	retval = (memguard->time_overrun ? MGRET_OVER_TIM_MASK : 0ul) |
 		 (memguard->memory_overrun ? MGRET_OVER_MEM_MASK : 0ul) |
 		 (pmu_evt_cnt <= MGRET_MEM_MASK >> MGRET_MEM_POS ?

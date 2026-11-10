@@ -11,6 +11,9 @@ struct memguard {
 	bool memory_overrun;
 	bool time_overrun;
 	volatile u8 block;
+	/* since the last memguard_call: budget overruns, ticks spent blocked */
+	unsigned long overruns;
+	unsigned long blocked_ticks;
 };
 
 #endif
