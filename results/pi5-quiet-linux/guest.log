@@ -1,0 +1,9 @@
+2026-11-10 08:50:43 linux guest campaign start, temp 38600
+2026-11-10 08:50:43 === config plain (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+2026-11-10 08:50:49 guest cell running (rpi5-linux-demo ), governor performance
+2026-11-10 09:02:02 === config col (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+2026-11-10 09:02:08 guest cell running (rpi5-linux-col ), governor performance
+2026-11-10 09:13:20 === config colhog (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+2026-11-10 09:13:26 guest cell running (rpi5-linux-col ), governor performance
+2026-11-10 09:13:28 colorhog: holding 128 MB in colours 24-31 (returned 383 MB), MemAvailable 441 MB
+2026-11-10 09:24:43 linux guest campaign done, temp 41350

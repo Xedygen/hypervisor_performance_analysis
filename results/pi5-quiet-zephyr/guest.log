@@ -1,0 +1,10 @@
+2026-11-10 09:24:43 zephyr guest campaign start, temp 40800
+2026-11-10 09:24:43 === config plain (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+2026-11-10 09:24:49 guest cell running (rpi5-zephyr ), governor performance
+2026-11-10 09:36:01 === config col (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+2026-11-10 09:36:07 guest cell running (rpi5-zephyr-col ), governor performance
+2026-11-10 09:47:19 === config colhog (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+2026-11-10 09:47:25 guest cell running (rpi5-zephyr-col ), governor performance
+2026-11-10 09:47:27 colorhog: holding 129 MB in colours 24-31 (returned 382 MB), MemAvailable 444 MB
+2026-11-10 09:58:41 zephyr guest campaign done, temp 41900
+GUESTSDONE
