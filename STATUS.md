@@ -141,6 +141,13 @@ pointer-chase control task, 100 us deadline); all numbers below are the fixed-fr
   Under load the earlier results hold within the session spread: colkern `cache`/`stream`/`vm` 185/210/314 us
   (189/214/321); colhog `cache` 275 us and 592 refills (232/469), `stream` 254 us (307), `vm` 362 us (375).
   Use `pi5-quiet` for idle and light-load tails, `pi5-fixed` for everything else.
+  Linux and Zephyr guests with the quiet harness (`results/pi5-quiet-linux`, `-zephyr`): cyclictest plain idle
+  max 18 -> 9 us (coloured 16-20 us unchanged, cyclictest's own tail); Zephyr idle misses 0.46-0.66 % ->
+  0.04-0.06 %, colhog S1 max 359 -> 108 us. **colorhog varies between sessions**: the guest task under `cache`
+  with colhog was 232 us (bare-metal, 2026-10-02), 306 us (Zephyr, 2026-10-02), 275 us (bare-metal) and 185 us
+  (Zephyr, both quiet, 2026-11-10), L3 refills 322-593. Which pages colorhog catches depends on the free memory
+  at that moment, so single colhog runs differ by up to ~1.7x; "Zephyr gains less from the partition than
+  bare-metal" (above) is within this spread and should not be claimed. colkern varied far less (185-189 us).
 - **colkern + MemGuard (2026-10-28, `experiments/pi_colkern_mg.sh`, compaction off)**: S2 x3 at budget 1000:
   **0.073 % response misses** (colkern alone 18.8 %, colorhog 29.2 %), worst response 561 us, no stressor above
   4 % (`vm` 3.5 %, `cache` 1.6 %, `memfd` 1.0 %, `stream` 0.03 %). The campaign was stopped 8 stressors before
