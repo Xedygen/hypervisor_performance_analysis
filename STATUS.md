@@ -103,15 +103,18 @@ pointer-chase control task, 100 us deadline); all numbers below are the fixed-fr
   `vm` 17-18 % of the unregulated throughput; at 5000 27-30 / 87-90 / 76-78 %; at 20000 only `cache` loses
   (77-79 %). Budget 1000 buys the guest its deadlines with 80-90 % of the root's memory-bound throughput.
 - **MemGuard on an idle root (2026-11-10, `experiments/pi_mg_idle.sh`, `extra-e4-idle-colhog*`)**: with the
-  root idle, the coloured guest's average task time still grows as the root budget shrinks: 20.6 us (off),
-  20.8 (20000), 21.5 (5000), 24.8 (1000), 26.4 us (500), L3 refills/period 53 -> 123, while its maximum drops
-  from ~140 to ~75 us and the misses from 0.4 % to 0. Same in two boots and in both orders (within 0.2 us).
-  The hypervisor now prints overruns and blocked time per CPU at each `memguard_call`: at the same budget
-  the root was throttled up to 10x more often in round 2 than in round 1 (1000: 640 vs 8100 overruns per core
-  per minute; the idle root gets busier over time), yet the guest numbers did not move, and 620 overruns at
-  20000 leave the guest at 20.8 us while 640 at 1000 give 24.9 us. So the cost follows the configured
-  budget, not the throttle stalls. Mechanism open (TODO). Caveat: the second "off" phase reports ~70 overruns
-  with the counter disabled, so the per-phase attribution of the counters is not fully trusted.
+  root idle, the coloured guest's average task time still grows as the root budget shrinks: 20.8 us (off),
+  20.8 (20000), 21.8 (5000), 24.8 (1000), 26.3 us (500), L3 refills/period 54 -> 120, while its maximum drops
+  from ~145 to ~70 us and the misses from 0.4 % to 0. Same in three boots and in both orders (within 0.2 us).
+  The hypervisor prints overruns and blocked time per CPU, with the budget in effect, at each `memguard_call`
+  (`-attr`): the idle root's bursts exceed the budget often, per core and minute 0 overruns off, ~70 at 20000,
+  ~640 at 5000, ~4100 at 1000 (6 % of the time blocked), ~8300 at 500 (13 %). (An earlier count run,
+  `-count`, printed no budget and its phases were read one off; ignore its overrun attribution.)
+  The uncoloured guest (`-plain`) does not slow down at all (13.9-14.1 us, ~8 L3 refills) and its maximum
+  drops from 100 to 24 us. Likely mechanism, not proven: the coloured guest's 768 KB overfill its 8 colours
+  (512 KB of L3), so every root kernel line landing in them evicts a guest line, and MemGuard spreads the
+  root's rare large bursts into frequent small ones; a large burst can evict each guest line only once,
+  small ones every period evict lines just reloaded. The uncoloured guest has spare L3 to absorb them.
 - **colkern + MemGuard (2026-10-28, `experiments/pi_colkern_mg.sh`, compaction off)**: S2 x3 at budget 1000:
   **0.073 % response misses** (colkern alone 18.8 %, colorhog 29.2 %), worst response 561 us, no stressor above
   4 % (`vm` 3.5 %, `cache` 1.6 %, `memfd` 1.0 %, `stream` 0.03 %). The campaign was stopped 8 stressors before
