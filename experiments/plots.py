@@ -336,6 +336,39 @@ def fig_s4(res, out):
     save(fig, out, "s4_unixbench")
 
 
+def fig_idle_mg(res, out):
+    """MemGuard on an idle root (pi_mg_idle.sh): guest task time vs budget per guest/harness."""
+    series = [  # (dir suffix, label, colour)
+        ("attr", "coloured, 768 KB", "#1baf7a"),
+        ("tmpfs-newguard-irqmon", "coloured, 768 KB, quiet harness", "#4a1d96"),
+        ("ws512", "coloured, 512 KB", "#d6336c"),
+        ("ws256", "coloured, 256 KB", "#eb6834"),
+        ("plain", "uncoloured, 768 KB", "#2a78d6"),
+    ]
+    series = [s for s in series if (res / f"extra-e4-idle-colhog-{s[0]}" / "runs.csv").exists()]
+    if not series:
+        return
+    budgets = [0, 20000, 5000, 1000, 500]
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.6))
+    for suffix, label, colour in series:
+        rows = read_runs(res / f"extra-e4-idle-colhog-{suffix}")
+        for ax, key in zip(axes, ("exe_avg_ns", "exe_max_ns")):
+            pts = [(x, c[key] / 1000) for x, b in enumerate(budgets)
+                   if (c := combined(rows, load=f"idle-{b}"))]
+            ax.plot(*zip(*pts), "-o", color=colour, linewidth=2, markersize=4, label=label)
+    for ax, title in zip(axes, ("Control task time, average (us)", "Control task time, worst period (us)")):
+        ax.set_xticks(range(len(budgets)), ["off"] + [f"{b}" for b in budgets[1:]])
+        ax.set_xlabel("MemGuard budget on the idle root (L2 refills per core per ms)")
+        ax.set_title(title, loc="left")
+        ax.set_ylim(bottom=0)
+    deadline(axes[1])
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.12), fontsize=8)
+    fig.suptitle("MemGuard on an idle root: guest cost depends on its cache share", x=0.01, y=1.02,
+                 ha="left", fontweight="bold")
+    save(fig, out, "e4_idle_root")
+
+
 def fig_root_tput(res, out):
     """Root-cell throughput under MemGuard (pi_root_tput.sh), one panel per root colouring."""
     dirs = [(d, t) for d, t in (("root-tput-colhog", CONFIGS[2][1]), ("root-tput-colkern", CONFIGS[3][1]))
@@ -400,6 +433,7 @@ def main(res):
     fig_s2(res, runs, out)
     fig_extras(res, out)
     fig_root_tput(res, out)
+    fig_idle_mg(res, out)
     fig_s4(res, out)
 
 
