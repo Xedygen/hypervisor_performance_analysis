@@ -90,19 +90,26 @@ pointer-chase control task, 100 us deadline); all numbers below are the fixed-fr
 - **MemGuard (E4, 2026-10-02, fixed 2.4 GHz)**: works since the PPI 26 fix, no hangs in 24 runs.
   Budget 1000 L2 refills/core/ms with the guest+root colour partition: deadline misses under `cache`
   89 % -> 0.6 %, `stream` 100 % -> 0 %, `vm` 92 % -> 2.8 % (`figures/e4_memguard`). Spatial isolation
-  alone at 1000: `cache` 5.4 %, `vm` 36 %, `stream` 84 %. Cost: the root's `cache` stressor drops to
-  ~8 % of its throughput at 1000 (79 % at 20000).
-  Caveat: the colhog `vm` run at 1000 counts only 25 of ~60 windows (the root-side console logger was starved
-  and its lines arrived after `END`); the other E4 runs have all their windows.
+  alone at 1000: `cache` 5.4 %, `vm` 36 %, `stream` 84 %.
+  Reps 2-3 at 1000 (2026-11-10, `experiments/pi_e4_repeat.sh`): colorhog `cache` 5.5 / 7.0 %, `vm` 5.3 / 5.3 %,
+  `stream` 0 %, so over 3 reps `cache` 4.4 %, `stream` 0 %, `vm` 4.4 %: rep 1 was the lucky one. The rep 1
+  colorhog `vm` run has all 60 windows, but the root-side console logger stalled and 37 s of them arrived in
+  one burst; reps 2-3 have no stall.
+- **Root throughput under MemGuard (2026-11-10, `experiments/pi_root_tput.sh`, `root-tput-*`,
+  `figures/e4_root_throughput`)**: stress-ng bogo ops/s on the 3 root CPUs with the coloured guest running,
+  3 reps per budget. colorhog and colkern give the same result: at 1000 `cache` 8 %, `stream` 16 %,
+  `vm` 17-18 % of the unregulated throughput; at 5000 27-30 / 87-90 / 76-78 %; at 20000 only `cache` loses
+  (77-79 %). Budget 1000 buys the guest its deadlines with 80-90 % of the root's memory-bound throughput.
 - **colkern + MemGuard (2026-10-28, `experiments/pi_colkern_mg.sh`, compaction off)**: S2 x3 at budget 1000:
-  **0.075 % response misses** (colkern alone 18.8 %, colorhog 29.2 %), worst response 561 us, no stressor above
-  4 % (`vm` 3.5 %, `cache` 1.6 %, `memfd` 1.0 %, `stream` 0.03 %). 292 of 300 runs: the campaign was stopped
-  8 stressors before the end of cycle 3. `memrate` drives the 576 MB root into the OOM killer under the
-  throttling (sshd stalls for a minute, the run still exits 0). E4 under colkern (`extra-e4-mg*-colkern`, 1 run
-  each): at 1000 `cache` 3.5 %, `stream` 15.1 %, `vm` 15.9 % (colorhog 0.6 / 0 / 2.8 %). That E4 `stream`
-  run conflicts with S2's `stream` (0 %): same guest L3 refills (~300/period) but twice the task time (75-85
-  vs 42 us), steady over the whole minute. It ran ~10 min after boot; unregulated DRAM traffic (boot-time I/O
-  or DMA, which MemGuard does not count) is a guess, not checked. `experiments/pi_e4_repeat.sh` adds reps 2-3.
+  **0.073 % response misses** (colkern alone 18.8 %, colorhog 29.2 %), worst response 561 us, no stressor above
+  4 % (`vm` 3.5 %, `cache` 1.6 %, `memfd` 1.0 %, `stream` 0.03 %). The campaign was stopped 8 stressors before
+  the end of cycle 3; those ran on 2026-11-10, so all 300 windows are in. `memrate` drives the 576 MB root into
+  the OOM killer under the throttling (sshd stalls for a minute, the run still exits 0). E4 under colkern
+  (`extra-e4-mg*-colkern`) at 1000, 3 reps: `cache` 3.5 / 0.13 / 0.15 %, `stream` 15.1 / 0 / 0.01 %,
+  `vm` 15.9 / 2.2 / 2.1 %. Rep 1 (2026-10-28) had twice the task time (75-85 vs 34 us) at the same guest L3
+  refills and does not recur; compaction was off in all three, and reps 2-3 started a minute after boot, so
+  boot-time I/O does not explain it. Cause unknown. Without rep 1, colkern beats colorhog under MemGuard
+  (`cache` 0.1 vs 4.4 %, `vm` 2.1 vs 4.4 %), in line with S2 (0.073 %).
 - **S4 under colkern (2026-10-28)**: UnixBench index 1459 / 3275 (1 / 3 copies), 4.2 % / 3.4 % below bare
   Linux (plain Jailhouse root 3.3 % / 3.7 %): taking 192 MB and 8 of 32 L3 colours from the root costs about
   nothing overall. Exception: Process Creation 26 % below bare (plain 6 %), likely because outside the 64 MB
