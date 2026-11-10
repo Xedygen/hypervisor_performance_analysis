@@ -533,7 +533,8 @@ static void memguard_timer_isr(volatile struct memguard *memguard)
 
 	if (memguard->flags & MGF_PERIODIC) {
 		memguard->last_time += memguard->budget_time;
-		memguard->pmu_evt_cnt += memguard->budget_memory + 1 + cntval;
+		/* the counter starts at UINT32_MAX - budget: events = cntval + budget + 1 (mod 2^32) */
+		memguard->pmu_evt_cnt += (u32)(memguard->budget_memory + 1 + cntval);
 		memguard_timer_set_cmpval(memguard->last_time);
 		memguard_pmu_set_budget(memguard->budget_memory);
 		memguard->block = 0;
@@ -672,7 +673,7 @@ long memguard_call(unsigned long budget_time, unsigned long budget_memory,
 
 	arm_read_sysreg(CNTFRQ_EL0, freq);
 
-	u64 pmu_evt_cnt = memguard->pmu_evt_cnt + memguard->budget_memory + 1 + cntval;
+	u64 pmu_evt_cnt = memguard->pmu_evt_cnt + (u32)(memguard->budget_memory + 1 + cntval);
 	u64 time_us = (timval - memguard->start_time) * 1000000 / freq;
 	mg_print("stats CPU %d (budget %lu, flags %lu): %lu overruns, %llu us blocked, "
 		 "%llu events in %llu us\n",
