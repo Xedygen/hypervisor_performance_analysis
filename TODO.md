@@ -18,3 +18,7 @@ Open tasks only; state, results and notes are in [STATUS.md](STATUS.md). Tasks a
    fully stock setup (kernel_2712, 16 KB pages, original cmdline). Not Jailhouse, not our kernel, not the
    offline time. Bootloader 2026-01-21 (`version ab8a9dde`), `rpi-eeprom-update` offers a newer one: try
    it and re-test. Until then bare-Linux reference runs boot with `maxcpus=3` instead of offlining CPU 3.
+5. [ ] *needs Pi, owner decision* All campaigns ran with a thermal guard and irqmon that forked processes every
+   few seconds; that caused most of the coloured guest's idle and light-load tail (STATUS, MemGuard on an idle
+   root). Both are fork-free now. Re-run S1 (and S3 idle/`memcpy`/`pwalk`) for `col`, `colhog`, `colkern` if the
+   write-up quotes idle tails or idle miss rates (~1 h on the Pi, `pi_fixed.sh`/`pi_colkern.sh` configs).

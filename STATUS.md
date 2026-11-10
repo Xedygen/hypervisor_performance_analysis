@@ -119,10 +119,18 @@ pointer-chase control task, 100 us deadline); all numbers below are the fixed-fr
   small ones every period evict lines just reloaded. A guest with spare room in its cache share absorbs them.
   Practical upshot: MemGuard on the root always cut the guest's tail here, but costs average speed when the
   guest's working set does not fit its colours.
-  The idle root's bursts (L2 refills per core: ~70k/s on average, yet ~1.5 times a second above 20000 in one
-  1 ms period) are not the harness's SD writes (results on tmpfs, `-tmpfs`: same misses and overruns) and not
-  compaction (`-tmpfs-nocompact`: no page migrated, same numbers). Their source is open; they cause the
-  coloured guest's 0.4 % idle misses.
+  **The idle root's bursts came from our own harness.** Not the SD writes (results on tmpfs, `-tmpfs`: same
+  numbers), not compaction (`-tmpfs-nocompact`: no page migrated, same numbers): `perf record` of L2 refills on
+  the root CPUs put ~70 % in `thermal_guard.sh` and the processes it forked every 2 s (`cat`, `date`, `cut`,
+  `vcgencmd`, `sleep`; page copies on fork) and ~15 % in irqmon (`sleep`, `grep`, `awk` every 5 s). Both are
+  fork-free now (2026-11-10, guard installed on the Pi, old one `/usr/local/bin/thermal_guard.sh.forking`).
+  Coloured guest, idle root: misses 0.40 % -> 0.15 % (guard stopped, `-noguard`) -> 0.10 % (new guard,
+  `-newguard`) -> 0.01 % (new guard + irqmon, `-newguard-irqmon`); task 20.8 -> 19.2 us; root L2 refills
+  4.3M -> 0.85M per core and minute; MemGuard 1000 slows the idle guest by 0.45 us instead of 4 us.
+  **Caveat for all earlier results:** every campaign ran with the forking guard and irqmon, so the coloured
+  guests' idle and light-load tails (S1/S3 maxima ~140-175 us, misses 0.3-0.6 %) and the MemGuard idle cost
+  are largely harness-made. Under memory stressors the harness is negligible (~1 MB/s vs GB/s), so the
+  load results stand. Idle tails would need a re-run to be quoted.
 - **colkern + MemGuard (2026-10-28, `experiments/pi_colkern_mg.sh`, compaction off)**: S2 x3 at budget 1000:
   **0.073 % response misses** (colkern alone 18.8 %, colorhog 29.2 %), worst response 561 us, no stressor above
   4 % (`vm` 3.5 %, `cache` 1.6 %, `memfd` 1.0 %, `stream` 0.03 %). The campaign was stopped 8 stressors before
