@@ -674,8 +674,9 @@ long memguard_call(unsigned long budget_time, unsigned long budget_memory,
 
 	u64 pmu_evt_cnt = memguard->pmu_evt_cnt + memguard->budget_memory + 1 + cntval;
 	u64 time_us = (timval - memguard->start_time) * 1000000 / freq;
-	mg_print("stats CPU %d: %lu overruns, %llu us blocked, %llu events in %llu us\n",
-		 this_cpu_id(), memguard->overruns,
+	mg_print("stats CPU %d (budget %lu, flags %lu): %lu overruns, %llu us blocked, "
+		 "%llu events in %llu us\n",
+		 this_cpu_id(), memguard->budget_memory, memguard->flags, memguard->overruns,
 		 (u64)memguard->blocked_ticks * 1000000 / freq, pmu_evt_cnt, time_us);
 	memguard->overruns = 0;
 	memguard->blocked_ticks = 0;
