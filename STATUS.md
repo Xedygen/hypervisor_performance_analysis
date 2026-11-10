@@ -261,6 +261,10 @@ sudo ./tools/jailhouse enable configs/arm64/rpi5.cell
   Kbuild `always` → `always-y`, stdarg shims, QoS no-platform fallback, MemGuard BCM2712 section
   (`CONFIG_MACH_RPI5`: PMU IRQs 48–51, EL2 timer IRQ 26; IRQ table bound 320 not verified),
   `configs/arm64/rpi5.c` and `rpi5-inmate-demo.c`.
+  MemGuard changes 2026-11-10 (on the Pi since then, measurements unaffected): stats line per CPU at each
+  `memguard_call` (budget in effect, overruns, blocked time, L2 refills), event count fixed modulo 2^32, and
+  only counter 5 reserved for EL2 (HPMN was 4, which also hid counter 4 from Linux). Old binary on the Pi:
+  `~/jailhouse.bin.20261002`.
 - Zephyr: `zephyr/` (overlay + Kconfig fragment on upstream `rpi_5`, `rt-bench` app), cell
   `configs/arm64/rpi5-zephyr.c`, build with `scripts/build_zephyr.sh`.
 - Local only, not in this repo: `raspberrypi-linux/` (own git, branch `jailhouse-6.6`, uncommitted),
