@@ -458,7 +458,7 @@ static inline void memguard_pmu_init(unsigned int cpu_id, u8 irq_targets)
 	 * (decrease number of accessible counters from EL1 and EL0) */
 	arm_read_sysreg(MDCR_EL2, reg);
 	reg &= ~MDCR_EL2_HPMN_MASK;
-	reg |= MDCR_EL2_HPME + (PMU_INDEX - 1);
+	reg |= MDCR_EL2_HPME + PMU_INDEX;	/* EL1/EL0 keep counters 0..PMU_INDEX-1 */
 	arm_write_sysreg(MDCR_EL2, reg);
 
 	/* Allocate the counter for hypervisor */
