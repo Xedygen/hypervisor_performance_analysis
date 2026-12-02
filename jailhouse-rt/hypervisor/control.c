@@ -794,6 +794,95 @@ static int cell_get_state(struct per_cpu *cpu_data, unsigned long id)
 	return -ENOENT;
 }
 
+/*
+ * Core lending: move a powered-off CPU from the cell owning it to another
+ * cell. The owner must have released the CPU with PSCI CPU_OFF first, so it
+ * sits parked in the hypervisor. It stays parked in the new cell until that
+ * cell's PSCI CPU_ON. Only the root cell may call this.
+ */
+static int cpu_move(struct per_cpu *cpu_data, unsigned long cpu_id,
+		    unsigned long dst_id)
+{
+	struct cell *src, *dst;
+	unsigned int cpu, left = 0;
+	int err = 0;
+
+	if (cpu_data->public.cell != &root_cell)
+		return -EPERM;
+	if (!cpu_id_valid(cpu_id) || cpu_id == this_cpu_id())
+		return -EINVAL;
+	/*
+	 * Cheap unlocked check first: the caller polls while the owner is
+	 * still using the CPU, and suspending the cells would stall them.
+	 */
+	if (!public_per_cpu(cpu_id)->wait_for_poweron)
+		return -EBUSY;
+
+	cell_suspend(&root_cell);
+
+	for_each_cell(dst)
+		if (dst->config->id == dst_id)
+			break;
+	src = public_per_cpu(cpu_id)->cell;
+	if (!dst) {
+		err = -ENOENT;
+		goto out_resume_root;
+	}
+	if (dst == src) {
+		err = -EINVAL;
+		goto out_resume_root;
+	}
+	if (!cell_reconfig_ok(dst)) {
+		err = -EPERM;
+		goto out_resume_root;
+	}
+
+	if (src != &root_cell)
+		cell_suspend(src);
+	if (dst != &root_cell)
+		cell_suspend(dst);
+
+	/*
+	 * The target and the cells are suspended now, so wait_for_poweron and
+	 * reset are stable. A set reset is a CPU_ON the source cell already
+	 * got PSCI_SUCCESS for: moving the CPU would drop it, and that cell
+	 * would wait for a CPU that never comes up.
+	 */
+	if (!public_per_cpu(cpu_id)->wait_for_poweron ||
+	    public_per_cpu(cpu_id)->reset) {
+		err = -EBUSY;
+		goto out_resume_cells;
+	}
+	for_each_cpu_except(cpu, src->cpu_set, cpu_id)
+		left++;
+	if (left == 0) {
+		err = -EINVAL;
+		goto out_resume_cells;
+	}
+
+	clear_bit(cpu_id, src->cpu_set->bitmap);
+	set_bit(cpu_id, dst->cpu_set->bitmap);
+	public_per_cpu(cpu_id)->cell = dst;
+	memset(public_per_cpu(cpu_id)->stats, 0,
+	       sizeof(public_per_cpu(cpu_id)->stats));
+	/*
+	 * Re-park under the new cell: arm_cpu_reset wipes the old cell's
+	 * register state, resets the GIC CPU interface and MemGuard, and
+	 * switches stage 2 (and the VMID) to the new cell with a TLB flush.
+	 */
+	arch_park_cpu(cpu_id);
+
+out_resume_cells:
+	/* the moved CPU was resumed by arch_park_cpu already */
+	if (dst != &root_cell)
+		cell_resume(dst);
+	if (src != &root_cell)
+		cell_resume(src);
+out_resume_root:
+	cell_resume(&root_cell);
+	return err;
+}
+
 /**
  * Perform all CPU-unrelated hypervisor shutdown steps.
  */
@@ -992,6 +1081,8 @@ long hypercall(unsigned long code, unsigned long arg1, unsigned long arg2)
 	case JAILHOUSE_HC_TRANS_DEBUG:
 		test_translation(arg1);
 		return 0;
+	case JAILHOUSE_HC_CPU_MOVE:
+		return cpu_move(cpu_data, arg1, arg2);
 	default:
 		return -ENOSYS;
 	}

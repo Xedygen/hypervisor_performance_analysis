@@ -54,6 +54,7 @@
 #define JAILHOUSE_HC_MEMGUARD			10
 #define JAILHOUSE_HC_QOS			11
 #define JAILHOUSE_HC_TRANS_DEBUG		12
+#define JAILHOUSE_HC_CPU_MOVE			13
 
 /* Hypervisor information type */
 #define JAILHOUSE_INFO_MEM_POOL_SIZE		0

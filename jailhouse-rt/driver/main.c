@@ -886,6 +886,10 @@ static long jailhouse_ioctl(struct file *file, unsigned int ioctl,
 		err = jailhouse_cmd_qos(
 			(struct jailhouse_qos_args __user *)arg);
 	    break;		
+	case JAILHOUSE_CPU_MOVE:
+		err = jailhouse_cmd_cpu_move(
+			(struct jailhouse_cpu_move __user *)arg);
+		break;
 	default:
 		err = -EINVAL;
 		break;

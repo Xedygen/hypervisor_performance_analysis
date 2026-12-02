@@ -54,6 +54,7 @@ int jailhouse_cmd_cell_start(const char __user *arg);
 int jailhouse_cmd_cell_destroy(const char __user *arg);
 
 int jailhouse_cmd_cell_destroy_non_root(void);
+int jailhouse_cmd_cpu_move(struct jailhouse_cpu_move __user *arg);
 
 int jailhouse_cmd_cell_memguard(struct jailhouse_memguard_args __user *arg);
 

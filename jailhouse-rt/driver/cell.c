@@ -536,6 +536,72 @@ int jailhouse_cmd_cell_destroy_non_root(void)
 	return 0;
 }
 
+/*
+ * Core lending. Leaving the root cell, the CPU is taken offline first so
+ * Linux powers it off (PSCI CPU_OFF parks it in the hypervisor). Entering the
+ * root cell, it is brought online after the move. A non-root cell has to
+ * power its CPU off itself before it can be moved away, and power it on
+ * itself after it moved in.
+ */
+int jailhouse_cmd_cpu_move(struct jailhouse_cpu_move __user *arg)
+{
+	struct jailhouse_cpu_move move;
+	struct cell *dst, *src = NULL, *cell;
+	bool was_online;
+	int err;
+
+	if (copy_from_user(&move, arg, sizeof(move)))
+		return -EFAULT;
+	if (move.cpu >= nr_cpu_ids || !cpu_possible(move.cpu))
+		return -EINVAL;
+
+	err = cell_management_prologue(&move.cell_id, &dst);
+	if (err)
+		return err;
+
+	list_for_each_entry(cell, &cells, entry)
+		if (cpumask_test_cpu(move.cpu, &cell->cpus_assigned))
+			src = cell;
+	if (!src || src == dst) {
+		err = -EINVAL;
+		goto unlock_out;
+	}
+
+	was_online = src == root_cell && cpu_online(move.cpu);
+	if (was_online) {
+		err = remove_cpu(move.cpu);
+		if (err)
+			goto unlock_out;
+	}
+
+	err = jailhouse_call_arg2(JAILHOUSE_HC_CPU_MOVE, move.cpu, dst->id);
+	if (err) {
+		if (was_online && add_cpu(move.cpu) != 0)
+			pr_err("Jailhouse: failed to bring CPU %d back online\n",
+			       move.cpu);
+		goto unlock_out;
+	}
+
+	cpumask_clear_cpu(move.cpu, &src->cpus_assigned);
+	cpumask_set_cpu(move.cpu, &dst->cpus_assigned);
+	/* cell destruction brings a lent CPU back online */
+	if (src == root_cell)
+		cpumask_set_cpu(move.cpu, &offlined_cpus);
+
+	if (dst == root_cell) {
+		cpumask_clear_cpu(move.cpu, &offlined_cpus);
+		err = add_cpu(move.cpu);
+		if (err)
+			pr_err("Jailhouse: failed to bring CPU %d online\n",
+			       move.cpu);
+	}
+
+unlock_out:
+	mutex_unlock(&jailhouse_lock);
+
+	return err;
+}
+
 static int __memguard_call_one_cpu(void * args)
 {
 	struct jailhouse_memguard_args * mg_args = (struct jailhouse_memguard_args *)args;

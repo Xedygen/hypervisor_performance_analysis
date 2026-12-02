@@ -82,6 +82,13 @@ struct jailhouse_qos_args {
 	struct qos_setting settings[];
 };
 
+/* move a CPU to the cell named by cell_id (core lending) */
+struct jailhouse_cpu_move {
+	struct jailhouse_cell_id cell_id;
+	__u32 cpu;
+	__u32 padding;
+};
+
 #define JAILHOUSE_CELL_ID_UNUSED	(-1)
 
 #define JAILHOUSE_ENABLE		_IOW(0, 0, void *)
@@ -92,5 +99,6 @@ struct jailhouse_qos_args {
 #define JAILHOUSE_CELL_DESTROY		_IOW(0, 5, struct jailhouse_cell_id)
 #define JAILHOUSE_CELL_MEMGUARD		_IOW(0, 6, struct jailhouse_memguard_args)
 #define JAILHOUSE_QOS		        _IOW(0, 7, struct jailhouse_qos_args)
+#define JAILHOUSE_CPU_MOVE		_IOW(0, 8, struct jailhouse_cpu_move)
 
 #endif /* !_JAILHOUSE_DRIVER_H */

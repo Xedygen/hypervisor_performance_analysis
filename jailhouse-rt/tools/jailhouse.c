@@ -76,7 +76,8 @@ static void __attribute__((noreturn)) help(char *prog, int exit_status)
 	       "   cell start { ID | [--name] NAME }\n"
 	       "   cell shutdown { ID | [--name] NAME }\n"
 	       "   cell destroy { ID | [--name] NAME }\n"
-	       "   cell memguard { ID | [--name] NAME } period_ms budget_trans\n",
+	       "   cell memguard { ID | [--name] NAME } period_ms budget_trans\n"
+	       "   cpu move CPU { ID | [--name] NAME }\n",
 	       basename(prog));
 	for (ext = extensions; ext->cmd; ext++)
 		printf("   %s %s %s\n", ext->cmd, ext->subcmd, ext->help);
@@ -678,6 +679,37 @@ static int cell_management(int argc, char *argv[])
 	return err;
 }
 
+/* jailhouse cpu move CPU { ID | [--name] NAME } */
+static int cpu_move(int argc, char *argv[])
+{
+	struct jailhouse_cpu_move move;
+	unsigned long cpu;
+	int id_args, err, fd;
+	char *endp;
+
+	if (argc < 5 || strcmp(argv[2], "move") != 0)
+		help(argv[0], 1);
+
+	errno = 0;
+	cpu = strtoul(argv[3], &endp, 0);
+	if (errno != 0 || *endp != 0 || cpu > UINT_MAX)
+		help(argv[0], 1);
+
+	memset(&move, 0, sizeof(move));
+	id_args = parse_cell_id(&move.cell_id, argc - 4, &argv[4]);
+	if (id_args == 0 || 4 + id_args != argc)
+		help(argv[0], 1);
+	move.cpu = cpu;
+
+	fd = open_dev();
+	err = ioctl(fd, JAILHOUSE_CPU_MOVE, &move);
+	if (err)
+		perror("JAILHOUSE_CPU_MOVE");
+	close(fd);
+
+	return err;
+}
+
 static int console(int argc, char *argv[])
 {
 	bool non_block = true;
@@ -735,6 +767,8 @@ int main(int argc, char *argv[])
 		close(fd);
 	} else if (strcmp(argv[1], "cell") == 0) {
 		err = cell_management(argc, argv);
+	} else if (strcmp(argv[1], "cpu") == 0) {
+		err = cpu_move(argc, argv);
 	} else if (strcmp(argv[1], "console") == 0) {
 		err = console(argc, argv);
 	} else if (strcmp(argv[1], "config") == 0 ||
