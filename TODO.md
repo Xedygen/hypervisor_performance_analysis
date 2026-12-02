@@ -8,11 +8,8 @@ method is settled.
 ## A. Core lending (the new method)
 
 Phase 0 (root hotplug cost) and phase 1 (root-initiated `JAILHOUSE_HC_CPU_MOVE`) work; idle-root run of
-57,139 cycles done (give median 40.3 ms, back 40.9 ms, every cycle ok).
+57,139 cycles and `cache`-root 10k done (give 40.3/55.0 ms, back 40.9/52.4 ms, every cycle ok; STATUS.md).
 
-1. [ ] *needs Pi* Finish phase 1 data: the 10k-cycle `cache`-root run is running into `~/results-lend`
-   (2026-12-02). Pull `lend/` to `results/pi5-lend/lend`, summarise, add the numbers to STATUS.md and commit
-   (`none.csv` is already pulled, not committed).
 2. [ ] *needs Pi* Split the ~40 ms per handoff: time root offline, the hypercall itself and root online
    separately (call `cpu move` on an already offlined core from the script, or `ktime` stamps in the driver
    ioctl). Expected: the hypercall is a small share and Linux hotplug dominates; this has to be shown,
@@ -30,12 +27,19 @@ Phase 0 (root hotplug cost) and phase 1 (root-initiated `JAILHOUSE_HC_CPU_MOVE`)
 6. [ ] *offline, then Pi* Phase 3, lending to a running RT workload: guest runs its RT task on CPU 3, takes
    CPU 2 for a load burst and gives it back; measure cyclictest on CPU 3 and the burst's speed-up. Decide
    the policy question in the write-up: take cores ahead of need (handoff is tens of ms), not on demand.
-7. [ ] *offline* State hygiene on a move (isolation): the reset path clears EL1 sysregs, timers, PMCR_EL0,
-   the GIC CPU interface and switches stage-2, but not FP/SIMD registers, PMU counter values or debug
-   registers; check too whether anything cleans the lent core's private L1/L2. Wipe them in the move path
-   (or in `arm_cpu_reset` when the cell changes), then re-run 1k cycles to check the cost.
-8. [ ] *offline* Colouring and MemGuard follow the core: check that a lent core runs with the receiver's
-   colours (stage-2 does this) and gets the receiver's MemGuard budget, not the donor's; document it.
+7. [ ] *offline* State hygiene on a move (isolation). 2026-12-02: `arm_cpu_reset` now also wipes V0-V31,
+   FPCR/FPSR, the EL1 PMU counters (0..HPMN-1 and the cycle counter; MemGuard's counter is left alone) and the
+   breakpoint/watchpoint registers. 1k idle cycles on the board (`results/pi5-lend/wipe`): give 40.3 ms,
+   back 40.9 ms, the same as without the wipe; every cycle ok.
+   Left open: the lent core's private L1/L2 are not cleaned on a move. No data leaks through them (lines
+   are physically tagged and the receiver's stage 2 does not map donor memory, and the cluster is coherent),
+   but the receiver inherits the donor's cache footprint (a timing channel). A set/way clean+invalidate of
+   L1/L2 in the move would close it; decide in the write-up whether that cost is worth it.
+8. [ ] *offline* Colouring and MemGuard follow the core. Checked in the code 2026-12-02: colours do (the
+   reset switches stage 2 to the receiver's colour-mapped memory map); MemGuard does not follow either cell:
+   the reset re-inits MemGuard on that core to "off" (`gicv2_cpu_reset` -> `memguard_init`), and budgets are
+   set per core by a hypercall from the core itself, so the receiver must arm its budget after onlining
+   the core. Left: say this in the write-up.
 9. [ ] *needs Pi* Robustness: destroy the guest while it holds CPU 2 (driver returns it to Linux), move
    requests during guest boot/shutdown, `cpu move` races with `cell destroy`, a guest that never onlines
    the core. Each must leave the board usable without a reboot.

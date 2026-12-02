@@ -209,7 +209,8 @@ PSCI `CPU_OFF`, the hypervisor re-owns it while parked, the receiver brings it u
   milliseconds offline: lending has to go through the emulated PSCI path.
 - **Phase 1, move-cpu hypercall** (`JAILHOUSE_HC_CPU_MOVE`, `jailhouse cpu move CPU CELL`): the root cell
   moves a parked CPU to another cell; the hypervisor re-parks it there (new VMID/stage-2, GIC CPU interface
-  and MemGuard reset) and the receiver brings it up with its own `CPU_ON`. Refused while the CPU runs, while
+  and MemGuard reset; FP/SIMD, EL1 PMU counters and debug registers wiped since 2026-12-02, no measurable
+  cost: 1k idle cycles 40.3/40.9 ms, `results/pi5-lend/wipe`) and the receiver brings it up with its own `CPU_ON`. Refused while the CPU runs, while
   a `CPU_ON` for it is pending (it would boot at the old cell's entry address in the new cell), or when the
   source would be left without CPUs. The driver offlines/onlines the CPU on the root side and keeps
   `offlined_cpus` right, so destroying the guest still returns the CPU to Linux.
