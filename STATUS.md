@@ -215,8 +215,12 @@ PSCI `CPU_OFF`, the hypervisor re-owns it while parked, the receiver brings it u
   `offlined_cpus` right, so destroying the guest still returns the CPU to Linux.
 - Test (`experiments/pi_lend.sh`): CPU 2 moves root -> PREEMPT_RT Linux guest -> root; the guest
   (`lend=1`, DT `inmate-rpi5-lend.dts`) onlines it, checks a task runs there, offlines it and reports on the
-  hvc console. 400 cycles: give (root offline + move) median 40 ms (p99 51), back (move + root online)
-  41 ms (p99 49), guest online itself under 10 ms, every report ok, no reclaim retries. `guest_us` is
+  hvc console. Idle root, 57,139 cycles (`lend/none.csv`): give (root offline + move) median 40.3 ms
+  (p99 48.5, max 70.5), back (move + root online) 40.9 ms (p99 48.9, max 102). `cache` on CPUs 0-2, 10k
+  cycles (`lend/cache.csv`): give 55.0 ms (p99 73.9, max 218), back 52.4 ms (p99 69.3, max 180). Every
+  cycle ok in both: guest report ok, one use per cycle, no reclaim retries, guest online itself under
+  10 ms. A loaded root makes each handoff ~13 ms slower, like phase 0's hotplug numbers, which points at
+  Linux hotplug as the bulk of the cost (split pending, TODO A2). `guest_us` is
   dominated by the driver's 100 ms console poll, not a latency. Pitfalls found: `console -f` replays the
   ring (old reports matched; the script drains it first); a 20 ms guest window races root's reclaim
   (harmless, 1000 cycles fine, default window 200 ms).
