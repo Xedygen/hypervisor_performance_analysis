@@ -8,12 +8,9 @@ method is settled.
 ## A. Core lending (the new method)
 
 Phase 0 (root hotplug cost) and phase 1 (root-initiated `JAILHOUSE_HC_CPU_MOVE`) work; idle-root run of
-57,139 cycles and `cache`-root 10k done (give 40.3/55.0 ms, back 40.9/52.4 ms, every cycle ok; STATUS.md).
+57,139 cycles and `cache`-root 10k done (give 40.3/55.0 ms, back 40.9/52.4 ms, every cycle ok; STATUS.md). Handoff split done: the hypercall is ~10 us idle (~40 us under `cache`), Linux
+hotplug is the other 99.9 %.
 
-2. [ ] *needs Pi* Split the ~40 ms per handoff: time root offline, the hypercall itself and root online
-   separately (call `cpu move` on an already offlined core from the script, or `ktime` stamps in the driver
-   ioctl). Expected: the hypercall is a small share and Linux hotplug dominates; this has to be shown,
-   not assumed.
 3. [ ] *needs Pi* Cost of the move to the cells that are not involved, and to the receiver: the hypercall
    suspends the root, source and destination cells while it re-owns the core. Measure that pause (cyclictest
    in the guest on its own core, CPU 3, while CPU 2 moves in and out). This decides whether a running RT

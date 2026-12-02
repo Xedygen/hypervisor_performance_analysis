@@ -26,7 +26,11 @@ def parse(lines):
         if not m or cur is None:
             continue
         dur, what = float(m.group(1)), m.group(2).strip()
-        if what.startswith("}"):
+        # a child that migrated CPUs closes as "} /* remove_cpu */"
+        named = re.match(r"\}\s*/\*\s*(\w+)", what)
+        if named and named.group(1) != "jailhouse_cmd_cpu_move":
+            cur["kids"][named.group(1)] = cur["kids"].get(named.group(1), 0.0) + dur
+        elif what.startswith("}"):
             cur["total"] = dur
             calls.append(cur)
             cur = None
@@ -59,9 +63,19 @@ def demo():
  3) # 4010.500 us |  }
  3)               |  jailhouse_cmd_cpu_move [jailhouse]() {
  3)   2.000 us    |    add_cpu();
- 3)   9.000 us    |  }"""
+ 3)   9.000 us    |  }
+ 2)               |  jailhouse_cmd_cpu_move [jailhouse]() {
+ 2)   0.400 us    |    mutex_lock_interruptible();
+ 2)               |    remove_cpu() {
+ ------------------------------------------
+ 0) jailhou-307450 => jailhou-307454
+ ------------------------------------------
+
+ 0) * 34803.000 us |    } /* remove_cpu */
+ 0) * 34815.400 us |  } /* jailhouse_cmd_cpu_move [jailhouse] */"""
     r = split(parse(t.splitlines()))
-    assert r["give"] == [(4010.5, 4000.0, 10.0, 0.5)], r
+    assert r["give"][0] == (4010.5, 4000.0, 10.0, 0.5), r
+    assert tuple(round(x, 3) for x in r["give"][1]) == (34815.4, 34803.0, 12.0, 0.4), r
     assert r["back"] == [(9.0, 2.0, 7.0, 0.0)], r
 
 

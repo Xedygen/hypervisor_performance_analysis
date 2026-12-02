@@ -221,7 +221,13 @@ PSCI `CPU_OFF`, the hypervisor re-owns it while parked, the receiver brings it u
   cycles (`lend/cache.csv`): give 55.0 ms (p99 73.9, max 218), back 52.4 ms (p99 69.3, max 180). Every
   cycle ok in both: guest report ok, one use per cycle, no reclaim retries, guest online itself under
   10 ms. A loaded root makes each handoff ~13 ms slower, like phase 0's hotplug numbers, which points at
-  Linux hotplug as the bulk of the cost (split pending, TODO A2). `guest_us` is
+  Linux hotplug as the bulk of the cost. **Split** (ftrace function_graph on the driver's move ioctl, 2000
+  cycles each, `lend/*-ftrace.trace`, `experiments/lend_split.py`): idle root, give 38.8 ms of which
+  `remove_cpu` 38.8 ms and hypercall + driver 10.2 us (p99 12.1); back 38.7 ms, `add_cpu` 38.7 ms,
+  hypercall + driver 10.5 us (p99 12.6). `cache` root: give 53.2 ms, hypercall + driver 35 us (p99 59);
+  back 52.1 ms, 40 us (p99 74). The hypercall is under 0.1 % of a handoff; Linux hotplug is all of the
+  rest, so a faster handoff needs a non-Linux donor or a lighter offline path, not hypervisor work
+  (7 of the 4000 `cache` calls lost their hotplug line in the trace and are classed wrong). `guest_us` is
   dominated by the driver's 100 ms console poll, not a latency. Pitfalls found: `console -f` replays the
   ring (old reports matched; the script drains it first); a 20 ms guest window races root's reclaim
   (harmless, 1000 cycles fine, default window 200 ms).
