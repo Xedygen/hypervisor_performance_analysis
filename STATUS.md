@@ -187,6 +187,19 @@ pointer-chase control task, 100 us deadline); all numbers below are the fixed-fr
   partition helps less than with the bare-metal guest (`cache`: 306 us, 593 L3 refills/period vs 232 / 469).
 - Thermal: max 57.9 C, never throttled.
 
+## Core lending (started 2026-12-02)
+
+Goal: move one core between cells at run time without destroying either cell (the donor offlines it with
+PSCI `CPU_OFF`, the hypervisor re-owns it while parked, the receiver brings it up with `CPU_ON`).
+
+- **Phase 0, root hotplug cost** (`experiments/pi_hotplug.sh`, `results/pi5-lend/hotplug`, 1000 cycles of
+  cpu3 offline/online, 2.4 GHz, Jailhouse enabled, no guest cell): offline median 46 ms (p99 70, max 78),
+  online 27 ms (p99 51, max 55); with `cache` on CPUs 0-2 offline 57 ms (p99 98, max 145), online 37 ms
+  (p99 58, max 76). This is Linux's hotplug path (CPU_OFF and CPU_ON themselves are trapped and emulated
+  in EL2), so a Linux donor costs tens of milliseconds per handoff and a critical cell must take cores
+  ahead of need. Without Jailhouse the firmware failed to bring cpu3 back on the first cycle (`-22`), after
+  milliseconds offline: lending has to go through the emulated PSCI path.
+
 ## Fixes from 2026-09-29 (MemGuard and Zephyr verified on 2026-10-02; SD card kit untested)
 
 - **MemGuard hang (E4)**: E4 ran right after E3 destroyed the 2+2 cell, so CPU 2 came back to Linux, whose

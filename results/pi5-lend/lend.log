@@ -1,0 +1,11 @@
+2026-12-02 18:09:19 === config hotplug (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+2026-12-02 18:10:46 hotplug jh-none: rc 0, 1000 cycles, cpu3 online 1
+2026-12-02 18:10:46 === config hotplug (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+2026-12-02 18:12:45 hotplug jh-cache: rc 0, 1000 cycles, cpu3 online 1
+2026-12-02 18:12:45 === config hotplug (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+_: line 5: echo: write error: Input/output error
+2026-12-02 18:12:50 hotplug bare-none: rc 2, 0 cycles, cpu3 online 0
+2026-12-02 18:12:51 === config hotplug (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+tee: /sys/devices/system/cpu/cpu3/online: Invalid argument
+_: line 5: echo: write error: Invalid argument
+2026-12-02 18:12:56 hotplug bare-cache: rc 2, 0 cycles, cpu3 online 0
