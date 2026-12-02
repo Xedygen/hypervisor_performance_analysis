@@ -218,8 +218,10 @@ PSCI `CPU_OFF`, the hypervisor re-owns it while parked, the receiver brings it u
   (`lend=1`, DT `inmate-rpi5-lend.dts`) onlines it, checks a task runs there, offlines it and reports on the
   hvc console. Idle root, 57,139 cycles (`lend/none.csv`): give (root offline + move) median 40.3 ms
   (p99 48.5, max 70.5), back (move + root online) 40.9 ms (p99 48.9, max 102). `cache` on CPUs 0-2, 10k
-  cycles (`lend/cache.csv`): give 55.0 ms (p99 73.9, max 218), back 52.4 ms (p99 69.3, max 180). Every
-  cycle ok in both: guest report ok, one use per cycle, no reclaim retries, guest online itself under
+  cycles (`lend/cache.csv`): give 55.0 ms (p99 73.9, max 218), back 52.4 ms (p99 69.3, max 180); `stream`
+  give 52.0 ms (p99 69.5, max 96), back 55.7 ms (p99 64.5, max 160); `vm` give 51.2 ms (p99 88.2, max 234),
+  back 55.4 ms (p99 86.0, max 197), 10k cycles each. Every
+  cycle ok in all: guest report ok, one use per cycle, no reclaim retries, guest online itself under
   10 ms. A loaded root makes each handoff ~13 ms slower, like phase 0's hotplug numbers, which points at
   Linux hotplug as the bulk of the cost. **Split** (ftrace function_graph on the driver's move ioctl, 2000
   cycles each, `lend/*-ftrace.trace`, `experiments/lend_split.py`): idle root, give 38.8 ms of which

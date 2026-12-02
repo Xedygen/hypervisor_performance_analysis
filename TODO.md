@@ -15,8 +15,8 @@ hotplug is the other 99.9 %.
    suspends the root, source and destination cells while it re-owns the core. Measure that pause (cyclictest
    in the guest on its own core, CPU 3, while CPU 2 moves in and out). This decides whether a running RT
    cell can receive a core without a latency spike.
-4. [ ] *needs Pi* More root loads for phase 1 at 10k: `stream` and `vm` besides `none`/`cache`; one run at
-   pinned 2.4 GHz to match the other campaigns.
+4. [ ] *needs Pi* More root loads for phase 1 at 10k: `stream` and `vm` done 2026-12-03 (~51-56 ms per
+   handoff, like `cache`; STATUS.md). Left: one run at pinned 2.4 GHz to match the other campaigns.
 5. [ ] *offline, then Pi* Phase 2, guest-initiated request: the receiver asks for a core (hypercall or a
    message on the comm region / ivshmem), root's policy daemon decides and does the move, the guest onlines
    it. Measure request-to-online latency and the refuse path. Root must stay the only cell allowed to move
