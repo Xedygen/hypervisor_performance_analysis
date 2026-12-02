@@ -195,10 +195,12 @@ s4_unixbench() {	# <tag>
 	mark END s4 unixbench 1 "$rc"
 }
 
-# keep root Linux out of guest colours <first> <last>
+# keep root Linux out of guest colours <first> <last>; colorhog stops taking
+# memory at HOG_KEEP MB available (default 96), and a quarter of what it leaves
+# untouched stays free in the guest colours
 hog_on() {
 	sync; echo 3 | sudo tee /proc/sys/vm/drop_caches >/dev/null
-	sudo "$EXP/colorhog" "$1" "$2" 96 > "$OUT/colorhog.txt" 2>&1 &
+	sudo "$EXP/colorhog" "$1" "$2" "${HOG_KEEP:-96}" > "$OUT/colorhog.txt" 2>&1 &
 	until grep -q holding "$OUT/colorhog.txt" 2>/dev/null; do sleep 2; done
 	log "$(cat "$OUT/colorhog.txt")"
 }
