@@ -46,12 +46,15 @@ Phase 0 (root hotplug cost) and phase 1 (root-initiated `JAILHOUSE_HC_CPU_MOVE`)
 
 ## B. Open bugs and unexplained results
 
-12. [ ] *needs Pi* RCU stall on root CPU 2 (it lost its timer, `rmap`), seen 2026-10-02 and recurring after
-    the pending-queue fix without an overflow warning. Root cause unknown; not seen in the lending runs so
-    far. Re-check `~/rpi5-serial.log` and `dmesg` after each long run for a recurrence.
+12. [ ] *needs Pi* RCU stall on root CPU 2 (it lost its timer, `rmap`). 2026-12-02: the serial log has only
+    two, both 2026-10-02 before the lost-SGI fix (16:17); none in the 33 boots since (STATUS.md). Probably
+    the same lost IPI. Last step: the IPI-heavy lending runs (`experiments/lend_loads.sh`: `membarrier`,
+    `tlb-shootdown`, `rmap`, `stack`, `pipeherd` on root while CPU 2 moves, 10k cycles each) finish
+    without a stall, then close this.
 13. [ ] *needs Pi* Board hangs during the first campaigns (`pipe`, `pipeherd`, `tlb-shootdown`, `vm`,
-    `opcode`), mostly with colorhog on the 1 GB board, none reproducible. Either reproduce under the fixed
-    hypervisor or state in the write-up that they were not seen again after the 2026-10-02 fixes.
+    `opcode`). 2026-12-02: every hang was before the 2026-10-02 IRQ fixes; 0 hangs in 1853 run starts
+    since, including the re-run of the 8 stressors that hung. Close together with item 12, and say so in
+    the write-up.
 14. [ ] *offline, owner* colorhog's result depends on which pages it grabs (162-392 us within one boot);
     colkern is stable. Decide: drop colorhog from the conclusions or report it as a spread over starts.
 15. [ ] *optional* colkern + MemGuard rep 1 (2026-10-28) ran at twice the task time; cause unknown, did not

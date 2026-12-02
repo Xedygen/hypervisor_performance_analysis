@@ -43,8 +43,12 @@ Pi 5 bugs found and fixed:
   pending-IRQ queue stored one entry per IPI and silently dropped IRQs when full; a dropped PPI/SPI stays
   active on the physical GIC, so that CPU never gets it again. Fix: coalesce identical (irq, sender)
   entries; warning if the queue still overflows. Found while chasing an RCU stall (root CPU 2 lost its
-  timer, `rmap`), but that stall recurred with the fix and no overflow warning: still open (TODO). From 2026-10-02 15:15 all runs use the fixed hypervisor
-  (Linux-guest S2 colhog stressors 1-57 ran before it).
+  timer, `rmap`), but that stall recurred with the fix and no overflow warning. From 2026-10-02 15:15 all runs use the fixed hypervisor
+  (Linux-guest S2 colhog stressors 1-57 ran before it). **Not seen since the lost-SGI fix below** (checked
+  2026-12-02): the serial log has exactly two "timer wakeup didn't happen ... cpu=2" stalls, both on
+  2026-10-02 before 16:17 (one before either fix, one with only the queue fix), and no RCU stall, soft lockup
+  or workqueue lockup in the 33 boots since. Likely the same lost IPI (a timer queued for an idle CPU 2 needs
+  an IPI to make it reprogram its tick), not proven.
 - **Stale SGI after `enable`** (jailhouse-rt): Linux enables the hypervisor from an IPI handler, so the
   physical SGI stays active; SGI 1 is Jailhouse's management event, so CPUs could never be suspended or
   woken again (CPU hotplug failed, `cell create` hung the board). Fix ported from upstream Jailhouse:
@@ -89,7 +93,11 @@ pointer-chase control task, 100 us deadline); all numbers below are the fixed-fr
 - Board hangs (watchdog reset, run skipped as "hang"): default campaign `pipe`, `pipeherd`,
   `tlb-shootdown` (all with colorhog) and `vm` (8/32 colours + colorhog); fixed campaign `opcode`
   (spatial only), `vm` (16/32 + colorhog), `vm` (2+2 split, no colorhog). Most involve colorhog pinning
-  memory on the 1 GB board, but two did not, and none reproduced reliably - root cause unknown.
+  memory on the 1 GB board, but two did not, and none reproduced reliably. All of these, and the two
+  Linux-guest S2 hangs (`rmap`, `membarrier`), ran before the 2026-10-02 IRQ fixes (lost SGI, full pending
+  queue). After the fixes: 0 hangs in 1853 run starts across every campaign (`markers.log`, checked
+  2026-12-02), including the hang check that re-ran the 8 stressors that hung (`results/pi5-hangcheck`).
+  So the lost IRQs are the probable cause; colorhog runs with the same stressors no longer hang either.
 - **MemGuard (E4, 2026-10-02, fixed 2.4 GHz)**: works since the PPI 26 fix, no hangs in 24 runs.
   Budget 1000 L2 refills/core/ms with the guest+root colour partition: deadline misses under `cache`
   89 % -> 0.6 %, `stream` 100 % -> 0 %, `vm` 92 % -> 2.8 % (`figures/e4_memguard`). Spatial isolation
