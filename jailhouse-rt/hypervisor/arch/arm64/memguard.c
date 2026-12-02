@@ -587,7 +587,6 @@ void memguard_init(u8 local_irq_target)
 	struct per_cpu *cpu_data = this_cpu_data();
 	struct memguard *memguard = &cpu_data->memguard;
 
-	mg_print("Initializing memguard on CPU %d\n", this_cpu_id());
 	
 	memset(memguard, 0, sizeof(struct memguard));
 
