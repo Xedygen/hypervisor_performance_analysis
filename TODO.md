@@ -32,7 +32,7 @@ Phase 0 (root hotplug cost) and phase 1 (root-initiated `JAILHOUSE_HC_CPU_MOVE`)
    the policy question in the write-up: take cores ahead of need (handoff is tens of ms), not on demand.
 7. [ ] *offline* State hygiene on a move (isolation): the reset path clears EL1 sysregs, timers, PMCR_EL0,
    the GIC CPU interface and switches stage-2, but not FP/SIMD registers, PMU counter values or debug
-   registers, and does not clean the lent core's private L1/L2 caches. Wipe them in the move path
+   registers; check too whether anything cleans the lent core's private L1/L2. Wipe them in the move path
    (or in `arm_cpu_reset` when the cell changes), then re-run 1k cycles to check the cost.
 8. [ ] *offline* Colouring and MemGuard follow the core: check that a lent core runs with the receiver's
    colours (stage-2 does this) and gets the receiver's MemGuard budget, not the donor's; document it.
