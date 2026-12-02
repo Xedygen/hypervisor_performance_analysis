@@ -1,0 +1,22 @@
+2026-11-10 10:01:06 colorhog variance start, temp 36400
+2026-11-10 10:01:06 === config extra-hogvar (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+2026-11-10 10:01:12 guest cell running (rpi5-rtbench-col ), governor performance
+2026-11-10 10:01:14 colorhog: holding 124 MB in colours 24-31 (returned 387 MB), MemAvailable 453 MB
+2026-11-10 10:02:18 colorhog: holding 129 MB in colours 24-31 (returned 382 MB), MemAvailable 450 MB
+2026-11-10 10:03:23 colorhog: holding 130 MB in colours 24-31 (returned 381 MB), MemAvailable 447 MB
+2026-11-10 10:04:27 colorhog: holding 126 MB in colours 24-31 (returned 385 MB), MemAvailable 448 MB
+2026-11-10 10:05:32 colorhog: holding 126 MB in colours 24-31 (returned 385 MB), MemAvailable 447 MB
+2026-11-10 10:06:36 colorhog: holding 126 MB in colours 24-31 (returned 385 MB), MemAvailable 446 MB
+2026-11-10 10:07:38 colorhog variance done, temp 45200
+HVDONE
+2026-11-10 10:13:41 colorhog variance start, temp 39700
+2026-11-10 10:13:41 === config extra-hogvar-keep16 (root CPUs 0-2, 3 load instances, governor performance, 2400 MHz)
+2026-11-10 10:13:47 guest cell running (rpi5-rtbench-col ), governor performance
+2026-11-10 10:13:49 colorhog: holding 148 MB in colours 24-31 (returned 459 MB), MemAvailable 444 MB
+2026-11-10 10:14:54 colorhog: holding 152 MB in colours 24-31 (returned 519 MB), MemAvailable 451 MB
+2026-11-10 10:15:58 colorhog: holding 153 MB in colours 24-31 (returned 518 MB), MemAvailable 452 MB
+2026-11-10 10:17:03 colorhog: holding 153 MB in colours 24-31 (returned 518 MB), MemAvailable 447 MB
+2026-11-10 10:18:07 colorhog: holding 150 MB in colours 24-31 (returned 489 MB), MemAvailable 457 MB
+2026-11-10 10:19:12 colorhog: holding 153 MB in colours 24-31 (returned 518 MB), MemAvailable 452 MB
+2026-11-10 10:20:14 colorhog variance done, temp 45200
+HV16DONE

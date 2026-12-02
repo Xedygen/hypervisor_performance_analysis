@@ -148,6 +148,11 @@ pointer-chase control task, 100 us deadline); all numbers below are the fixed-fr
   (Zephyr, both quiet, 2026-11-10), L3 refills 322-593. Which pages colorhog catches depends on the free memory
   at that moment, so single colhog runs differ by up to ~1.7x; "Zephyr gains less from the partition than
   bare-metal" (above) is within this spread and should not be claimed. colkern varied far less (185-189 us).
+  Within one boot (`experiments/pi_hog_var.sh`, `results/pi5-quiet/extra-hogvar*`, bare-metal guest, `cache`
+  for 60 s after each of 6 fresh colorhog starts) the task averaged 162-392 us (L3 refills 295-932/period)
+  with colorhog holding 124-130 MB; with `HOG_KEEP=16` it held 148-153 MB and still averaged 259-427 us
+  (489-1024). The spread is not between sessions but between colorhog starts, and holding more memory does
+  not remove it. L3 refills track the task time in every run.
 - **colkern + MemGuard (2026-10-28, `experiments/pi_colkern_mg.sh`, compaction off)**: S2 x3 at budget 1000:
   **0.073 % response misses** (colkern alone 18.8 %, colorhog 29.2 %), worst response 561 us, no stressor above
   4 % (`vm` 3.5 %, `cache` 1.6 %, `memfd` 1.0 %, `stream` 0.03 %). The campaign was stopped 8 stressors before
