@@ -6,6 +6,33 @@ mount -t proc proc /proc
 mount -t sysfs sysfs /sys
 mount -t devtmpfs devtmpfs /dev 2>/dev/null
 mkdir -p /dev/shm && mount -t tmpfs tmpfs /dev/shm
+if grep -q 'lend=1' /proc/cmdline; then
+	# Core lending test (experiments/pi_lend.sh): cpu1 is CPU 2, which the
+	# root cell moves in and out. Bring it online whenever PSCI allows it,
+	# check that a task runs on it, give it back, report "u <n> <ok> <cs>"
+	# (cs: centiseconds the successful online write took; the root cell
+	# waits for that line) and wait lend_us (default 200 ms, longer than
+	# root needs to see the line - driver console poll 100 ms - and take the
+	# core back; shorter windows make the guest race root's reclaim).
+	on=/sys/devices/system/cpu/cpu1/online
+	win=$(sed -n 's/.*lend_us=\([0-9]*\).*/\1/p' /proc/cmdline)
+	n=0
+	echo "linux-guest: core lending test"
+	while :; do
+		read a _ < /proc/uptime
+		until echo 1 > $on 2>/dev/null; do
+			usleep 500
+			read a _ < /proc/uptime
+		done
+		read b _ < /proc/uptime
+		n=$((n + 1))
+		ok=0
+		[ "$(taskset -c 1 cut -d' ' -f39 /proc/self/stat)" = 1 ] && ok=1
+		echo 0 > $on || echo "lend: cpu1 offline failed at $n"
+		echo "u $n $ok $((${b%.*}${b#*.} - ${a%.*}${a#*.}))"
+		usleep ${win:-200000}
+	done
+fi
 secs=$(sed -n 's/.*ct_secs=\([0-9]*\).*/\1/p' /proc/cmdline)
 dl=$(sed -n 's/.*ct_deadline=\([0-9]*\).*/\1/p' /proc/cmdline)
 echo "linux-guest: $(uname -r), cyclictest windows of ${secs:-10} s, deadline ${dl:-100} us"
