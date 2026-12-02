@@ -199,6 +199,19 @@ PSCI `CPU_OFF`, the hypervisor re-owns it while parked, the receiver brings it u
   in EL2), so a Linux donor costs tens of milliseconds per handoff and a critical cell must take cores
   ahead of need. Without Jailhouse the firmware failed to bring cpu3 back on the first cycle (`-22`), after
   milliseconds offline: lending has to go through the emulated PSCI path.
+- **Phase 1, move-cpu hypercall** (`JAILHOUSE_HC_CPU_MOVE`, `jailhouse cpu move CPU CELL`): the root cell
+  moves a parked CPU to another cell; the hypervisor re-parks it there (new VMID/stage-2, GIC CPU interface
+  and MemGuard reset) and the receiver brings it up with its own `CPU_ON`. Refused while the CPU runs, while
+  a `CPU_ON` for it is pending (it would boot at the old cell's entry address in the new cell), or when the
+  source would be left without CPUs. The driver offlines/onlines the CPU on the root side and keeps
+  `offlined_cpus` right, so destroying the guest still returns the CPU to Linux.
+- Test (`experiments/pi_lend.sh`): CPU 2 moves root -> PREEMPT_RT Linux guest -> root; the guest
+  (`lend=1`, DT `inmate-rpi5-lend.dts`) onlines it, checks a task runs there, offlines it and reports on the
+  hvc console. 400 cycles: give (root offline + move) median 40 ms (p99 51), back (move + root online)
+  41 ms (p99 49), guest online itself under 10 ms, every report ok, no reclaim retries. `guest_us` is
+  dominated by the driver's 100 ms console poll, not a latency. Pitfalls found: `console -f` replays the
+  ring (old reports matched; the script drains it first); a 20 ms guest window races root's reclaim
+  (harmless, 1000 cycles fine, default window 200 ms).
 
 ## Fixes from 2026-09-29 (MemGuard and Zephyr verified on 2026-10-02; SD card kit untested)
 

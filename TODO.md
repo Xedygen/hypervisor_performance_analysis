@@ -13,3 +13,7 @@ Open tasks only; state, results and notes are in [STATUS.md](STATUS.md). Tasks a
    fully stock setup (kernel_2712, 16 KB pages, original cmdline). Not Jailhouse, not our kernel, not the
    offline time. Bootloader 2026-01-21 (`version ab8a9dde`), `rpi-eeprom-update` offers a newer one: try
    it and re-test. Until then bare-Linux reference runs boot with `maxcpus=3` instead of offlining CPU 3.
+4. [ ] *needs Pi* Core lending: 100k-cycle `pi_lend.sh` runs (idle and `cache` root) are running into
+   `~/results-lend` since 2026-12-02 (pull to `results/pi5-lend/lend`). Next: a guest-initiated request
+   path (the receiver asks, root decides), lending to a running RT cell measured with cyclictest on its
+   other core, and wiping FP/PMU/debug state on a move (the reset covers GIC, stage-2 and EL1 sysregs).
