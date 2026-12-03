@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Summarise a lending phase 3 run (experiments/pi_lend_req.sh with rt=1).
 
-Usage: lend_rt.py <dir with console.log and markers.log>
-Takes the last START..END pair in markers.log. Guest cyclictest windows
+Usage: lend_rt.py <dir with console.log and markers.log> [run]
+Takes the run-th START..END pair in markers.log (default: the last one). Guest cyclictest windows
 (L lines) are split by the guest's "P idle" / "P lend" markers; b lines give
 the burst time with the lent core (granted) and without it (refused).
 """
@@ -16,11 +16,11 @@ def pct(v, p):
     return v[min(len(v) - 1, int(p * len(v)))]
 
 
-def main(d):
+def main(d, run=-1):
     d = Path(d)
     marks = [l.split() for l in (d / "markers.log").read_text().splitlines()]
-    t0 = max(float(m[0]) for m in marks if m[1] == "START")
-    t1 = max((float(m[0]) for m in marks if m[1] == "END" and float(m[0]) > t0), default=1e12)
+    t0 = [float(m[0]) for m in marks if m[1] == "START"][run]
+    t1 = min((float(m[0]) for m in marks if m[1] == "END" and float(m[0]) > t0), default=1e12)
     phase, wins, burst = None, {"idle": [], "lend": []}, {"0": [], "1": []}
     for line in (d / "console.log").read_text(errors="replace").splitlines():
         f = line.split()
@@ -46,6 +46,6 @@ def main(d):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
-    main(sys.argv[1])
+    main(sys.argv[1], int(sys.argv[2]) - 1 if len(sys.argv) == 3 else -1)
