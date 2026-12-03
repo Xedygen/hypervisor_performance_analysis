@@ -29,8 +29,11 @@ hotplug is the other 99.9 %. A move pauses a running RT guest on another core by
    2026-12-03: built on the phase 2 request path (guest `rt=1`, `experiments/lend_rt.py`): cyclictest on
    CPU 3 all the time, 60 s idle / lend phases, a two-copy burst after every request (half refused, so
    both copies run on CPU 3). 40-request smoke: burst 751 ms with the lent core vs 1528 ms without
-   (2.03x), cyclictest max 14 us lending vs 11 us idle. 2000-request runs (none, cache) queued in
-   `~/results-lend-rt`.
+   (2.03x), cyclictest max 14 us lending vs 11 us idle. 2000-request runs done: none (2.02x, max 26 us)
+   and cache (2.12x, but one cyclictest sample over 100 us per grant, 924 of 924; STATUS.md). Next: find
+   whether the miss is the guest's offline (`stop_machine`) or online, e.g. ftrace on the guest or
+   timestamps of the online/offline writes vs the over-deadline windows; then decide whether the guest
+   should keep the borrowed core online between bursts. `stream` and `vm` runs queued for 2026-12-03.
 7. [ ] *offline* State hygiene on a move (isolation). 2026-12-02: `arm_cpu_reset` now also wipes V0-V31,
    FPCR/FPSR, the EL1 PMU counters (0..HPMN-1 and the cycle counter; MemGuard's counter is left alone) and the
    breakpoint/watchpoint registers. 1k idle cycles on the board (`results/pi5-lend/wipe`): give 40.3 ms,

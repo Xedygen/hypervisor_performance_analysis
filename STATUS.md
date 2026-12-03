@@ -261,6 +261,14 @@ PSCI `CPU_OFF`, the hypervisor re-owns it while parked, the receiver brings it u
   retries, request to online 136 ms median. Cyclictest window max: idle phases p50 6 / p99 8 / max 23 us,
   lend phases 8 / 16 / 26 us (3.0M samples each), nothing over 100 us. Borrowing a core costs the RT
   task a few us; the burst load on CPU 3 itself, not the move, is the likely main part.
+  `cache` on root CPUs 0-1 (1848 of 2000 requests; the run was cut at 12:09 by a mis-queued second run,
+  rc 4): burst 504 ms vs 1067 ms (2.12x), request to online 127 ms median (p99 203), give 78 ms, back
+  55 ms, every grant ok. Window max: idle phases p50 42 / p99 61 / max 93 us, 0 of 2.2M samples over
+  100 us; lend phases 55 / 118 / 136 us and 924 of 2.2M samples over 100 us, exactly one per grant
+  (924 grants). So under memory load each lend costs the RT core one deadline miss. Likely the guest's own
+  CPU offline (`stop_machine` runs on every guest CPU, CPU 3 included, above FIFO 95) stretched by the
+  slow memory system; A3, where the guest never onlines the core, shows no miss. Not yet proven: needs a
+  trace of which step (online or offline) the miss falls in.
 - **Cost of a move to a running RT cell** (2026-12-03, `experiments/pi_lend_ct.sh`, `lend-ct/<load>`,
   `experiments/lend_ct.py`): the guest (`rpi5-linux-demo`, uncoloured) runs cyclictest on CPU 3 in 1 s
   windows while root moves CPU 2 into the guest cell and back as fast as it can (the guest never onlines it,
