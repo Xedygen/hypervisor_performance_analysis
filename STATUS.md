@@ -242,6 +242,14 @@ PSCI `CPU_OFF`, the hypervisor re-owns it while parked, the receiver brings it u
   dominated by the driver's 100 ms console poll, not a latency. Pitfalls found: `console -f` replays the
   ring (old reports matched; the script drains it first); a 20 ms guest window races root's reclaim
   (harmless, 1000 cycles fine, default window 200 ms).
+- **Phase 2, guest-initiated request** (2026-12-03, `experiments/pi_lend_req.sh`, guest `req=1`,
+  `lend-req/<load>.csv`): the guest writes "q n" on the hvc console, root's policy daemon moves CPU 2 in
+  (or refuses every 10th), the guest onlines it, checks a task runs there, offlines it and reports; root
+  takes the core back. Idle root, 10k requests: 9000 granted, every one ok, no reclaim retries; request to
+  online median 105 ms (p99 119, max 185) = console poll wait (driver polls every 100 ms) + give 53.8 ms
+  (p99 70) + guest online; back 41.1 ms. Give is ~13 ms slower than in phase 1, likely because root idles
+  (and `ondemand` clocks down) while it waits for a request. The 1000 refusals show up as the guest's
+  2 s timeout (2001 ms median): the console is one-way, a real refuse reply needs a guest-to-root doorbell.
 - **Cost of a move to a running RT cell** (2026-12-03, `experiments/pi_lend_ct.sh`, `lend-ct/<load>`,
   `experiments/lend_ct.py`): the guest (`rpi5-linux-demo`, uncoloured) runs cyclictest on CPU 3 in 1 s
   windows while root moves CPU 2 into the guest cell and back as fast as it can (the guest never onlines it,
