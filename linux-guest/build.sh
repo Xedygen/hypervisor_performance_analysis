@@ -9,7 +9,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="$ROOT/third_party/linux-guest"
-OUT="$ROOT/build/linux-guest"
+OUT="${OUT:-$ROOT/build/linux-guest}"	# OUT=... builds elsewhere
 RFS="$OUT/rootfs"
 PI="${PI:-pi@10.42.0.150}"
 export ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-
@@ -31,6 +31,7 @@ if [ ! -x "$RFS/usr/bin/cyclictest" ]; then
 	ssh -i "$HOME/.ssh/id_ed25519_rpi5" "$PI" "tar -chf - $BINS \$(ldd $BINS |
 		grep -o '/[^ ]*\.so[^ ]*' | sort -u) 2>/dev/null" | tar -C "$RFS" -xf -
 fi
+"${CROSS_COMPILE}gcc" -O2 -static -nostdlib -ffreestanding -o "$RFS/usr/bin/usnow" "$ROOT/linux-guest/usnow.c"
 mkdir -p "$RFS/bin"; ln -sf /usr/bin/busybox "$RFS/bin/busybox"
 
 {

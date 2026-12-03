@@ -33,6 +33,37 @@ if grep -q 'lend=1' /proc/cmdline; then
 		usleep ${win:-200000}
 	done
 fi
+if grep -q 'req=1' /proc/cmdline; then
+	# Core lending phase 2 (experiments/pi_lend_req.sh): the guest asks for
+	# a core ("q <n>" on the console), root's policy daemon moves CPU 2 in or
+	# refuses. The console is one-way, so a refusal is a timeout (req_ms,
+	# default 2000). Granted: online cpu1, check a task runs there, offline
+	# it. Report "r <n> <granted> <ok> <req_us>" (req_us: request to online
+	# done, CLOCK_MONOTONIC); root takes the core back on that line.
+	on=/sys/devices/system/cpu/cpu1/online
+	tmo=$(($(sed -n 's/.*req_ms=\([0-9]*\).*/\1/p' /proc/cmdline | grep . || echo 2000) * 1000))
+	win=$(sed -n 's/.*lend_us=\([0-9]*\).*/\1/p' /proc/cmdline)
+	n=0
+	echo "linux-guest: core request test"
+	while :; do
+		n=$((n + 1))
+		a=$(usnow)
+		echo "q $n"
+		g=1
+		until echo 1 > $on 2>/dev/null; do
+			[ $(($(usnow) - a)) -gt $tmo ] && { g=0; break; }
+			usleep 500
+		done
+		b=$(usnow)
+		ok=0
+		if [ $g = 1 ]; then
+			[ "$(taskset -c 1 cut -d' ' -f39 /proc/self/stat)" = 1 ] && ok=1
+			echo 0 > $on || echo "req: cpu1 offline failed at $n"
+		fi
+		echo "r $n $g $ok $((b - a))"
+		usleep ${win:-200000}
+	done
+fi
 secs=$(sed -n 's/.*ct_secs=\([0-9]*\).*/\1/p' /proc/cmdline)
 dl=$(sed -n 's/.*ct_deadline=\([0-9]*\).*/\1/p' /proc/cmdline)
 echo "linux-guest: $(uname -r), cyclictest windows of ${secs:-10} s, deadline ${dl:-100} us"
