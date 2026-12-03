@@ -8,12 +8,10 @@ method is settled.
 ## A. Core lending (the new method)
 
 Phase 0 (root hotplug cost) and phase 1 (root-initiated `JAILHOUSE_HC_CPU_MOVE`) work; idle-root run of
-57,139 cycles, `cache`-root 10k and 7 more root loads at 10k done (give 40.3/55.0 ms, back 40.9/52.4 ms, every cycle ok; STATUS.md). Handoff split done: the hypercall is ~10 us idle (~40 us under `cache`), Linux
+57,139 cycles, `cache`-root 10k and 7 more root loads at 10k done, also at pinned 2.4 GHz with the same medians (give 40.3/55.0 ms, back 40.9/52.4 ms, every cycle ok; STATUS.md). Handoff split done: the hypercall is ~10 us idle (~40 us under `cache`), Linux
 hotplug is the other 99.9 %. A move pauses a running RT guest on another core by tens of us (cyclictest max
 9 -> 41 us idle, nothing over 100 us; item 3 done 2026-12-03, STATUS.md).
 
-4. [ ] *needs Pi* More root loads for phase 1 at 10k: `stream` and `vm` done 2026-12-03 (~51-56 ms per
-   handoff, like `cache`; STATUS.md). Left: one run at pinned 2.4 GHz to match the other campaigns (running 2026-12-03, `~/results-lend-fixed`).
 5. [ ] *offline, then Pi* Phase 2, guest-initiated request: the receiver asks for a core (hypercall or a
    message on the comm region / ivshmem), root's policy daemon decides and does the move, the guest onlines
    it. Measure request-to-online latency and the refuse path. Root must stay the only cell allowed to move

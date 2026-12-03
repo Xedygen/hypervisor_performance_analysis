@@ -227,7 +227,9 @@ PSCI `CPU_OFF`, the hypervisor re-owns it while parked, the receiver brings it u
   back 55.4 ms (p99 86.0, max 197), 10k cycles each. IPI-heavy root loads, 10k cycles each (give / back
   median, back max): `membarrier` 40.4 / 42.9 ms (106), `rmap` 40.3 / 41.1 (95), `stack` 46.0 / 46.2 (181),
   `tlb-shootdown` 56.3 / 65.5 (196), `pipeherd` 53.7 / 78.7 (256, p99 185); `pipeherd` (load average ~140)
-  slows the way back most. Every
+  slows the way back most. Pinned at 2.4 GHz like the other campaigns (`lend-fixed/`, 10k each): idle
+  give / back 40.3 / 41.1 ms (back p99 110, max 120), `cache` 53.9 / 54.2 ms (max 88 / 157), the same
+  medians as under `ondemand`, so the governor is not part of the cost. Every
   cycle ok in all: guest report ok, one use per cycle, no reclaim retries, guest online itself under
   10 ms. A loaded root makes each handoff ~13 ms slower, like phase 0's hotplug numbers, which points at
   Linux hotplug as the bulk of the cost. **Split** (ftrace function_graph on the driver's move ioctl, 2000
