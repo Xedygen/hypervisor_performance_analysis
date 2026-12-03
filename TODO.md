@@ -16,6 +16,12 @@ hotplug is the other 99.9 %. A move pauses a running RT guest on another core by
    message on the comm region / ivshmem), root's policy daemon decides and does the move, the guest onlines
    it. Measure request-to-online latency and the refuse path. Root must stay the only cell allowed to move
    cores.
+   2026-12-03: console prototype works (`experiments/pi_lend_req.sh`, guest `req=1`): the guest writes
+   "q n" on the hvc console, root's daemon moves CPU 2 in or refuses. 30-request smoke: request to online
+   ~100 ms (50 ms average console poll + ~58 ms give), a refusal is a 2 s timeout
+   (`results/pi5-lend/lend-req-smoke`). 10k runs (none, cache) queued in `~/results-lend`. Open for the
+   owner: a non-root doorbell hypercall into root would drop the poll wait and give a real refuse reply,
+   but it adds a guest-to-root path to the hypervisor.
 6. [ ] *offline, then Pi* Phase 3, lending to a running RT workload: guest runs its RT task on CPU 3, takes
    CPU 2 for a load burst and gives it back; measure cyclictest on CPU 3 and the burst's speed-up. Decide
    the policy question in the write-up: take cores ahead of need (handoff is tens of ms), not on demand.
