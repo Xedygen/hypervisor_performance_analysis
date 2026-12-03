@@ -253,6 +253,14 @@ PSCI `CPU_OFF`, the hypervisor re-owns it while parked, the receiver brings it u
   `cache` (2 instances on root CPUs 0-1), 10k: 9000 granted, all ok, no retries; request to online 108.9 ms
   (p99 204, max 284), give 76.4 ms (p99 161), back 55.9 ms (p99 83); refusals 2004 ms. The median barely
   moves because the give overlaps the poll wait; the tail grows with root's hotplug cost.
+- **Phase 3, RT guest borrows a core for bursts** (2026-12-03, `pi_lend_req.sh` with guest `rt=1`,
+  `lend-rt/`, `experiments/lend_rt.py`): cyclictest (1 kHz, FIFO 95) on the guest's CPU 3 the whole time;
+  60 s idle and lend phases alternate; in lend phases the guest requests CPU 2 and runs a burst of two equal
+  CPU-bound copies, one per core when granted, both on CPU 3 when refused (every 2nd). Idle root, 2000
+  requests: burst 751 ms with the lent core vs 1519 ms without (2.02x); every grant ok, no reclaim
+  retries, request to online 136 ms median. Cyclictest window max: idle phases p50 6 / p99 8 / max 23 us,
+  lend phases 8 / 16 / 26 us (3.0M samples each), nothing over 100 us. Borrowing a core costs the RT
+  task a few us; the burst load on CPU 3 itself, not the move, is the likely main part.
 - **Cost of a move to a running RT cell** (2026-12-03, `experiments/pi_lend_ct.sh`, `lend-ct/<load>`,
   `experiments/lend_ct.py`): the guest (`rpi5-linux-demo`, uncoloured) runs cyclictest on CPU 3 in 1 s
   windows while root moves CPU 2 into the guest cell and back as fast as it can (the guest never onlines it,
