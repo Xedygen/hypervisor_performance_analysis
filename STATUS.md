@@ -48,7 +48,9 @@ Pi 5 bugs found and fixed:
   2026-12-02): the serial log has exactly two "timer wakeup didn't happen ... cpu=2" stalls, both on
   2026-10-02 before 16:17 (one before either fix, one with only the queue fix), and no RCU stall, soft lockup
   or workqueue lockup in the 33 boots since. Likely the same lost IPI (a timer queued for an idle CPU 2 needs
-  an IPI to make it reprogram its tick), not proven.
+  an IPI to make it reprogram its tick), not proven. 2026-12-03: the IPI-heavy loads (`membarrier`,
+  `tlb-shootdown`, `rmap`, `stack`, `pipeherd`) ran on root CPUs 0-2 for 10k lending cycles each while CPU 2
+  moved in and out (`results/pi5-lend/lend/`): no stall, lockup or hang in dmesg or the serial log. Closed.
 - **Stale SGI after `enable`** (jailhouse-rt): Linux enables the hypervisor from an IPI handler, so the
   physical SGI stays active; SGI 1 is Jailhouse's management event, so CPUs could never be suspended or
   woken again (CPU hotplug failed, `cell create` hung the board). Fix ported from upstream Jailhouse:
@@ -98,6 +100,8 @@ pointer-chase control task, 100 us deadline); all numbers below are the fixed-fr
   queue). After the fixes: 0 hangs in 1853 run starts across every campaign (`markers.log`, checked
   2026-12-02), including the hang check that re-ran the 8 stressors that hung (`results/pi5-hangcheck`).
   So the lost IRQs are the probable cause; colorhog runs with the same stressors no longer hang either.
+  2026-12-03: also none in 50k lending cycles under the IPI-heavy loads (`pipeherd`, `tlb-shootdown` among
+  them; see Core lending). Closed.
 - **MemGuard (E4, 2026-10-02, fixed 2.4 GHz)**: works since the PPI 26 fix, no hangs in 24 runs.
   Budget 1000 L2 refills/core/ms with the guest+root colour partition: deadline misses under `cache`
   89 % -> 0.6 %, `stream` 100 % -> 0 %, `vm` 92 % -> 2.8 % (`figures/e4_memguard`). Spatial isolation
@@ -220,7 +224,10 @@ PSCI `CPU_OFF`, the hypervisor re-owns it while parked, the receiver brings it u
   (p99 48.5, max 70.5), back (move + root online) 40.9 ms (p99 48.9, max 102). `cache` on CPUs 0-2, 10k
   cycles (`lend/cache.csv`): give 55.0 ms (p99 73.9, max 218), back 52.4 ms (p99 69.3, max 180); `stream`
   give 52.0 ms (p99 69.5, max 96), back 55.7 ms (p99 64.5, max 160); `vm` give 51.2 ms (p99 88.2, max 234),
-  back 55.4 ms (p99 86.0, max 197), 10k cycles each. Every
+  back 55.4 ms (p99 86.0, max 197), 10k cycles each. IPI-heavy root loads, 10k cycles each (give / back
+  median, back max): `membarrier` 40.4 / 42.9 ms (106), `rmap` 40.3 / 41.1 (95), `stack` 46.0 / 46.2 (181),
+  `tlb-shootdown` 56.3 / 65.5 (196), `pipeherd` 53.7 / 78.7 (256, p99 185); `pipeherd` (load average ~140)
+  slows the way back most. Every
   cycle ok in all: guest report ok, one use per cycle, no reclaim retries, guest online itself under
   10 ms. A loaded root makes each handoff ~13 ms slower, like phase 0's hotplug numbers, which points at
   Linux hotplug as the bulk of the cost. **Split** (ftrace function_graph on the driver's move ioctl, 2000

@@ -8,7 +8,7 @@ method is settled.
 ## A. Core lending (the new method)
 
 Phase 0 (root hotplug cost) and phase 1 (root-initiated `JAILHOUSE_HC_CPU_MOVE`) work; idle-root run of
-57,139 cycles and `cache`-root 10k done (give 40.3/55.0 ms, back 40.9/52.4 ms, every cycle ok; STATUS.md). Handoff split done: the hypercall is ~10 us idle (~40 us under `cache`), Linux
+57,139 cycles, `cache`-root 10k and 7 more root loads at 10k done (give 40.3/55.0 ms, back 40.9/52.4 ms, every cycle ok; STATUS.md). Handoff split done: the hypercall is ~10 us idle (~40 us under `cache`), Linux
 hotplug is the other 99.9 %.
 
 3. [ ] *needs Pi* Cost of the move to the cells that are not involved, and to the receiver: the hypercall
@@ -47,15 +47,9 @@ hotplug is the other 99.9 %.
 
 ## B. Open bugs and unexplained results
 
-12. [ ] *needs Pi* RCU stall on root CPU 2 (it lost its timer, `rmap`). 2026-12-02: the serial log has only
-    two, both 2026-10-02 before the lost-SGI fix (16:17); none in the 33 boots since (STATUS.md). Probably
-    the same lost IPI. Last step: the IPI-heavy lending runs (`experiments/lend_loads.sh`: `membarrier`,
-    `tlb-shootdown`, `rmap`, `stack`, `pipeherd` on root while CPU 2 moves, 10k cycles each) finish
-    without a stall, then close this.
-13. [ ] *needs Pi* Board hangs during the first campaigns (`pipe`, `pipeherd`, `tlb-shootdown`, `vm`,
-    `opcode`). 2026-12-02: every hang was before the 2026-10-02 IRQ fixes; 0 hangs in 1853 run starts
-    since, including the re-run of the 8 stressors that hung. Close together with item 12, and say so in
-    the write-up.
+Items 12-13 (RCU stall, early board hangs) closed 2026-12-03: no stall or hang in the IPI-heavy lending runs
+(STATUS.md).
+
 14. [ ] *offline, owner* colorhog's result depends on which pages it grabs (162-392 us within one boot);
     colkern is stable. Decide: drop colorhog from the conclusions or report it as a spread over starts.
 15. [ ] *optional* colkern + MemGuard rep 1 (2026-10-28) ran at twice the task time; cause unknown, did not
