@@ -240,6 +240,15 @@ PSCI `CPU_OFF`, the hypervisor re-owns it while parked, the receiver brings it u
   dominated by the driver's 100 ms console poll, not a latency. Pitfalls found: `console -f` replays the
   ring (old reports matched; the script drains it first); a 20 ms guest window races root's reclaim
   (harmless, 1000 cycles fine, default window 200 ms).
+- **Cost of a move to a running RT cell** (2026-12-03, `experiments/pi_lend_ct.sh`, `lend-ct/<load>`,
+  `experiments/lend_ct.py`): the guest (`rpi5-linux-demo`, uncoloured) runs cyclictest on CPU 3 in 1 s
+  windows while root moves CPU 2 into the guest cell and back as fast as it can (the guest never onlines it,
+  so this is the hypercall's suspend of the cells alone); 6 x 120 s idle and move phases alternate.
+  Idle root (7,844 moves, give 52.8 ms, back 35.3 ms median): window max p99 8 -> 38 us, max 9 -> 41 us,
+  average 2 -> 1 us, nothing over 100 us. `cache` on root CPUs 0-1 (3,232 moves, give 120 ms, back 95 ms):
+  p99 60 -> 65 us, max 78 -> 74 us, average 10.3 -> 12.3 us, nothing over 100 us: the shared-L3 contention
+  costs more than the moves. So a running RT cell can receive or lose a core with a pause of tens of
+  microseconds per move, far below its 100 us deadline here.
 
 ## Fixes from 2026-09-29 (MemGuard and Zephyr verified on 2026-10-02; SD card kit untested)
 
