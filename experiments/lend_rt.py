@@ -2,9 +2,10 @@
 """Summarise a lending phase 3 run (experiments/pi_lend_req.sh with rt=1).
 
 Usage: lend_rt.py <dir with console.log and markers.log> [run]
-Takes the run-th START..END pair in markers.log (default: the last one). Guest cyclictest windows
-(L lines) are split by the guest's "P idle" / "P lend" markers; b lines give
-the burst time with the lent core (granted) and without it (refused).
+Takes the run-th START..END pair in markers.log (default: the last one).
+Guest cyclictest windows (L lines) are split by the guest's "P idle" /
+"P lend" markers; b lines give the burst time with the lent core (granted)
+and without it (refused).
 """
 import statistics
 import sys
