@@ -294,7 +294,8 @@ PSCI `CPU_OFF`, the hypervisor re-owns it while parked, the receiver brings it u
   microseconds per move, far below its 100 us deadline here.
   `stream` (3,311 moves): p99 44 -> 55 us, max 56 -> 60 us, average 9.7 -> 12.3 us; `vm` (3,702 moves): p99
   60 -> 69 us, max 66 -> 81 us, average 7.4 -> 9.1 us; `tlb-shootdown` (2,566 moves): p99 50 -> 50 us,
-  max 60 -> 56 us, average 5.7 -> 4.8 us. Nothing over 100 us in any phase: same picture.
+  max 60 -> 56 us, average 5.7 -> 4.8 us; `pipeherd` (1,788 moves): p99 10 -> 15 us, max 11 -> 24 us,
+  average 1 us. Nothing over 100 us in any phase: same picture.
 
 ## Fixes from 2026-09-29 (MemGuard and Zephyr verified on 2026-10-02; SD card kit untested)
 
