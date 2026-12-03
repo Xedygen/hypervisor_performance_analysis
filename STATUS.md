@@ -269,6 +269,11 @@ PSCI `CPU_OFF`, the hypervisor re-owns it while parked, the receiver brings it u
   not line up with the guest's online or offline of the core (console timestamps vs 1 s windows). Likely
   the burst copy on the borrowed core adding L3/DRAM pressure on top of `cache` (this demo cell is
   uncoloured); not yet tested (a run with the lent core onlined but idle would tell).
+  `vm` on root CPUs 0-1 (2000 requests): burst 493 ms vs 1013 ms (2.06x), request to online 131 ms median
+  (p99 201), give 71 ms, back 54 ms, every grant ok. Window max: idle phases p50 34 / p99 58 / max 124 us,
+  22 of 2.3M samples over 100 us; lend phases 46 / 114 / 133 us, 654 of 2.3M over. Same picture as
+  `cache`: the load alone already reaches past 100 us now and then, the lend phases (burst on the lent
+  core) about 30x more often.
 - **Cost of a move to a running RT cell** (2026-12-03, `experiments/pi_lend_ct.sh`, `lend-ct/<load>`,
   `experiments/lend_ct.py`): the guest (`rpi5-linux-demo`, uncoloured) runs cyclictest on CPU 3 in 1 s
   windows while root moves CPU 2 into the guest cell and back as fast as it can (the guest never onlines it,
