@@ -255,6 +255,8 @@ PSCI `CPU_OFF`, the hypervisor re-owns it while parked, the receiver brings it u
   moves because the give overlaps the poll wait; the tail grows with root's hotplug cost.
   `stream`, 10k: 9000 granted, all ok, no retries; request to online 94.6 ms (p99 192, max 290), give
   73.9 ms (p99 162), back 55.5 ms (p99 65); refusals 2004 ms. Same picture as `cache`.
+  `vm`, 10k: 9000 granted, all ok, no retries; request to online 104.8 ms (p99 206, max 357), give 72.3 ms
+  (p99 165), back 55.5 ms (p99 87); refusals 2003 ms.
 - **Phase 3, RT guest borrows a core for bursts** (2026-12-03, `pi_lend_req.sh` with guest `rt=1`,
   `lend-rt/`, `experiments/lend_rt.py`): cyclictest (1 kHz, FIFO 95) on the guest's CPU 3 the whole time;
   60 s idle and lend phases alternate; in lend phases the guest requests CPU 2 and runs a burst of two equal

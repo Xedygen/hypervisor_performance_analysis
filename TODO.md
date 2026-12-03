@@ -19,7 +19,7 @@ hotplug is the other 99.9 %. A move pauses a running RT guest on another core by
    2026-12-03: console prototype works (`experiments/pi_lend_req.sh`, guest `req=1`): the guest writes
    "q n" on the hvc console, root's daemon moves CPU 2 in or refuses. 30-request smoke: request to online
    ~100 ms (50 ms average console poll + ~58 ms give), a refusal is a 2 s timeout
-   (`results/pi5-lend/lend-req-smoke`). 10k runs done (none 105 ms, cache 109 ms, stream 95 ms median, every grant ok;
+   (`results/pi5-lend/lend-req-smoke`). 10k runs done (none 105 ms, cache 109 ms, stream 95 ms, vm 105 ms median, every grant ok;
    STATUS.md, `results/pi5-lend/lend-req`). Open for the
    owner: a non-root doorbell hypercall into root would drop the poll wait and give a real refuse reply,
    but it adds a guest-to-root path to the hypervisor.
