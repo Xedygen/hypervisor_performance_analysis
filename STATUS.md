@@ -257,6 +257,11 @@ PSCI `CPU_OFF`, the hypervisor re-owns it while parked, the receiver brings it u
   73.9 ms (p99 162), back 55.5 ms (p99 65); refusals 2004 ms. Same picture as `cache`.
   `vm`, 10k: 9000 granted, all ok, no retries; request to online 104.8 ms (p99 206, max 357), give 72.3 ms
   (p99 165), back 55.5 ms (p99 87); refusals 2003 ms.
+  `tlb-shootdown`, 10k: 8999 of 9000 grants ok, no retries; request to online 103.8 ms (p99 208, max 502),
+  give 79.6 ms (p99 175), back 68.2 ms (p99 104); refusals 2003 ms. One grant (request 5977) failed: root
+  moved the core in (give 81 ms) but the guest's online did not finish within its 2 s timeout, so it
+  reported a refusal and root took the core back; the next request took 502 ms, then normal. Cause not
+  known (guest hotplug stuck behind something under the IPI-heavy root); the board needed nothing.
 - **Phase 3, RT guest borrows a core for bursts** (2026-12-03, `pi_lend_req.sh` with guest `rt=1`,
   `lend-rt/`, `experiments/lend_rt.py`): cyclictest (1 kHz, FIFO 95) on the guest's CPU 3 the whole time;
   60 s idle and lend phases alternate; in lend phases the guest requests CPU 2 and runs a burst of two equal
@@ -287,6 +292,8 @@ PSCI `CPU_OFF`, the hypervisor re-owns it while parked, the receiver brings it u
   p99 60 -> 65 us, max 78 -> 74 us, average 10.3 -> 12.3 us, nothing over 100 us: the shared-L3 contention
   costs more than the moves. So a running RT cell can receive or lose a core with a pause of tens of
   microseconds per move, far below its 100 us deadline here.
+  `stream` (3,311 moves): p99 44 -> 55 us, max 56 -> 60 us, average 9.7 -> 12.3 us; `vm` (3,702 moves): p99
+  60 -> 69 us, max 66 -> 81 us, average 7.4 -> 9.1 us. Nothing over 100 us in any phase: same picture.
 
 ## Fixes from 2026-09-29 (MemGuard and Zephyr verified on 2026-10-02; SD card kit untested)
 
