@@ -6,6 +6,21 @@ mount -t proc proc /proc
 mount -t sysfs sysfs /sys
 mount -t devtmpfs devtmpfs /dev 2>/dev/null
 mkdir -p /dev/shm && mount -t tmpfs tmpfs /dev/shm
+secs=$(sed -n 's/.*ct_secs=\([0-9]*\).*/\1/p' /proc/cmdline)
+dl=$(sed -n 's/.*ct_deadline=\([0-9]*\).*/\1/p' /proc/cmdline)
+# One line per window, printed after the window so it does not disturb it:
+#   L <samples> <min> <avg> <max> <over>   (us; over = samples above the deadline)
+ct_loop() {	# [cpu]
+while :; do
+	cyclictest -m -p 95 -i 1000 -D "${secs:-10}" -q -h 1000 --histfile=/tmp/h${1:+ -a $1} \
+		>/dev/null 2>&1
+	awk -v dl="${dl:-100}" '
+		/^[0-9]/ { n += $2; if ($1 + 0 > dl) over += $2 }
+		/Min Latencies/ { mn = $4 + 0 } /Avg Latencies/ { av = $4 + 0 }
+		/Max Latencies/ { mx = $4 + 0 } /Histogram Overflows/ { n += $4; over += $4 }
+		END { print "L", n, mn, av, mx, over + 0 }' /tmp/h
+done
+}
 if grep -q 'lend=1' /proc/cmdline; then
 	# Core lending test (experiments/pi_lend.sh): cpu1 is CPU 2, which the
 	# root cell moves in and out. Bring it online whenever PSCI allows it,
@@ -45,7 +60,25 @@ if grep -q 'req=1' /proc/cmdline; then
 	win=$(sed -n 's/.*lend_us=\([0-9]*\).*/\1/p' /proc/cmdline)
 	n=0
 	echo "linux-guest: core request test"
+	if grep -q 'rt=1' /proc/cmdline; then
+		# Phase 3 (TODO A6): cyclictest on cpu0 (CPU 3) the whole time, as
+		# below; the request loop alternates "P idle" and "P lend" phases of
+		# ph_s (default 60) and runs a burst after every request: two copies
+		# of W, one per core if granted, both on cpu0 if refused (cyclictest, FIFO 95,
+		# preempts them).
+		# "b <n> <granted> <burst_us>"
+		ct_loop 0 &
+		ph=$(($(sed -n 's/.*ph_s=\([0-9]*\).*/\1/p' /proc/cmdline | grep . || echo 60) * 1000000))
+		W='i=0; while [ $i -lt 200000 ]; do i=$((i + 1)); done'
+		p0=0	# start with an idle phase
+	fi
 	while :; do
+		if [ -n "$ph" ]; then
+			if [ $(($(usnow) - p0)) -gt $ph ]; then
+				p0=$(usnow); echo "P idle"; sleep $((ph / 1000000))
+				p0=$(usnow); echo "P lend"
+			fi
+		fi
 		n=$((n + 1))
 		a=$(usnow)
 		echo "q $n"
@@ -58,23 +91,18 @@ if grep -q 'req=1' /proc/cmdline; then
 		ok=0
 		if [ $g = 1 ]; then
 			[ "$(taskset -c 1 cut -d' ' -f39 /proc/self/stat)" = 1 ] && ok=1
-			echo 0 > $on || echo "req: cpu1 offline failed at $n"
 		fi
+		if [ -n "$ph" ]; then
+			c=$(usnow)
+			taskset -c 0 sh -c "$W" & p1=$!
+			taskset -c $g sh -c "$W" & p2=$!
+			wait $p1 $p2	# not a bare wait: ct_loop runs in the background
+			echo "b $n $g $(($(usnow) - c))"
+		fi
+		[ $g = 1 ] && { echo 0 > $on || echo "req: cpu1 offline failed at $n"; }
 		echo "r $n $g $ok $((b - a))"
 		usleep ${win:-200000}
 	done
 fi
-secs=$(sed -n 's/.*ct_secs=\([0-9]*\).*/\1/p' /proc/cmdline)
-dl=$(sed -n 's/.*ct_deadline=\([0-9]*\).*/\1/p' /proc/cmdline)
 echo "linux-guest: $(uname -r), cyclictest windows of ${secs:-10} s, deadline ${dl:-100} us"
-# One line per window, printed after the window so it does not disturb it:
-#   L <samples> <min> <avg> <max> <over>   (us; over = samples above the deadline)
-while :; do
-	cyclictest -m -p 95 -i 1000 -D "${secs:-10}" -q -h 1000 --histfile=/tmp/h \
-		>/dev/null 2>&1
-	awk -v dl="${dl:-100}" '
-		/^[0-9]/ { n += $2; if ($1 + 0 > dl) over += $2 }
-		/Min Latencies/ { mn = $4 + 0 } /Avg Latencies/ { av = $4 + 0 }
-		/Max Latencies/ { mx = $4 + 0 } /Histogram Overflows/ { n += $4; over += $4 }
-		END { print "L", n, mn, av, mx, over + 0 }' /tmp/h
-done
+ct_loop

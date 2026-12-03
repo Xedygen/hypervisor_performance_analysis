@@ -26,6 +26,11 @@ hotplug is the other 99.9 %. A move pauses a running RT guest on another core by
 6. [ ] *offline, then Pi* Phase 3, lending to a running RT workload: guest runs its RT task on CPU 3, takes
    CPU 2 for a load burst and gives it back; measure cyclictest on CPU 3 and the burst's speed-up. Decide
    the policy question in the write-up: take cores ahead of need (handoff is tens of ms), not on demand.
+   2026-12-03: built on the phase 2 request path (guest `rt=1`, `experiments/lend_rt.py`): cyclictest on
+   CPU 3 all the time, 60 s idle / lend phases, a two-copy burst after every request (half refused, so
+   both copies run on CPU 3). 40-request smoke: burst 751 ms with the lent core vs 1528 ms without
+   (2.03x), cyclictest max 14 us lending vs 11 us idle. 2000-request runs (none, cache) queued in
+   `~/results-lend-rt`.
 7. [ ] *offline* State hygiene on a move (isolation). 2026-12-02: `arm_cpu_reset` now also wipes V0-V31,
    FPCR/FPSR, the EL1 PMU counters (0..HPMN-1 and the cycle counter; MemGuard's counter is left alone) and the
    breakpoint/watchpoint registers. 1k idle cycles on the board (`results/pi5-lend/wipe`): give 40.3 ms,

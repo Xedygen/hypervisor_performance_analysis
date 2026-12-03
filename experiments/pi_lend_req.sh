@@ -13,6 +13,9 @@
 #   req_us   guest: request to its online write succeeding (or timing out)
 #   give_us  root: offline + move ioctl;  back_us: move back + online
 #   CYCLES=10000 LOAD=none REFUSE=10 ~/experiments/pi_lend_req.sh ~/results-lend
+# Phase 3 (TODO A6): ARGS='rt=1 ct_secs=1 ph_s=60' NAME=rt adds the guest's
+# cyclictest on CPU 3 and a load burst per request (console.log: L, P, b lines;
+# experiments/lend_rt.py).
 RES=${1:-$HOME/results-lend}
 CPU=${CPU:-2}
 CYCLES=${CYCLES:-1000}
@@ -20,10 +23,12 @@ LOAD=${LOAD:-none}
 REFUSE=${REFUSE:-10}
 REQ_MS=${REQ_MS:-2000}
 WIN=${WIN:-200000}
+ARGS=${ARGS:-}	# extra guest command line
+NAME=${NAME:-$LOAD}
 . "$(dirname "$0")/lib.sh"
 use_config lend-req
 on=/sys/devices/system/cpu/cpu$CPU/online
-csv=$OUT/$LOAD.csv
+csv=$OUT/$NAME.csv
 [ -s "$csv" ] && { log "$csv exists, skipping"; exit 0; }
 
 if [ "$(cat /sys/devices/jailhouse/enabled 2>/dev/null)" != 1 ]; then
@@ -80,10 +85,10 @@ while ((done_n < n)); do
 	fi
 done >> "$7"' _ "$JH/tools/jailhouse" "$CPU" "$CYCLES" "$on" "$REFUSE" \
 	"cd $JH && ./tools/jailhouse cell linux -d configs/arm64/dts/inmate-rpi5-lend.dtb \
-	-c 'console=hvc0 earlycon=jailhouse req=1 req_ms=$REQ_MS lend_us=$WIN loglevel=1' \
+	-c 'console=hvc0 earlycon=jailhouse req=1 req_ms=$REQ_MS lend_us=$WIN $ARGS loglevel=1' \
 	configs/arm64/rpi5-linux-demo.cell $HOME/linux-guest/Image-req" "$csv.part"
 rc=$?
 [ -n "$pid" ] && { kill "$pid"; wait "$pid" 2>/dev/null; }
 mark END lend-req "$LOAD" "$CYCLES" "$rc"
 mv "$csv.part" "$csv"
-log "lend-req $LOAD: rc $rc, $(($(wc -l < "$csv") - 1)) requests, cpu$CPU online $(cat "$on")"
+log "lend-req $NAME ($LOAD): rc $rc, $(($(wc -l < "$csv") - 1)) requests, cpu$CPU online $(cat "$on")"
