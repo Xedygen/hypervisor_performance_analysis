@@ -33,7 +33,7 @@ hotplug is the other 99.9 %. A move pauses a running RT guest on another core by
    (2.03x), cyclictest max 14 us lending vs 11 us idle. 2000-request runs done: none (2.02x, max 26 us)
    and cache (2.12x; 0.04 % of lend-phase samples over 100 us, max 136 us, in 64 windows, not tied to the
    online/offline; STATUS.md). Next: check whether the burst copy on the lent core (uncoloured demo cell, extra L3/DRAM pressure)
-   causes them, e.g. a run with the lent core idle. vm done (2.06x, same pattern); stream queued.
+   causes them, e.g. a run with the lent core idle. vm done (2.06x, same pattern); stream done (2.08x, nothing over 100 us).
 7. [ ] *offline* State hygiene on a move (isolation). 2026-12-02: `arm_cpu_reset` now also wipes V0-V31,
    FPCR/FPSR, the EL1 PMU counters (0..HPMN-1 and the cycle counter; MemGuard's counter is left alone) and the
    breakpoint/watchpoint registers. 1k idle cycles on the board (`results/pi5-lend/wipe`): give 40.3 ms,
