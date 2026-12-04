@@ -264,6 +264,9 @@ PSCI `CPU_OFF`, the hypervisor re-owns it while parked, the receiver brings it u
   known (guest hotplug stuck behind something under the IPI-heavy root); the board needed nothing.
   `membarrier`, 10k (2026-12-04): 9000 granted, all ok, no retries; request to online 110.7 ms (p99 203,
   max 261), give 64.9 ms (p99 156), back 43.8 ms (p99 55).
+  `rmap`, `stack`, `pipeherd`, 10k each: 9000 of 9000 grants ok; request to online 106.8 / 106.0 / 107.6 ms
+  (p99 203 / 189 / 175, max 265 / 265 / 245), give 60-72 ms, back 43 / 48 / 77 ms (p99 55 / 62 / 115;
+  `pipeherd` back is slowest, 1 request needed a retry); refusals 2001 ms. All 6 phase-2 loads now done.
 - **Phase 3, RT guest borrows a core for bursts** (2026-12-03, `pi_lend_req.sh` with guest `rt=1`,
   `lend-rt/`, `experiments/lend_rt.py`): cyclictest (1 kHz, FIFO 95) on the guest's CPU 3 the whole time;
   60 s idle and lend phases alternate; in lend phases the guest requests CPU 2 and runs a burst of two equal
