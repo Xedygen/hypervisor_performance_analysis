@@ -70,12 +70,14 @@ Items 12-13 (RCU stall, early board hangs) closed 2026-12-03: no stall or hang i
 
 ## C. Board, kit and owner items
 
-17. [ ] *owner decision* CPU hotplug is broken in firmware: on 2026-10-02 every secondary core (1-3) failed to
+17. [ ] *open* CPU hotplug is broken in firmware: on 2026-10-02 every secondary core (1-3) failed to
     come back online after 5-60 s offline ("CPU3: failed in unknown state : 0x0", then -22), also with the
     fully stock setup (kernel_2712, 16 KB pages, original cmdline), and in phase 0 already after milliseconds
     when Jailhouse is off. Not Jailhouse, not our kernel. Lending is not affected: it uses the hypervisor's
     emulated PSCI. Bootloader 2026-01-21 (`version ab8a9dde`); `rpi-eeprom-update` offers a newer one, but
-    only the owner may update it (nobody can power-cycle the board remotely). Until then bare-Linux
+    only the owner may update it (nobody can power-cycle the board remotely). 2026-12-04: updated to
+    bootloader 2026-05-26; no change: cores 1-3 still fail after 10 ms, 5 s and 60 s offline (Jailhouse
+    off, our 6.6 kernel). Next: a stock Raspberry Pi OS SD card, to rule out our image. Until then bare-Linux
     reference runs boot with `maxcpus=3` instead of offlining CPU 3.
 18. [ ] *flash to verify* SD card kit: check `/var/log/firstboot-apt.log` and the package list on a fresh flash.
 

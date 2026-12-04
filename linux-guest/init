@@ -65,12 +65,14 @@ if grep -q 'req=1' /proc/cmdline; then
 		# below; the request loop alternates "P idle" and "P lend" phases of
 		# ph_s (default 60) and runs a burst after every request: two copies
 		# of W, one per core if granted, both on cpu0 if refused (cyclictest, FIFO 95,
-		# preempts them).
+		# preempts them). solo=1: both copies on cpu0 even when granted
+		# (the lent core is onlined but stays idle).
 		# "b <n> <granted> <burst_us>"
 		ct_loop 0 &
 		ph=$(($(sed -n 's/.*ph_s=\([0-9]*\).*/\1/p' /proc/cmdline | grep . || echo 60) * 1000000))
 		W='i=0; while [ $i -lt 200000 ]; do i=$((i + 1)); done'
 		p0=0	# start with an idle phase
+		grep -q 'solo=1' /proc/cmdline && solo=1
 	fi
 	while :; do
 		if [ -n "$ph" ]; then
@@ -95,7 +97,8 @@ if grep -q 'req=1' /proc/cmdline; then
 		if [ -n "$ph" ]; then
 			c=$(usnow)
 			taskset -c 0 sh -c "$W" & p1=$!
-			taskset -c $g sh -c "$W" & p2=$!
+			c2=$g; [ -n "$solo" ] && c2=0
+			taskset -c $c2 sh -c "$W" & p2=$!
 			wait $p1 $p2	# not a bare wait: ct_loop runs in the background
 			echo "b $n $g $(($(usnow) - c))"
 		fi
