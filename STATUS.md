@@ -262,6 +262,8 @@ PSCI `CPU_OFF`, the hypervisor re-owns it while parked, the receiver brings it u
   moved the core in (give 81 ms) but the guest's online did not finish within its 2 s timeout, so it
   reported a refusal and root took the core back; the next request took 502 ms, then normal. Cause not
   known (guest hotplug stuck behind something under the IPI-heavy root); the board needed nothing.
+  `membarrier`, 10k (2026-12-04): 9000 granted, all ok, no retries; request to online 110.7 ms (p99 203,
+  max 261), give 64.9 ms (p99 156), back 43.8 ms (p99 55).
 - **Phase 3, RT guest borrows a core for bursts** (2026-12-03, `pi_lend_req.sh` with guest `rt=1`,
   `lend-rt/`, `experiments/lend_rt.py`): cyclictest (1 kHz, FIFO 95) on the guest's CPU 3 the whole time;
   60 s idle and lend phases alternate; in lend phases the guest requests CPU 2 and runs a burst of two equal
